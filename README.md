@@ -3,7 +3,7 @@
 A static site: plain HTML, CSS and JavaScript, with no build step and no dependencies to install.
 
 ```
-index.html      page structure and the fixed text (hero, About facts, Contact)
+index.html      page structure and the fixed text (hero, About facts)
 assets/         photos and the map outline for the globe
 css/style.css   design; colours and fonts are the tokens at the top
 js/data.js      ALL lists: highlights, press, social, events, videos, journey

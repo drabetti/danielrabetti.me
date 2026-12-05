@@ -674,23 +674,7 @@ input { font: inherit; color: inherit; }
 .feature__go .ico { transition: transform .4s var(--ease); }
 .feature:hover .feature__go .ico { transform: translate(3px, -3px); }
 
-/* --------------------------------------------------------------- contact */
-.contact { position: relative; padding: clamp(90px, 13vw, 180px) 0 clamp(60px, 8vw, 100px); border-top: 1px solid var(--line); text-align: center; overflow: hidden; }
-.contact::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(50% 60% at 50% 100%, rgba(var(--rgb-accent), .16), transparent 70%); }
-.contact .wrap { position: relative; }
-.contact__title { margin: 18px 0 10px; font-family: var(--serif); font-weight: 280; font-size: clamp(4rem, 16.5vw, 15rem); line-height: .9; letter-spacing: -.05em; }
-.contact__title a { display: inline-flex; align-items: flex-start; gap: .06em; transition: color .4s; }
-.contact__title a:hover { color: var(--accent); }
-.contact__title svg { width: .34em; height: .34em; margin-top: .16em; transition: transform .6s var(--ease); }
-.contact__title a:hover svg { transform: translate(.06em, -.06em) rotate(8deg); }
-.contact__sub { color: var(--muted); font-size: 1.05rem; }
-.contact__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 20px; margin-top: 40px; }
-.contact__mail { font-family: var(--serif); font-size: clamp(1.4rem, 3.4vw, 2.3rem); letter-spacing: -.015em; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; padding-bottom: 3px; transition: color .3s; }
-.contact__mail:hover { color: var(--accent); }
-.contact__links { display: flex; justify-content: center; gap: 28px; margin-top: 34px; font-family: var(--mono); font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
-.contact__links a { transition: color .3s; }
-.contact__links a:hover { color: var(--accent); }
-
+/* ---------------------------------------------------------------- footer */
 .footer { border-top: 1px solid var(--line); overflow: hidden; }
 .footer__inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 30px; padding: 26px 0; font-family: var(--mono); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .footer__inner a:hover { color: var(--accent); }

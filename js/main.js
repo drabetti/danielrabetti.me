@@ -655,17 +655,6 @@
     lb.addEventListener("close", function () { frame.innerHTML = ""; });
   })();
 
-  // copy email
-  (function () {
-    var b = $("#copyMail");
-    if (!b) return;
-    b.addEventListener("click", function () {
-      var mail = b.dataset.mail, ok = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy email"; }, 1800); };
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(mail).then(ok, function () { window.prompt("Copy the email address", mail); });
-      else window.prompt("Copy the email address", mail);
-    });
-  })();
-
   /* ====================================================================
      10. Globe
      ==================================================================== */
