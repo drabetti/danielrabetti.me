@@ -81,6 +81,36 @@
   // research themes
   $("#themes").innerHTML = S.themes.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("");
 
+  // published papers, with journal chips that highlight their papers
+  (function () {
+    var box = $("#papers"), jbox = $("#journals");
+    if (!box || !S.papers) return;
+    var counts = {}, order = [];
+    S.papers.forEach(function (p) { if (!counts[p.journal]) { counts[p.journal] = 0; order.push(p.journal); } counts[p.journal]++; });
+    order.sort(function (a, b) { return counts[b] - counts[a]; });
+    jbox.innerHTML = order.map(function (j) {
+      return '<button type="button" class="jr" data-j="' + esc(j) + '">' + esc(j) + "<b>" + counts[j] + "</b></button>";
+    }).join("");
+    box.innerHTML = S.papers.map(function (p, i) {
+      var inner = '<span class="paper__year">' + p.year + "</span>" +
+        '<span class="paper__main"><span class="paper__title">' + esc(p.title) + "</span>" +
+        '<span class="paper__meta"><em>' + esc(p.journal) + "</em>" + (p.coauthors ? "<span>with " + esc(p.coauthors) + "</span>" : "") + "</span>" +
+        (p.notes && p.notes.length ? '<span class="paper__notes">' + p.notes.map(function (n) { return '<span class="badge">' + esc(n) + "</span>"; }).join("") + "</span>" : "") +
+        "</span>" +
+        (p.url ? '<svg class="paper__go" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>' : "<span></span>");
+      return '<li class="paper" data-j="' + esc(p.journal) + '" data-reveal style="--d:' + (i % 3) + '">' +
+        (p.url ? '<a href="' + esc(p.url) + '" ' + EXT + ">" + inner + "</a>" : "<div>" + inner + "</div>") + "</li>";
+    }).join("");
+    var rows = $$(".paper", box);
+    var mark = function (j) { rows.forEach(function (li) { li.classList.toggle("is-dim", !!j && li.dataset.j !== j); }); };
+    $$(".jr", jbox).forEach(function (b) {
+      b.addEventListener("pointerenter", function () { mark(b.dataset.j); });
+      b.addEventListener("pointerleave", function () { mark(doc.activeElement && doc.activeElement.classList.contains("jr") ? doc.activeElement.dataset.j : null); });
+      b.addEventListener("focus", function () { mark(b.dataset.j); });
+      b.addEventListener("blur", function () { mark(null); });
+    });
+  })();
+
   // highlights
   $("#bento").innerHTML = S.highlights.map(function (h, i) {
     return '<article class="card" style="--span:' + (h.span || 4) + ";--d:" + (i % 3) + '" data-reveal>' +

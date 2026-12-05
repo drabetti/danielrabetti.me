@@ -20,6 +20,8 @@ Edit `js/data.js` and save.
 - **New past talk**: add an `e(year, "title", "City", "Country", { m: "Mar", url: "...", award: true, role: "Panelist" })`
   line to `events.academic`. A city appears on the globe when it is listed in `cities` at the bottom of the file
   (latitude, longitude).
+- **New published paper**: add an entry at the top of `papers` (year, journal, title, coauthors, link). The journal
+  chips above the list are counted from it.
 - **New press item, highlight or video**: add an entry to `press`, `highlights` or `videos` (a video needs only its YouTube id).
 - The four numbers in the About section are counted from the lists, so they update on their own.
 - Change `profile.updated` for the "Last update" line in the footer.

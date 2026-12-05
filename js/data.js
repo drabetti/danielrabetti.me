@@ -46,6 +46,58 @@
       "Quantpedia", "Duke Fuqua Insights",
     ],
 
+    /* --------------------------------------------------------------- papers */
+    // Published papers, newest first. notes are optional short labels.
+    papers: [
+      {
+        year: 2026, journal: "Journal of Accounting & Economics",
+        title: "Auditing Smart Contracts",
+        coauthors: "Wayne Landsman, Evgeny Lyandres, Edward Maydew, and Che Zhang",
+        notes: ["Presented at the 2025 JAE Conference"],
+        url: "https://www.sciencedirect.com/science/article/pii/S0165410126000546",
+      },
+      {
+        year: 2025, journal: "Management Science",
+        title: "Trading Volume Manipulation and Competition Among Centralized Crypto Exchanges",
+        coauthors: "Dan Amiram and Evgeny Lyandres",
+        url: "https://pubsonline.informs.org/doi/10.1287/mnsc.2021.02903",
+      },
+      {
+        year: 2025, journal: "Management Science",
+        title: "An Anatomy of Crypto-Enabled Cybercrimes",
+        coauthors: "Lin William Cong, Campbell R. Harvey, and Zong-Yu Wu",
+        notes: ["Featured in the Financial Times"],
+        url: "https://pubsonline.informs.org/doi/abs/10.1287/mnsc.2023.03691",
+      },
+      {
+        year: 2024, journal: "Journal of International Business Studies",
+        title: "International Business and Decentralized Finance",
+        coauthors: "Campbell R. Harvey",
+        notes: ["Perspective, Editor’s Choice"],
+        url: "https://link.springer.com/article/10.1057/s41267-024-00705-7",
+      },
+      {
+        year: 2023, journal: "Journal of Accounting & Economics",
+        title: "Tax-Loss Harvesting with Cryptocurrencies",
+        coauthors: "Lin William Cong, Wayne Landsman, and Edward Maydew",
+        notes: ["Presented at the 2022 JAE Conference"],
+        url: "https://www.sciencedirect.com/science/article/pii/S0165410123000319",
+      },
+      {
+        year: 2022, journal: "Management Science",
+        title: "Initial Coin Offering (ICO) Success and Post-ICO Performance",
+        coauthors: "Evgeny Lyandres and Berardino Palazzo",
+        url: "https://pubsonline.informs.org/doi/abs/10.1287/mnsc.2022.4312",
+      },
+      {
+        year: 2022, journal: "Journal of Accounting Research",
+        title: "Coins for Bombs: The Predictive Ability of On-Chain Transfers for Terrorist Attacks",
+        coauthors: "Dan Amiram and Bjorn Jorgensen",
+        notes: ["Presented at the 2021 JAR Conference", "Top 10 most cited paper in JAR, 2022–2023"],
+        url: "https://onlinelibrary.wiley.com/doi/full/10.1111/1475-679X.12430",
+      },
+    ],
+
     /* ----------------------------------------------------------- highlights */
     // span = card width on a 12-column grid (desktop)
     highlights: [
