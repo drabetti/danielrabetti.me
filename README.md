@@ -1,0 +1,55 @@
+# danielrabetti.me
+
+A static site: plain HTML, CSS and JavaScript, with no build step and no dependencies to install.
+
+```
+index.html      page structure and the fixed text (hero, About facts, Contact)
+assets/         photos and the map outline for the globe
+css/style.css   design; colours and fonts are the tokens at the top
+js/data.js      ALL lists: highlights, press, social, events, videos, journey
+js/main.js      rendering and effects
+js/globe.js     the globe of host cities
+```
+
+## Updating content
+
+Edit `js/data.js` and save.
+
+- **New upcoming event**: add a line to `events.upcoming` with `start` and `end` as `YYYY-MM-DD`.
+  Once the end date passes it moves into the archive under its year by itself.
+- **New past talk**: add an `e(year, "title", "City", "Country", { m: "Mar", url: "...", award: true, role: "Panelist" })`
+  line to `events.academic`. A city appears on the globe when it is listed in `cities` at the bottom of the file
+  (latitude, longitude).
+- **New press item, highlight or video**: add an entry to `press`, `highlights` or `videos` (a video needs only its YouTube id).
+- The four numbers in the About section are counted from the lists, so they update on their own.
+- Change `profile.updated` for the "Last update" line in the footer.
+
+## Preview on this computer
+
+From this folder:
+
+```
+python -m http.server 4173
+```
+
+Then open http://localhost:4173.
+
+## Publishing
+
+The site is served by GitHub Pages from the `main` branch of this repository. Every push to `main` is live
+within a minute or two:
+
+```
+git add -A
+git commit -m "Update events"
+git push
+```
+
+## Photos
+
+The portrait and the four Journey photos are in `assets/`. To replace one, save the new file under the same
+name, or change the `src` in `index.html` (portrait) or the `img` line in `js/data.js` (Journey photos).
+
+`assets/land-110m.json` is the land outline for the globe (Natural Earth, from the public `world-atlas` package).
+
+Still loaded from other servers: the fonts (Google Fonts) and the video thumbnails and player (YouTube).

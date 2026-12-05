@@ -1,0 +1,495 @@
+/* ==========================================================================
+   danielrabetti.me — all site content lives in this file.
+   To update the site, edit the lists below and save. No build step.
+
+   Upcoming events move to the archive by themselves once their end date passes.
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  // Academic / policy event:  e(year, title, city, country, { m, role, award, url, loc })
+  //   m     = month label (optional)        role  = "Panelist", "Discussant", ...
+  //   award = true for a best paper award   url   = link to the event page
+  //   loc   = free-text place when there is no city to put on the globe
+  const e = (y, t, city, country, o) =>
+    Object.assign({ y, t, city: city || null, country: country || null }, o || {});
+
+  // Photos live in the /assets folder next to index.html.
+
+  window.SITE = {
+    profile: {
+      name: "Daniel Rabetti",
+      email: "rabetti@nus.edu.sg",
+      linkedin: "https://www.linkedin.com/in/daniel-rabetti-a7034b1b/",
+      scholar: "https://scholar.google.com/citations?user=NlXkQPMAAAAJ&hl=en&oi=ao",
+      updated: "December 2026",
+    },
+
+    /* ---------------------------------------------------------------- about */
+    themes: [
+      "Tokenization and real-world assets",
+      "Blockchain audit and assurance",
+      "Crypto-enabled cybercrime",
+      "Digital asset taxation",
+      "Digital payments",
+      "AI in finance and auditing",
+    ],
+
+    // Best paper awards that are not attached to a row in the talks archive.
+    // (SFS Cavalcade, Best Paper in Corporate Finance.)
+    extraAwards: 1,
+
+    marquee: [
+      "Financial Times", "Bloomberg", "The Washington Post", "The Straits Times",
+      "CNA", "Harvard Business School Working Knowledge", "CGTN", "Accounting Today",
+      "Goldman Sachs", "PwC", "Yahoo", "Globes", "The Marker", "ZeroHedge",
+      "Quantpedia", "Duke Fuqua Insights",
+    ],
+
+    /* ----------------------------------------------------------- highlights */
+    // span = card width on a 12-column grid (desktop)
+    highlights: [
+      {
+        kind: "Talk", org: "MIT", span: 7,
+        title: "Financial Regulation in an Era of Innovation and Disruption",
+        note: "Presented at MIT, Cambridge, Massachusetts, USA.",
+        links: [
+          ["Event", "https://mitsloan.mit.edu/events/2026-10-29-financial-regulation-era-innovation-and-disruption#featured-speakers"],
+          ["YouTube", "https://www.youtube.com/watch?v=_A67UmJ8vZY"],
+          ["LinkedIn", "https://www.linkedin.com/posts/daniel-rabetti-a7034b1b_mit-finance-tokenization-ugcPost-7530156523420061696-olHO/"],
+          ["NBER", "https://www.nber.org/papers/w35412"],
+        ],
+      },
+      {
+        kind: "Policy", org: "Wharton", span: 5,
+        title: "Tokenizing Real-World Assets",
+        note: "Policy roundtable at the Wharton Future of Finance Initiative.",
+        links: [
+          ["Webinar", "https://www.youtube.com/watch?v=rcFVqWyaC9I"],
+          ["Paper", "https://wifpr.wharton.upenn.edu/wp-content/uploads/2026/05/WIFPR-Tokenizing-Real-World-Assets-Cong-Mayer-and-Rabetti.pdf"],
+        ],
+      },
+      {
+        kind: "Press", org: "Harvard Working Knowledge", span: 5,
+        title: "Crypto Is Growing Up. Are Companies Ready?",
+        note: "Harvard Working Knowledge article.",
+        links: [["Read the article", "https://www.library.hbs.edu/working-knowledge/crypto-is-growing-up-are-companies-ready"]],
+      },
+      {
+        kind: "Talk", org: "2025 JAE Conference", span: 7,
+        title: "Auditing Smart Contracts",
+        note: "Presented at the 2025 JAE Conference, Wharton, Pennsylvania, USA.",
+        links: [
+          ["Conference", "https://accounting.wharton.upenn.edu/jae-2025/"],
+          ["YouTube", "https://www.youtube.com/watch?v=lhPiPTtqKo0&t=450s"],
+          ["Paper", "https://www.sciencedirect.com/science/article/abs/pii/S0165410126000546"],
+        ],
+      },
+      {
+        kind: "Award", org: "SFS Cavalcade", span: 4,
+        title: "Best Paper in Corporate Finance",
+        note: "Award at the SFS Cavalcade.",
+        links: [["SFS Cavalcade", "https://sfs.org/cavalcade-best-paper-in-corporate-finance/"]],
+      },
+      {
+        kind: "Panel", org: "EAA · AAA", span: 4,
+        title: "Panelist at the 2026 EAA and 2026 AAA",
+        note: "EAR Digital Assets in Prague, Czech Republic, and Crypto Assets in Las Vegas, USA.",
+        links: [
+          ["2026 EAA", "https://eaa-online.org/congress-2026/"],
+          ["2026 AAA", "https://aaahq.org/Meetings/2026/AAA-Global-Connect"],
+        ],
+      },
+      {
+        kind: "Teaching", org: "NUS Executive Education", span: 4,
+        title: "AI for Finance Leaders",
+        note: "Program Director, NUS Executive Education.",
+        links: [["Programme", "https://executive-education.nus.edu.sg/programmes/ai-agent-for-finance/"]],
+      },
+      {
+        kind: "Teaching", org: "PwC", span: 4,
+        title: "Audit Analytics",
+        note: "Joint lecture with PwC.",
+        links: [["LinkedIn", "https://www.linkedin.com/feed/update/urn:li:activity:7447122454138847232/"]],
+      },
+      {
+        kind: "Award", org: "Journal of Accounting Research", span: 4,
+        title: "Top 10 Most Cited Papers",
+        note: "Awarded by the Journal of Accounting Research.",
+        links: [["LinkedIn", "https://www.linkedin.com/feed/update/urn:li:activity:7304229377645391873/"]],
+      },
+      {
+        kind: "Policy", org: "U.S. Congress", span: 4,
+        title: "Taxation of Digital Assets",
+        note: "Scholars' response to the U.S. Congress's Request for Information.",
+        links: [["Read the response", "https://scholarship.law.slu.edu/cgi/viewcontent.cgi?article=1708&context=faculty"]],
+      },
+    ],
+
+    /* ---------------------------------------------------------------- media */
+    press: [
+      { outlet: "Financial Times", title: "Bitcoin is great (for systemic theft of aid money)", url: "https://www.ft.com/content/38d95298-8b9b-486a-96d3-0c6616972abb" },
+      { outlet: "The Straits Times", kind: "Opinion", title: "The Visa story is not about layoffs but about two revolutions", url: "https://www.straitstimes.com/opinion/the-visa-story-is-not-about-layoffs-but-about-two-revolutions" },
+      { outlet: "Financial Times", title: "An anatomy of crypto-enabled cyber crime", url: "https://www.ft.com/content/52ba7c98-e7c2-4420-960b-6cb540138079" },
+      { outlet: "Harvard Working Knowledge", title: "Crypto Is Growing Up. Are Companies Ready?", url: "https://www.library.hbs.edu/working-knowledge/crypto-is-growing-up-are-companies-ready" },
+      { outlet: "The Straits Times", kind: "Opinion", title: "Cashless but confusing: Can Singapore fix its digital payments system?", url: "https://www.straitstimes.com/opinion/cashless-but-confusing-can-singapore-fix-its-digital-payments-system" },
+      { outlet: "Bloomberg", kind: "Newsletter", title: "Bloomberg Crypto, highlights", url: "https://www.bloomberg.com/news/newsletters/2022-08-25/korea-no-longer-runs-on-terra" },
+      { outlet: "The Washington Post", title: "Few crypto gains appear on tax returns. That’s changing — but not this year.", url: "https://www.washingtonpost.com/business/2022/12/29/cryptocurrency-taxes/" },
+      { outlet: "The Straits Times", kind: "Opinion", title: "What PayNow’s alias removal really signals", url: "https://www.straitstimes.com/opinion/what-paynows-alias-removal-really-signals" },
+      { outlet: "CNA", kind: "Commentary", title: "How financial influencers can make or break investment platforms like Chocolate Finance", url: "https://www.channelnewsasia.com/commentary/chocolate-finance-investment-digital-bank-run-influencer-5049141" },
+      // NOTE: on the Wix site this headline pointed to the "Crypto Is Growing Up" article. Replace the URL if there is a separate page.
+      { outlet: "Harvard Working Knowledge", title: "Blockchain’s Promise to Democratize Investor Power Faces Its First Real Tests", url: "https://www.library.hbs.edu/working-knowledge/crypto-is-growing-up-are-companies-ready" },
+      { outlet: "The Straits Times", kind: "Opinion", title: "Could Apple’s Tap to Pay be a game changer for hawkers?", url: "https://www.straitstimes.com/opinion/could-apples-tap-to-pay-be-a-game-changer-for-hawkers" },
+      { outlet: "The Straits Times", kind: "Life", title: "The crypto bros are back: ‘The hubris never really left’", url: "https://www.straitstimes.com/life/the-crypto-bros-are-back-the-hubris-never-really-left" },
+      { outlet: "CGTN", title: "Expert: Dialogue is the best solution for EU-China markets", url: "https://news.cgtn.com/news/2024-10-06/Expert-Dialogue-is-the-best-solution-for-EU-China-markets-1xtJiMbxtN6/p.html" },
+    ],
+
+    social: [
+      { title: "Which countries use Claude AI the most?", links: [["LinkedIn", "https://www.linkedin.com/feed/update/urn:li:activity:7439322457804656640/"]] },
+      { title: "Tokenized Stocks", links: [["LinkedIn", "https://www.linkedin.com/feed/update/urn:li:activity:7438916528798060545/"]] },
+      {
+        title: "Tokenized Gold",
+        links: [
+          ["LinkedIn 1", "https://www.linkedin.com/posts/camharvey_while-traditional-exchanges-comex-were-activity-7434312163248406529-IcAz/"],
+          ["LinkedIn 2", "https://www.linkedin.com/posts/camharvey_on-january-30-2026-gold-plunged-by-11-activity-7424114526188392448-xxPH/"],
+          ["YouTube", "https://www.youtube.com/watch?v=Z-P8p2NeJDY&t=11s"],
+          ["X", "https://x.com/Monetary_Metals/status/2031037970468180348"],
+        ],
+      },
+      { title: "AI and the Future of Auditing", note: "with OCBC", links: [["LinkedIn", "https://www.linkedin.com/posts/daniel-rabetti-a7034b1b_fantastic-day-today-in-our-nus-audit-analytics-activity-7437091609256808448-6xk_/"]] },
+      { title: "The Future of Digital Payments in Singapore", note: "with the CEO of NETS", links: [["LinkedIn", "https://www.linkedin.com/feed/update/urn:li:activity:7437389211915251712/"]] },
+    ],
+
+    chinese: [
+      { title: "MS最新论文 | 从诈骗到跑路：剖析层出不穷的加密货币网络犯罪", url: "https://mp.weixin.qq.com/s/GU2X_whXflpD4kjmq8XC1A" },
+      { title: "块链取证：揭示加密货币的黑暗面", url: "https://mp.weixin.qq.com/s/4w2KzhZ6EJEZLS7RsTRJcQ" },
+    ],
+
+    // [name, url]  (url may be null)
+    coverage: [
+      ["The Straits Times", "https://www.straitstimes.com/opinion/could-apples-tap-to-pay-be-a-game-changer-for-hawkers"],
+      ["Harvard Working Knowledge", "https://www.library.hbs.edu/working-knowledge/crypto-is-growing-up-are-companies-ready"],
+      ["ZeroHedge", "https://www.zerohedge.com/news/2026-03-09/while-comex-slept-tokenized-gold-revealed-signal"],
+      ["CGTN TV Global Watch", "https://www.cgtn.com/tv"],
+      ["Policy Commons", "https://policycommons.net/artifacts/3370801/an-anatomy-of-crypto-enabled-cybercrimes/4169569/"],
+      ["NUS FinTech Lab Innovation Lab Crawl", "https://fintechlab.nus.edu.sg/nus-fintech-lab-innovation-lab-crawl/"],
+      ["Accounting Today", "https://www.accountingtoday.com/news/cybercriminals-starting-to-mimic-corporate-structures-to-launch-more-sophisticated-attacks"],
+      ["Bloomberg Opinion", "https://www.bloomberg.com/opinion/articles/2022-09-07/does-elon-musk-know-how-mergers-work"],
+      ["Thalēs | Alternative Intelligence", null],
+      ["Science Blog", "https://scienceblog.com/533427/unraveling-how-cybercriminals-extort-businesses-worldwide/"],
+      ["Bolly Inside", "https://www.bollyinside.com/news/anatomy-of-cybercrime-facilitated-by-cryptocurrencies/"],
+      ["CourseHero", "https://www.coursehero.com/file/221206888/SSRN-id4188661pdf/"],
+      ["Yahoo", "https://www.yahoo.com/video/dps-cyber-security-crypto-recovery-210226026.html"],
+      ["Duke Fuqua Insights", "https://www.fuqua.duke.edu/duke-fuqua-insights/cam-harvey-unraveling-how-cybercriminals-extort-businesses-worldwide"],
+      ["Telfer School of Management", "https://telfer.uottawa.ca/en/events/202303211430-telfer-research-seminar-series-and-centre-for-a-responsible-wealth-transition-daniel-rabetti/"],
+      ["Columbia Engineering", "https://godigital.engineering.columbia.edu/content/talk-details-4242023"],
+      ["FinExpert", "https://www.finexpert.info/newsletter/newsletter-dec922"],
+      ["Dataconomy", "https://dataconomy.com/2022/08/26/crypto-enabled-cybercrimes-are-on-the-rise/"],
+      ["CryptoNewCoins", "https://cryptonewcoins.com/52ba7c98-e7c2-4420-960b-6cb540138079/"],
+      ["OODA Loop", "https://www.oodaloop.com/technology/2022/08/24/an-anatomy-of-crypto-enabled-cyber-crime/"],
+      ["Diginomica", "https://diginomica.com/crypto-crime-spreading-and-hard-solve-says-report"],
+      ["Everything is Crypto", "https://everythingiscrypto.net/an-anatomy-of-crypto-enabled-cyber-crime/"],
+      ["News Logic", "https://newslogic.in/world/an-anatomy-of-crypto-enabled-cyber-crime/"],
+      ["Computer Crime Research Center", "https://www.crime-research.org/news/08.26.2022/4090/"],
+      ["WorldNewsEra", "https://worldnewsera.com/news/education/los-angeles-unified-carrying-focus-on-recovery-into-new-school-year/"],
+      ["Business Lend", "https://www.businesslend.com/technology/an-anatomy-of-crypto-enabled-cyber-crime/"],
+      ["OUCI", "https://ouci.dntb.gov.ua/en/works/4MnaGjzl/"],
+      ["Readkong", "https://www.readkong.com/page/an-anatomy-of-crypto-enabled-cybercrimes-5405528"],
+      ["Biz.Crast", "https://biz.crast.net/crypto-crime-is-spreading-and-it-is-difficult-to-solve-says-report/"],
+      ["GaaMagazine", "https://gaamagazine.com/an-anatomy-of-crypto-enabled-cybercrime/"],
+      ["CryptoNewsBTC", "https://cryptonewsbtc.org/2022/08/25/an-anatomy-of-crypto-enabled-cyber-crime/"],
+      ["MetFabTech", "https://metfabtech.com/crypto-news/an-anatomy-of-encrypted-cybercrime/"],
+      ["BeamStart", "https://beamstart.com/news/an-anatomy-of-crypto-enabled-16613274032248"],
+      ["GoodNewsSL", "https://goodnewsl.com/tech/an-anatomy-of-crypto-enabled-cyber-crime/"],
+      ["PedFire", "https://pedfire.com/an-anatomy-of-crypto-enabled-cyber-crime/"],
+      ["CryptoSaurus", "https://cryptosaurus.tech/ransomware-gang-is-now-committing-extortion-thrice-study-finds/"],
+      ["OrfiNews", "https://orfinews.com/analysis/an-anatomy-of-crypto-enabled-cyber-crime/"],
+      ["BeInCrypto", "https://beincrypto.com/ransomware-gangs-now-hustling-triple-extortions-study-finds/"],
+      ["PwC", "https://www.pwc.com/us/en/library/covid-19/cyber-attacks.html"],
+      ["Goldman Sachs", null],
+      ["The Marker", null],
+      ["Quantpedia", null],
+      ["Globes", null],
+    ],
+
+    /* --------------------------------------------------------------- events */
+    events: {
+      // start / end are ISO dates (YYYY-MM-DD). Past items move to the archive automatically.
+      upcoming: [
+        { start: "2026-11-19", end: "2026-11-20", t: "The Federal Reserve Bank of Cleveland Annual Conference", role: "Committee", city: "Cleveland", country: "USA", url: "https://www.clevelandfed.org/events/ev-20261119-financial-stability-conference" },
+        { start: "2026-11-19", end: "2026-11-20", t: "36th Annual Conference on Financial Economics and Accounting", city: "Toronto", country: "Canada" },
+        { start: "2026-11-23", end: "2026-11-23", t: "2026 Tokenomics", role: "Committee", city: "Singapore", country: "Singapore", url: "https://cber-forum.org/tokenomics-2026" },
+        { start: "2026-12-01", end: "2026-12-01", t: "Sydney Banking and Financial Stability Conference", city: "Sydney", country: "Australia", url: "https://sbfc.sydney.edu.au/" },
+        { start: "2026-12-03", end: "2026-12-05", t: "AI for Finance Leaders, NUS Executive Education", role: "Program Director", city: "Singapore", country: "Singapore", url: "https://executive-education.nus.edu.sg/programmes/ai-agent-for-finance/" },
+        { start: "2026-12-05", end: "2026-12-07", t: "2026 SFS Cavalcade Asia-Pacific", city: "Hong Kong", country: "Hong Kong", url: "https://sfs.org/sfs-cavalcade-asia-pacific-2026/" },
+        { start: "2027-01-02", end: "2027-01-05", t: "2027 Hawai‘i Accounting Research Conference (HARC)", role: "Committee", city: "Honolulu", country: "USA", url: "https://manoa.hawaii.edu/harc/" },
+        { start: "2027-01-03", end: "2027-01-05", t: "2027 American Finance Association (AFA) Annual Meeting", city: "Washington, D.C.", country: "USA", url: "https://afajof.org/annual-meeting/" },
+        { start: "2027-02-16", end: "2027-02-16", t: "HKUST Accounting Seminar", city: "Hong Kong", country: "Hong Kong" },
+        { start: "2027-05-24", end: "2027-05-27", t: "ABFER 14th Annual Conference", role: "Conference Organizer", city: "Singapore", country: "Singapore", url: "https://www.abfer.org/events/abfer-events/annual-conference/450" },
+      ],
+
+      // dup: true = the same visit already appears in the academic list (kept off the globe count)
+      regulators: [
+        e(2026, "Monetary Authority of Singapore (MAS)", "Singapore", "Singapore"),
+        e(2025, "Securities and Exchange Commission (SEC)", "Washington, D.C.", "USA", { dup: true }),
+        e(2025, "International Monetary Fund (IMF)"),
+        e(2025, "ETHDenver Festival", "Denver", "USA", { dup: true }),
+        e(2024, "European Systemic Risk Board", null, null, { dup: true }),
+        e(2024, "Bank of Finland", "Helsinki", "Finland", { dup: true }),
+        e(2024, "Swiss National Bank", "Zurich", "Switzerland", { dup: true }),
+        e(2024, "Bank of Japan, FinTech Center, Payment and Settlement Systems Department", "Tokyo", "Japan"),
+        e(2024, "Singapore Fintech Festival", "Singapore", "Singapore"),
+        e(2023, "Bank of Italy", "Rome", "Italy", { dup: true }),
+        e(2023, "Bank of Canada", null, "Canada", { dup: true }),
+        e(2023, "The Federal Reserve (FED), Cyber Monitoring Community of Interest", null, "USA"),
+        e(2022, "OCC Symposium on the Implications of Financial Technology in Banking", "Washington, D.C.", "USA"),
+        e(2022, "European Banking Authority", null, "France"),
+        e(2022, "Federal Reserve Bank (FED) of Saint Louis", "St. Louis", "USA", { dup: true }),
+        e(2022, "OCC, Department of the Treasury", "Washington, D.C.", "USA"),
+        e(2022, "Anti-Money Laundering Authority Conference", null, "Israel"),
+        e(2021, "International Association for Quantitative Finance", "New York", "USA"),
+        e(2020, "UK Crypto Summit", "London", "UK"),
+      ],
+
+      academic: [
+        /* 2026 */
+        e(2026, "MIT, Financial Regulation in an Era of Innovation and Disruption", "Cambridge", "USA", { url: "https://mitsloan.mit.edu/events/2026-10-29-financial-regulation-era-innovation-and-disruption#featured-speakers" }),
+        e(2026, "American Accounting Association (AAA) Annual Meeting", "Las Vegas", "USA", { role: "Panelist", url: "https://aaahq.org/Meetings/2026/AAA-Global-Connect" }),
+        e(2026, "European Accounting Association (EAA) Annual Meeting", "Prague", "Czech Republic", { role: "Panelist", url: "https://eaa-online.org/congress-2026/" }),
+        e(2026, "Asian Blockchain & Crypto Conference (ABC²)", "Hong Kong", "Hong Kong"),
+        e(2026, "Central Bank Research Association Conference", null, "Denmark"),
+        e(2026, "J.P. Morgan Center for Commodities Research Symposium", "Denver", "USA"),
+        e(2026, "CICF Annual Meeting", "Hong Kong", "Hong Kong"),
+        e(2026, "6th Annual CBER Conference, NYU Stern", "New York", "USA"),
+        e(2026, "FIRS Conference", "Miami", "USA"),
+        e(2026, "ABFER Annual Meeting", "Singapore", "Singapore"),
+        e(2026, "NBS Accounting Conference", "Singapore", "Singapore"),
+        e(2026, "PolyU Digital Finance Symposium", "Hong Kong", "Hong Kong"),
+        e(2026, "MFA Annual Meeting", "Chicago", "USA"),
+        e(2026, "Wharton Initiative on Financial Policy and Regulation (WIFPR) Roundtable", "Philadelphia", "USA"),
+        e(2026, "American Finance Association (AFA) Annual Meeting", "Philadelphia", "USA"),
+
+        /* 2025 */
+        e(2025, "Journal of Accounting & Economics Conference", "Philadelphia", "USA", { url: "https://accounting.wharton.upenn.edu/jae-2025/" }),
+        e(2025, "Global AI Finance Research Conference", "Hong Kong", "Hong Kong"),
+        e(2025, "CBER CtCe Conference", "New York", "USA"),
+        e(2025, "Entrepreneurship in the Age of AI Conference", null, "USA", { loc: "California, USA" }),
+        e(2025, "Annual Meeting of the Central Bank Research Association (CEBRA), HBS", "Boston", "USA"),
+        e(2025, "China International Conference in Finance", "Shenzhen", "China"),
+        e(2025, "Global Entrepreneurship and Innovation Research Conference", null, "Taiwan"),
+        e(2025, "Western Finance Association (WFA) Meeting", null, "USA"),
+        e(2025, "ISAFE China Conference", "Beijing", "China"),
+        e(2025, "Guanghua School of Management, Peking University", "Beijing", "China"),
+        e(2025, "Finance and Accounting 2025 Symposium, Westminster Business School", "London", "UK"),
+        e(2025, "SAIF Annual Research Conference", "Shanghai", "China"),
+        e(2025, "5th CBER Conference", "New York", "USA"),
+        e(2025, "HBS Information, Markets, and Organizations (IMO) Conference", "Boston", "USA"),
+        e(2025, "18th Annual Behavioural Finance Conference, Cardiff University", "Cardiff", "UK"),
+        e(2025, "Conference on Fintech, AI & Big Data in Business", "Hong Kong", "Hong Kong"),
+        e(2025, "ABFER Annual Conference", "Singapore", "Singapore"),
+        e(2025, "Securities and Exchange Commission (SEC)", "Washington, D.C.", "USA"),
+        e(2025, "University of Texas Forensic Finance Conference, UT Austin", "Austin", "USA"),
+        e(2025, "Wharton DeFi-Financial Policy Roundtable", "Washington, D.C.", "USA"),
+        e(2025, "Harvard Business School, Session on Blockchain, Crypto, and DeFi Research", "Boston", "USA"),
+        e(2025, "ETHDenver Festival", "Denver", "USA"),
+        e(2025, "Hawai‘i Accounting Research Conference", "Honolulu", "USA"),
+
+        /* 2024 */
+        e(2024, "Hawai‘i Accounting Research Conference", "Honolulu", "USA"),
+        e(2024, "China Tech-Fin Research Conference", "Shanghai", "China", { award: true }),
+        e(2024, "Tokenomics Conference", "Tokyo", "Japan", { url: "https://tokenomics2024.hku-nft.com/" }),
+        e(2024, "NUS Named Professorship, Cultural Centre Atrium", "Singapore", "Singapore"),
+        e(2024, "CBER Crafting the Cryptoeconomy (CtCe) Conference", "New York", "USA"),
+        e(2024, "Vietnam Symposium in Banking and Finance", "Hanoi", "Vietnam", { url: "https://vsbf2024.sciencesconf.org/resource/page/id/2" }),
+        e(2024, "Tsinghua University, School of Economics and Management, Workshop", "Beijing", "China", { url: "https://www.sem.tsinghua.edu.cn/en/info/1128/8801.htm" }),
+        e(2024, "Peking University, Guanghua School of Management, Workshop", "Beijing", "China", { url: "https://mp.weixin.qq.com/s/xjSPVewZiLQP_6THu6ltyw" }),
+        e(2024, "UIBE, School of Banking and Finance, Workshop", "Beijing", "China", { url: "https://mp.weixin.qq.com/s/DvULVxmNSZgZtk7fONqOYA" }),
+        e(2024, "7th Cryptocurrency Research Conference", "Dubai", "UAE"),
+        e(2024, "AAA Annual Meeting", null, null, { role: "Track Chair" }),
+        e(2024, "China International Conference in Finance", "Beijing", "China", { url: "https://www.cicfconf.org/2024/m/index.html" }),
+        e(2024, "Tsinghua University and Cornell University, Blockchain Summer School", "Beijing", "China"),
+        e(2024, "FMA Asia/Pacific Conference", "Seoul", "South Korea"),
+        e(2024, "IESE Tax Conference", "Barcelona", "Spain"),
+        e(2024, "Finance and Accounting 2024 Symposium", "London", "UK"),
+        e(2024, "IC3 2024 Blockchain Camp @ Cornell Tech", "New York", "USA"),
+        e(2024, "Research Symposium on Finance and Economics (RSFE)", null, null, { award: true }),
+        e(2024, "RiskLab/BoF/ESRB Conference on AI and Systemic Risk Analytics", "Helsinki", "Finland", { url: "https://risklab.fi/events/sra-2024/" }),
+        e(2024, "SNB-CIF Conference on Cryptoassets and Financial Innovation", "Zurich", "Switzerland", { url: "https://www.snb.ch/en/services-events/events/scientific-conferences/other_academic_conferences/sem_2024_05_24" }),
+        e(2024, "SFS Cavalcade North America, Georgia State University", "Atlanta", "USA", { url: "https://sfs.org/sfs-cavalcade-north-america-2024/" }),
+        e(2024, "Eurasia Conference", "Vienna", "Austria", { url: "https://eurasiaconferences.com/events/vienna/2024/business-management-finance-economics-and-marketing" }),
+        e(2024, "NUS Accounting Research Symposium (participated)", "Singapore", "Singapore", { url: "https://bschool.nus.edu.sg/accounting/the-2024-nus-accounting-research-symposium/" }),
+        e(2024, "Hong Kong University Summer Conference", "Hong Kong", "Hong Kong", { url: "https://hku-tlv.org/" }),
+        e(2024, "FeAT International Conference on Artificial Intelligence", "Taipei", "Taiwan", { url: "https://2024feat.mcu.edu.tw/" }),
+        e(2024, "Tri-University Accounting Conference (NTU, NUS, and SMU)", "Singapore", "Singapore"),
+        e(2024, "14th Financial Markets and Corporate Governance Conference, Monash University", null, null, { award: true, url: "https://www.monash.edu.my/pages/upcoming/financial-markets-and-corporate-governance-conference-2024" }),
+        e(2024, "Florida International University", "Miami", "USA"),
+        e(2024, "ICMA Centre, Henley Business School, University of Reading", "Reading", "UK"),
+
+        /* 2023 */
+        e(2023, "Global AI Finance Research Conference", "Ho Chi Minh City", "Vietnam", { award: true, url: "http://aifinconf.org/main/main.php" }),
+        e(2023, "New Zealand Finance Meeting, Auckland University of Technology", "Auckland", "New Zealand", { url: "https://acfr.aut.ac.nz/conferences-and-events/2023-nzfm" }),
+        e(2023, "36th Australasian Finance and Banking Conference, UNSW Business School", "Sydney", "Australia", { url: "https://www.unsw.edu.au/business/our-schools/banking-finance/news-events/australasian-finance-banking-conference" }),
+        e(2023, "6th Sydney Market Microstructure and Digital Finance Meeting", "Sydney", "Australia", { m: "Dec" }),
+        e(2023, "Singapore Scholars Symposium, Nanyang Technological University", "Singapore", "Singapore", { m: "Nov" }),
+        e(2023, "INSEAD Asia Campus", "Singapore", "Singapore", { m: "Nov" }),
+        e(2023, "Singapore Fintech Festival", "Singapore", "Singapore", { m: "Nov" }),
+        e(2023, "Capital Market Research in the Era of AI Conference, HKUST", "Hong Kong", "Hong Kong", { m: "Nov", url: "https://abfer.org/events/abfer-events/specialty-conference/348:sc2023-cfp-nov" }),
+        e(2023, "Vietnam Symposium in Banking and Finance", null, "Vietnam", { m: "Oct", url: "https://vsbf2023.sciencesconf.org/" }),
+        e(2023, "Bank of Italy, P2P Financial Systems Conference", "Rome", "Italy", { m: "Sep", url: "https://www.p2pfisy.com/speakers" }),
+        e(2023, "GSU-RFS FinTech Conference, Georgia State University", "Atlanta", "USA", { m: "Sep", url: "https://gsufintechconf.com/" }),
+        e(2023, "CBER Symposium: Auditing DeFi Applications", null, null, { m: "Sep", url: "https://www.cber-forum.org/webinars" }),
+        e(2023, "50th EFA Annual Meeting", "Amsterdam", "Netherlands", { m: "Jul", url: "https://efa2023.efa-meetings.org/" }),
+        e(2023, "MIT Asia Accounting Conference, SMU", "Singapore", "Singapore", { m: "Jul", role: "Discussant" }),
+        e(2023, "China International Conference in Finance", "Shanghai", "China", { m: "Jul" }),
+        e(2023, "CES China Annual Conference", "Wuhan", "China", { m: "Jul", award: true }),
+        e(2023, "Finance and Accounting Annual Research Symposium, University of Westminster", "London", "UK", { m: "Jun" }),
+        e(2023, "Bank of Canada, Networks in Modern Financial and Payments Systems Conference", null, "Canada", { m: "Jun" }),
+        e(2023, "The SBS International Conference for Finance", null, "China", { m: "Jun" }),
+        e(2023, "Financial Management Association European Conference", "Aalborg", "Denmark", { m: "Jun", url: "https://www.fmaconferences.org/Aalborg/AalborgProgram.htm" }),
+        e(2023, "Asian Bureau of Finance and Economic Research", "Singapore", "Singapore", { m: "May", url: "https://abfer.org/" }),
+        e(2023, "Blockchain and Impact Conference", "Singapore", "Singapore", { m: "Apr" }),
+        e(2023, "Financial Econometrics Conference", "Lancaster", "UK", { m: "Mar" }),
+        e(2023, "Telfer School of Management, University of Ottawa", "Ottawa", "Canada", { m: "Mar" }),
+        e(2023, "Interdisciplinary Challenges in Financial Data Science Conference", null, "Israel", { m: "Mar" }),
+        e(2023, "Pan-Asian Online Digital-Economy", "Hong Kong", "Hong Kong", { m: "Mar", url: "https://cbade.hkbu.edu.hk/mr-daniel-rabetti-from-tel-aviv-university-and-cornell-university/" }),
+        e(2023, "Bocconi University", "Milan", "Italy", { m: "Feb" }),
+        e(2023, "Hong Kong City University (CityU)", "Hong Kong", "Hong Kong", { m: "Feb" }),
+        e(2023, "Singapore Management University (SMU)", "Singapore", "Singapore", { m: "Feb" }),
+        e(2023, "Hong Kong University (HKU)", "Hong Kong", "Hong Kong", { m: "Feb" }),
+        e(2023, "National University of Singapore (NUS)", "Singapore", "Singapore", { m: "Feb" }),
+        e(2023, "Copenhagen Business School (CBS)", "Copenhagen", "Denmark", { m: "Feb" }),
+        e(2023, "Hebrew University", "Jerusalem", "Israel", { m: "Feb" }),
+        e(2023, "London Business School (LBS)", "London", "UK", { m: "Jan" }),
+        e(2023, "Harvard Business School (HBS)", "Boston", "USA", { m: "Jan" }),
+        e(2023, "Stern School of Business, New York University (NYU)", "New York", "USA", { m: "Jan" }),
+        e(2023, "Naveen Jindal School of Management, University of Texas at Dallas (UTDallas)", "Dallas", "USA", { m: "Jan" }),
+        e(2023, "D’Amore-McKim School of Business, Northeastern University (NEU)", "Boston", "USA", { m: "Jan" }),
+        e(2023, "American Finance Association Annual Meeting", "New Orleans", "USA", { m: "Jan" }),
+        e(2023, "Hawai‘i Accounting Research Conference", "Honolulu", "USA", { m: "Jan" }),
+
+        /* 2022 */
+        e(2022, "World Finance & Banking Symposium, Florida International University", "Miami", "USA", { m: "Dec" }),
+        e(2022, "35th Australasian Finance and Banking Conference", null, "Australia", { m: "Dec" }),
+        e(2022, "Global AI Finance Research Conference", "Singapore", "Singapore", { m: "Dec" }),
+        e(2022, "Korean Securities Association, Annual Conference", "Seoul", "South Korea", { m: "Dec", award: true }),
+        e(2022, "New Zealand Financial Meeting", null, "New Zealand", { m: "Dec" }),
+        e(2022, "5th UWA Blockchain and Cryptocurrency Conference", "Perth", "Australia", { m: "Nov", award: true }),
+        e(2022, "2022 International Conference on Derivatives and Capital Markets", null, "China"),
+        e(2022, "Journal of Accounting & Economics Conference", "Chapel Hill", "USA", { m: "Oct", url: "https://na.eventscloud.com/website/48114/home/" }),
+        e(2022, "Community Banking Research Conference (Federal Reserve / Conference of State Bank Supervisors)", null, null, { url: "https://www.communitybanking.org/conferences/2022" }),
+        e(2022, "Vietnam Symposium in Banking and Finance", null, null, { m: "Oct" }),
+        e(2022, "Johnson School of Management, Cornell University", "Ithaca", "USA", { m: "Sep" }),
+        e(2022, "Olin Business School, Washington University in St. Louis", "St. Louis", "USA", { m: "Sep" }),
+        e(2022, "Academy of Behavioral Finance & Economics, 15th Annual Meeting", "Los Angeles", "USA", { m: "Sep" }),
+        e(2022, "18th Annual Haskell & White Academic Conference, California State University", "Fullerton", "USA", { m: "Sep" }),
+        e(2022, "8th IWH-FIN-FIRE Workshop on “Challenges to Financial Stability”", null, "Germany", { m: "Aug" }),
+        e(2022, "American Accounting Association 2022 Annual Meeting", null, "USA", { m: "Aug" }),
+        e(2022, "Asian Finance Association Annual Meeting", "Hong Kong", "Hong Kong", { m: "Aug" }),
+        e(2022, "International Risk Management Conference", null, "Italy", { m: "Jul" }),
+        e(2022, "29th Finance Forum", null, "Spain", { m: "Jul" }),
+        e(2022, "China International Risk Forum", null, "China", { m: "Jul", award: true }),
+        e(2022, "Asia-Pacific Association of Derivatives", null, "South Korea", { m: "Jul" }),
+        e(2022, "FMA European Conference", null, "France", { m: "Jul" }),
+        e(2022, "Finance PhD Workshop, Université Paris Dauphine", "Paris", "France", { m: "Jul" }),
+        e(2022, "Berlin-Vallendar Tax Conference, WHU - Otto Beisheim School of Management", null, "Germany", { m: "Jun" }),
+        e(2022, "Research Symposium on Finance and Economics, Krea University", null, "India", { m: "Jun" }),
+        e(2022, "Finance and Accounting Research Symposium, Westminster University", "London", "UK", { m: "Jun" }),
+        e(2022, "Tel Aviv Accounting Conference, Tel Aviv University", "Tel Aviv", "Israel", { m: "Jun" }),
+        e(2022, "4th China Derivatives Youth Forum Conference, Xi’an Jiaotong-Liverpool University", "Suzhou", "China", { m: "Jun" }),
+        e(2022, "Global Management Accounting Research Symposium, Michigan University", null, "USA", { m: "Jun" }),
+        e(2022, "China Fintech Research Conference", null, "China", { m: "Jun" }),
+        e(2022, "Financial Markets and Corporate Governance Conference", null, null, { m: "Apr" }),
+
+        /* 2021 */
+        e(2021, "Tel Aviv University PhD Accounting Consortium", "Tel Aviv", "Israel", { m: "Dec" }),
+        e(2021, "Blockchain Research Institute Conference, Tel Aviv University", "Tel Aviv", "Israel", { m: "Dec" }),
+        e(2021, "4th UWA Blockchain and Cryptocurrency Conference", "Perth", "Australia", { m: "Nov", award: true }),
+        e(2021, "Tokenomics 2021 Conference, NYU", "New York", "USA", { m: "Nov" }),
+        e(2021, "5th Shanghai-Edinburgh-London Fintech Conference", null, null, { m: "Oct" }),
+        e(2021, "Frontiers in International Finance and Banking", null, null, { m: "Oct" }),
+        e(2021, "IWH-FIN-FIRE Workshop on “Challenges to Financial Stability”", null, "Germany", { m: "Aug" }),
+        e(2021, "Journal of Accounting Research Conference, Chicago Booth", "Chicago", "USA", { m: "May" }),
+        e(2021, "Crypto and Blockchain Economics Research (CBER) Conference, Cornell University", null, "USA", { m: "Apr" }),
+        e(2021, "Sustainable Financial Innovation Centre (SFiC) Annual Conference, University of Birmingham", "Birmingham", "UK", { m: "Jan" }),
+
+        /* 2020 */
+        e(2020, "4th Shanghai-Edinburgh Fintech Conference, Edinburgh Business School", "Edinburgh", "UK", { m: "Oct" }),
+        e(2020, "Third Bergen FinTech Conference, Norwegian School of Economics", "Bergen", "Norway", { m: "Oct" }),
+      ],
+    },
+
+    /* --------------------------------------------------------------- videos */
+    videos: [
+      { id: "_A67UmJ8vZY", year: 2026, venue: "MIT", title: "Financial Regulation in an Era of Innovation and Disruption" },
+      { id: "rcFVqWyaC9I", year: 2026, venue: "Wharton policy roundtable", title: "Tokenizing Real-World Assets" },
+      { id: "lhPiPTtqKo0", start: 450, year: 2025, venue: "JAE Conference", title: "Auditing Smart Contracts" },
+      { id: "TnPoGQ9t8_Y", year: 2023, venue: "CBER Seminar", title: "Auditing DeFi Applications" },
+      { id: "ivptYyH0sQQ", year: 2022, venue: "FED Community Banking Conference", title: "Information and Bank Lending Terms" },
+      { id: "ibo07yNwG_U", year: 2022, venue: "European Banking Authority, Policy Research Workshop", title: "Tax-Loss Harvesting with Cryptocurrencies" },
+      { id: "T1LEyiLIsx0", year: 2021, venue: "JAR Conference", title: "2021 Journal of Accounting Research Conference, Day 2" },
+    ],
+
+    /* -------------------------------------------------------------- journey */
+    journey: {
+      quote: "The only impossible journey is the one you never begin.",
+      quoteBy: "Tony Robbins",
+      feature: {
+        outlet: "NUS BizBeat",
+        title: "Decoding the Pros and Cons of Decentralised Finance",
+        url: "https://bizbeat.nus.edu.sg/faculty/decoding-the-pros-and-cons-of-decentralised-finance/",
+      },
+      stories: [
+        {
+          title: "Lo Yusheng",
+          text: "Celebrating Chinese New Year in Singapore is a vibrant and joyful experience, blending delicious flavors with the rich tradition of seeking prosperity and unity. The festive dish “Lo Yusheng”, with its colorful presentation and the lively custom of tossing it high, embodies the spirit of renewal and togetherness, making it a cherished part of the holiday’s festivities.",
+          img: "assets/lo-yusheng.jpg",
+          alt: "A plate of Lo Yusheng",
+        },
+        {
+          wide: true,
+          title: "NUS MSc Accounting 23/24",
+          text: "I had a fantastic experience with the most talented group of students!",
+          img: "assets/nus-msc-accounting.jpg",
+          alt: "Group photo with the NUS MSc Accounting class of 23/24",
+        },
+        {
+          title: "Yummy Street Food",
+          text: "The food courts in Singapore are a culinary mosaic, offering an array of delicious and accessible dishes that tantalize the taste buds with flavors from around the world. It’s a place where tradition meets innovation, creating a vibrant dining experience for everyone.",
+          img: "assets/street-food.jpg",
+          alt: "Plates of food at a Singapore food court",
+        },
+        {
+          title: "Singapore Charm",
+          text: "It’s impossible not to fall in love with Singapore, a place that captivates the heart with its stunning skyline, lush greenery, and melting pot of cultures. From its vibrant food scene to its innovative architecture and warm, welcoming people, Singapore embodies a world of beauty and diversity that makes every moment spent here unforgettable.",
+          img: "assets/singapore.jpg",
+          alt: "The Supertrees at Gardens by the Bay at night",
+        },
+      ],
+    },
+
+    /* ----------------------------------------------- city coordinates (globe) */
+    home: "Singapore",
+    cities: {
+      "Singapore": [1.35, 103.82], "Hong Kong": [22.32, 114.17], "New York": [40.71, -74.01],
+      "Boston": [42.36, -71.06], "Cambridge": [42.37, -71.11], "Philadelphia": [39.95, -75.17],
+      "Washington, D.C.": [38.91, -77.04], "Chicago": [41.88, -87.63], "Denver": [39.74, -104.99],
+      "Las Vegas": [36.17, -115.14], "Miami": [25.76, -80.19], "Austin": [30.27, -97.74],
+      "Dallas": [32.78, -96.8], "New Orleans": [29.95, -90.07], "Honolulu": [21.31, -157.86],
+      "Atlanta": [33.75, -84.39], "Ithaca": [42.44, -76.5], "St. Louis": [38.63, -90.2],
+      "Los Angeles": [34.05, -118.24], "Fullerton": [33.87, -117.92], "Chapel Hill": [35.91, -79.06],
+      "Cleveland": [41.5, -81.69], "Toronto": [43.65, -79.38], "Ottawa": [45.42, -75.7],
+      "London": [51.51, -0.13], "Cardiff": [51.48, -3.18], "Reading": [51.45, -0.97],
+      "Lancaster": [54.05, -2.8], "Edinburgh": [55.95, -3.19], "Birmingham": [52.49, -1.89],
+      "Prague": [50.08, 14.44], "Zurich": [47.37, 8.54], "Helsinki": [60.17, 24.94],
+      "Vienna": [48.21, 16.37], "Barcelona": [41.39, 2.17], "Amsterdam": [52.37, 4.9],
+      "Rome": [41.9, 12.5], "Milan": [45.46, 9.19], "Copenhagen": [55.68, 12.57],
+      "Aalborg": [57.05, 9.92], "Paris": [48.86, 2.35], "Bergen": [60.39, 5.32],
+      "Tel Aviv": [32.09, 34.78], "Jerusalem": [31.77, 35.21], "Dubai": [25.2, 55.27],
+      "Beijing": [39.9, 116.41], "Shanghai": [31.23, 121.47], "Shenzhen": [22.54, 114.06],
+      "Wuhan": [30.59, 114.31], "Suzhou": [31.3, 120.59], "Tokyo": [35.68, 139.69],
+      "Seoul": [37.57, 126.98], "Taipei": [25.03, 121.57], "Hanoi": [21.03, 105.85],
+      "Ho Chi Minh City": [10.82, 106.63], "Sydney": [-33.87, 151.21], "Perth": [-31.95, 115.86],
+      "Auckland": [-36.85, 174.76],
+    },
+  };
+})();
