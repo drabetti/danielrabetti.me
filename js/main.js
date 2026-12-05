@@ -221,7 +221,7 @@
       if (state.q) {
         var q = norm(state.q);
         out = out.filter(function (e) {
-          return norm([e.t, e.city, e.country, e.loc, e.role, e.y, e.m, e.award ? "best paper award" : ""].filter(Boolean).join(" ")).indexOf(q) >= 0;
+          return norm([e.t, e.city, e.country, e.loc, e.role, e.y, e.m, e.award ? "best paper award " + (e.award === true ? "" : e.award) : ""].filter(Boolean).join(" ")).indexOf(q) >= 0;
         });
       }
       return out;
@@ -256,7 +256,7 @@
           '<span class="row__when"><b>' + e.y + "</b>" + (e.m ? " " + e.m : "") + "</span>" +
           '<span class="row__title">' + esc(e.t) +
           (e.role ? '<span class="badge">' + esc(e.role) + "</span>" : "") +
-          (e.award ? '<span class="badge badge--award">★ Best paper award</span>' : "") + "</span>" +
+          (e.award ? '<span class="badge badge--award">★ ' + esc(e.award === true ? "Best paper award" : e.award) + "</span>" : "") + "</span>" +
           '<span class="row__loc">' + esc(place(e)) + "</span>" +
           (e.url ? '<a class="row__go" href="' + esc(e.url) + '" ' + EXT + ' aria-label="Event page: ' + esc(e.t) + '">' + ARROW + "</a>" : "<span></span>") +
           "</li>";

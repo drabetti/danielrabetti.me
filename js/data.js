@@ -9,7 +9,8 @@
 
   // Academic / policy event:  e(year, title, city, country, { m, role, award, url, loc })
   //   m     = month label (optional)        role  = "Panelist", "Discussant", ...
-  //   award = true for a best paper award   url   = link to the event page
+  //   award = true for a best paper award, or the award's name in quotes
+  //   url   = link to the event page
   //   loc   = free-text place when there is no city to put on the globe
   const e = (y, t, city, country, o) =>
     Object.assign({ y, t, city: city || null, country: country || null }, o || {});
@@ -35,9 +36,8 @@
       "AI in finance and auditing",
     ],
 
-    // Best paper awards that are not attached to a row in the talks archive.
-    // (SFS Cavalcade, Best Paper in Corporate Finance.)
-    extraAwards: 1,
+    // Best paper awards that are not attached to a row in the talks archive (none at the moment).
+    extraAwards: 0,
 
     marquee: [
       "Financial Times", "Bloomberg", "The Washington Post", "The Straits Times",
@@ -322,6 +322,8 @@
         e(2026, "American Finance Association (AFA) Annual Meeting", "Philadelphia", "USA"),
 
         /* 2025 */
+        e(2025, "SFS Cavalcade Asia-Pacific", null, null, { award: "Best Corporate Finance Paper", url: "https://sfs.org/cavalcade-best-paper-in-corporate-finance/" }),
+        e(2025, "FMA Annual Meeting", null, null, { award: "Best Corporate Governance Paper" }),
         e(2025, "Journal of Accounting & Economics Conference", "Philadelphia", "USA", { url: "https://accounting.wharton.upenn.edu/jae-2025/" }),
         e(2025, "Global AI Finance Research Conference", "Hong Kong", "Hong Kong"),
         e(2025, "CBER CtCe Conference", "New York", "USA"),
