@@ -25,6 +25,14 @@ Edit `js/data.js` and save.
 - **New press item, highlight or video**: add an entry to `press`, `highlights` or `videos` (a video needs only its YouTube id).
 - The four numbers in the About section are counted from the lists, so they update on their own.
 - Change `profile.updated` for the "Last update" line in the footer.
+- After changing `css/style.css` or a file in `js/`, raise the `?v=` number on its line in `index.html`
+  (one near the top, three at the bottom). Otherwise returning visitors keep the old file for a few minutes.
+
+## Student programs panel
+
+The "Executive Education and other programs" panel beside the bio is in `index.html` (search for `programs`).
+Its three course buttons are switched off for now. When a course page exists, replace that course's
+`<button class="prog" ... disabled>` with `<a class="prog" href="...">` and its closing tag with `</a>`.
 
 ## Preview on this computer
 

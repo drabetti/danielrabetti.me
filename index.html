@@ -30,7 +30,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <!-- The ?v= number makes browsers fetch the new file: raise it whenever the CSS or a script changes. -->
+  <link rel="stylesheet" href="css/style.css?v=8">
 
   <script type="application/ld+json">
   {
@@ -103,7 +104,7 @@
   <header class="hero" id="top">
     <canvas class="hero__canvas" id="net" aria-hidden="true"></canvas>
 
-    <div class="wrap">
+    <div class="wrap hero__grid">
       <div class="hero__copy">
         <p class="eyebrow hero__eyebrow"><span class="live" aria-hidden="true"></span>NUS Business School <span class="sep">/</span> Singapore <span class="sgt" id="sgt"></span></p>
 
@@ -140,6 +141,22 @@
           <a class="btn btn--line magnetic" href="https://discovery.nus.edu.sg/24895-daniel-rabetti" target="_blank" rel="noopener">NUS</a>
         </div>
       </div>
+
+      <!-- Student area. The three buttons are switched off until the login pages exist:
+           to turn one on, replace its <button ... disabled> with a link to the course page. -->
+      <section class="programs" id="programs" aria-labelledby="programsTitle">
+        <p class="eyebrow programs__eyebrow">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          Student login
+        </p>
+        <h2 class="programs__title" id="programsTitle">Executive Education and other programs</h2>
+        <ul class="programs__list">
+          <li><button class="prog" type="button" disabled aria-describedby="programsNote"><span class="prog__n">01</span><span class="prog__name">AI for Finance Leaders</span><svg class="prog__lock" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></button></li>
+          <li><button class="prog" type="button" disabled aria-describedby="programsNote"><span class="prog__n">02</span><span class="prog__name">MSc Audit Analytics &amp; AI</span><svg class="prog__lock" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></button></li>
+          <li><button class="prog" type="button" disabled aria-describedby="programsNote"><span class="prog__n">03</span><span class="prog__name">MSc Data Analytics</span><svg class="prog__lock" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></button></li>
+        </ul>
+        <p class="programs__note" id="programsNote">Login opens soon</p>
+      </section>
     </div>
 
     <a class="scrollcue" href="#about"><span>Scroll</span><i aria-hidden="true"></i></a>
@@ -329,8 +346,8 @@
 
   <noscript><p class="noscript">This site lists highlights, media coverage and talks with JavaScript. Please enable it, or write to rabetti@nus.edu.sg.</p></noscript>
 
-  <script src="js/data.js"></script>
-  <script src="js/globe.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/data.js?v=8"></script>
+  <script src="js/globe.js?v=8"></script>
+  <script src="js/main.js?v=8"></script>
 </body>
 </html>
