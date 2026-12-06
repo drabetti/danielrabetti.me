@@ -103,14 +103,26 @@
   <header class="hero" id="top">
     <canvas class="hero__canvas" id="net" aria-hidden="true"></canvas>
 
-    <div class="wrap hero__grid">
+    <div class="wrap">
       <div class="hero__copy">
         <p class="eyebrow hero__eyebrow"><span class="live" aria-hidden="true"></span>NUS Business School <span class="sep">/</span> Singapore <span class="sgt" id="sgt"></span></p>
 
-        <h1 class="hero__name" aria-label="Daniel Rabetti">
-          <span class="line"><span data-split>Daniel</span></span>
-          <span class="line line--2"><span data-split>Rabetti</span></span>
-        </h1>
+        <div class="hero__head">
+          <h1 class="hero__name" aria-label="Daniel Rabetti">
+            <span class="line"><span data-split>Daniel</span></span>
+            <span class="line line--2"><span data-split>Rabetti</span></span>
+          </h1>
+
+          <figure class="portrait" id="portrait">
+            <div class="portrait__frame">
+              <img src="assets/daniel-rabetti.jpg" alt="Portrait of Daniel Rabetti" width="954" height="1125" fetchpriority="high">
+            </div>
+            <svg class="portrait__orbit" viewBox="0 0 200 200" aria-hidden="true">
+              <defs><path id="ringPath" d="M100,100 m-84,0 a84,84 0 1,1 168,0 a84,84 0 1,1 -168,0"/></defs>
+              <text><textPath href="#ringPath" startOffset="0" textLength="520" lengthAdjust="spacing">ACCOUNTING · FINANCE · TOKENIZATION · BLOCKCHAIN · AI ·</textPath></text>
+            </svg>
+          </figure>
+        </div>
 
         <p class="hero__role">Presidential Young Assistant Professor of Accounting and Finance, NUS Business School. Fellow, Asian Bureau of Finance and Economic Research.</p>
 
@@ -128,21 +140,6 @@
           <a class="btn btn--line magnetic" href="https://www.linkedin.com/in/daniel-rabetti-a7034b1b/" target="_blank" rel="noopener">LinkedIn</a>
         </div>
       </div>
-
-      <figure class="portrait" id="portrait">
-        <div class="portrait__frame">
-          <img src="assets/daniel-rabetti.jpg" alt="Portrait of Daniel Rabetti" width="954" height="1125" fetchpriority="high">
-        </div>
-        <div class="portrait__ring" aria-hidden="true">
-          <svg viewBox="0 0 200 200">
-            <defs><path id="ringPath" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
-            <text><textPath href="#ringPath" startOffset="0" textLength="484" lengthAdjust="spacing">ACCOUNTING · FINANCE · TOKENIZATION · BLOCKCHAIN · AI ·</textPath></text>
-          </svg>
-          <span class="portrait__glyph">
-            <svg viewBox="0 0 28 28"><rect x="2" y="2" width="9" height="9" rx="2" fill="currentColor"/><rect x="17" y="17" width="9" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l6 6" stroke="currentColor" stroke-width="1.6"/></svg>
-          </span>
-        </div>
-      </figure>
     </div>
 
     <a class="scrollcue" href="#about"><span>Scroll</span><i aria-hidden="true"></i></a>

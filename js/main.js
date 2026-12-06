@@ -382,15 +382,11 @@
     hero.addEventListener("pointermove", function (ev) {
       var r = hero.getBoundingClientRect();
       var nx = (ev.clientX - r.left) / r.width - 0.5, ny = (ev.clientY - r.top) / r.height - 0.5;
-      p.style.setProperty("--ry", nx * 11 + "deg");
-      p.style.setProperty("--rx", -ny * 9 + "deg");
-      p.style.setProperty("--px", -nx * 12 + "px");
-      p.style.setProperty("--py", -ny * 10 + "px");
-      p.style.setProperty("--ox", nx * 18 + "px");
-      p.style.setProperty("--oy", ny * 14 + "px");
+      p.style.setProperty("--ry", nx * 16 + "deg");
+      p.style.setProperty("--rx", -ny * 13 + "deg");
     });
     hero.addEventListener("pointerleave", function () {
-      ["--ry", "--rx", "--px", "--py", "--ox", "--oy"].forEach(function (k) { p.style.removeProperty(k); });
+      ["--ry", "--rx"].forEach(function (k) { p.style.removeProperty(k); });
     });
   })();
 
