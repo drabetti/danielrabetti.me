@@ -28,6 +28,7 @@ JOURNALS = [
     ("JFQA", "Journal of Financial and Quantitative Analysis", "0022-1090", "Finance"),
     ("RF", "Review of Finance", "1572-3097", "Finance"),
     ("MS", "Management Science", "0025-1909", "Management"),
+    ("JIBS", "Journal of International Business Studies", "0047-2506", "Management"),
 ]
 
 TERMS = [

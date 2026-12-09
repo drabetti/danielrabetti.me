@@ -33,6 +33,7 @@ JOURNALS = [
     ("JFQA", "Journal of Financial and Quantitative Analysis", "Finance"),
     ("RF", "Review of Finance", "Finance"),
     ("MS", "Management Science", "Management"),
+    ("JIBS", "Journal of International Business Studies", "Management"),
 ]
 TOPICS = [
     ("markets", "Cryptocurrency markets"),

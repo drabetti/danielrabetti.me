@@ -97,7 +97,7 @@ here. The first article was converted that way, with its figures redrawn from th
 ## DeFi Library
 
 The teal "DeFi Library" button on the opening screen leads to `library/`: a searchable list of published papers on
-blockchain, crypto assets, digital money and DeFi in eleven accounting, finance and
+blockchain, crypto assets, digital money and DeFi in twelve accounting, finance and
 management journals, with filters by field, journal and topic.
 
 The list is `library/papers.js`. It is not edited by hand: it is built from Crossref and OpenAlex records by the

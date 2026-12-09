@@ -11,8 +11,8 @@ python 3_match.py           WORK/crossref WORK/openalex WORK
 python 4_build.py           WORK/crossref WORK/openalex WORK ../papers.js --print
 ```
 
-1. Asks OpenAlex for articles in the eleven journals whose title or abstract names a DeFi term.
-2. Lists every article of the eleven journals since 2000 from Crossref (about 26,000 records, a few minutes).
+1. Asks OpenAlex for articles in the library's journals whose title or abstract names a DeFi term.
+2. Lists every article of the library's journals since 2000 from Crossref (about 28,000 records, a few minutes).
 3. Matches the Crossref titles and abstracts against the terms and merges both sources into `WORK/candidates.json`.
    It prints every candidate: read the list.
 4. Applies `curation.json` and writes `papers.js`.
@@ -22,7 +22,7 @@ python 4_build.py           WORK/crossref WORK/openalex WORK ../papers.js --prin
 - `exclude`: DOIs that matched a term but do not belong (for example "ICO" meaning internal control opinion).
   Prediction-market papers belong only when they concern crypto or blockchain; the others go here. The search
   still looks for "prediction market" so that a crypto-related one is not missed.
-- `include`: DOIs to add that the terms miss. The paper must be in one of the eleven journals.
+- `include`: DOIs to add that the terms miss. The paper must be in one of the library's journals.
 - `topics`: the topics of each paper, set by hand. A paper without an entry gets topics from keyword rules, and
   step 4 prints its DOI so that it can be set.
 - `authors`: corrections to names as the publisher's record gives them.
@@ -35,4 +35,8 @@ After a rebuild, raise the `?v=` number of `papers.js` in `library/index.html`.
   variable `OPENALEX_API_KEY`) lifts that.
 - Elsevier journals (JFE, JAE) do not publish abstracts to Crossref, and OpenAlex holds only some of them, so a
   paper in those journals that does not name its subject in the title can be missed. Add it with `include`.
-- To add a journal, add its code, name, ISSN and field to the `JOURNALS` lists in steps 1, 2 and 4.
+- To add a journal, add its code, name, ISSN and field to the `JOURNALS` lists in steps 1, 2 and 4 (and its code
+  to the print order at the end of step 3), then name it in the "About this library" note of `library/index.html`.
+- The journals: JAE, JAR, RAST, TAR, CAR; JF, JFE, RFS, JFQA, RF; MS and JIBS (added December 2026). Few JIBS
+  records carry an abstract in Crossref or OpenAlex, so its candidates were also checked with an OpenAlex
+  full-text search (`fulltext.search`) and read by title.

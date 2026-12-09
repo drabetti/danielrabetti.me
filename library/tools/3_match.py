@@ -89,7 +89,7 @@ print("journal: articles listed since 2000 / matched by Crossref text")
 for code, (n, hit) in totals.items():
     print("  %-5s %6d / %d" % (code, n, hit))
 print("candidates in all:", len(cands))
-order = ["JAE", "JAR", "RAST", "TAR", "CAR", "JF", "JFE", "RFS", "JFQA", "RF", "MS"]
+order = ["JAE", "JAR", "RAST", "TAR", "CAR", "JF", "JFE", "RFS", "JFQA", "RF", "MS", "JIBS"]
 for code in order:
     rows = sorted((c for c in cands.values() if c["j"] == code), key=lambda c: (-(c["y"] or 0), c["title"]))
     print("== %s (%d)" % (code, len(rows)))
