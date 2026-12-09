@@ -293,10 +293,6 @@
         if (p.venues.indexOf(e.venue) < 0) p.venues.push(e.venue);
         p.list.push(e);
       });
-      pins.forEach(function (p) {
-        p.name = p.venues.join(" and ");
-        p.text = when(p.list[0].start, p.list[0].end, today) + ": " + p.list[0].name + (p.list.length > 1 ? " (and " + (p.list.length - 1) + " more)" : "");
-      });
       var placed = [home].concat(pins), minD = iconSize * 2.5;
       nodes.slice().sort(function (a, b) { return a.rank - b.rank || a.x - b.x; }).forEach(function (n) {
         if (!n.kind) return;
@@ -306,7 +302,9 @@
         }
         n.icon = true; placed.push(n);
       });
-      tour = pins.concat(nodes.filter(function (n) { return n.icon; }).sort(function (a, b) { return a.rank - b.rank || a.x - b.x; }));
+      // the event pins stay out of the tour and carry no label: a venue and an event title make a label
+      // wide enough to cover the map, and the list under the map already names them
+      tour = nodes.filter(function (n) { return n.icon; }).sort(function (a, b) { return a.rank - b.rank || a.x - b.x; });
       tourNode = null; tourAt = 0;
     }
 
@@ -410,7 +408,7 @@
         ctx.strokeStyle = "rgb(" + tint(n.kind) + ")";
         if (canPath) drawIcon(n.kind, n.x, n.y, iconSize);
       }
-      if (active && !active.icon && !active.home && !active.pin) {
+      if (active && !active.icon && !active.home) {
         ctx.strokeStyle = "rgba(" + col.text + ",.9)"; ctx.lineWidth = 1.2;
         ctx.beginPath(); ctx.arc(active.x, active.y, 5.5, 0, 7); ctx.stroke();
       }
@@ -427,10 +425,6 @@
         ctx.fillStyle = "rgb(" + col.bg + ")"; ctx.fillRect(-pr - 1.8, -pr - 1.8, 2 * pr + 3.6, 2 * pr + 3.6);
         ctx.fillStyle = "rgb(" + col.accent + ")"; ctx.fillRect(-pr, -pr, 2 * pr, 2 * pr);
         ctx.restore();
-        if (pn === active) {
-          ctx.strokeStyle = "rgba(" + col.text + ",.9)"; ctx.lineWidth = 1.3;
-          ctx.beginPath(); ctx.arc(pn.x, pn.y, pr * 1.6 + 4, 0, 7); ctx.stroke();
-        }
       }
 
       // home
@@ -492,7 +486,7 @@
     var pointerIn = false;
     function nearest(ev, reach) {
       var b = canvas.getBoundingClientRect(), x = ev.clientX - b.left, y = ev.clientY - b.top;
-      var best = null, bd = reach * reach, list = nodes.concat(pins, home ? [home] : []);
+      var best = null, bd = reach * reach, list = nodes.concat(home ? [home] : []);
       for (var i = 0; i < list.length; i++) {
         var d = (list[i].x - x) * (list[i].x - x) + (list[i].y - y) * (list[i].y - y);
         if (d < bd) { bd = d; best = list[i]; }
