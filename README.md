@@ -72,10 +72,11 @@ git push
 
 ## Blog
 
-The amber "Blog" button on the opening screen leads to `blog/`. That page and the "All articles" list under
+The amber "Ledger Lines" button on the opening screen leads to `blog/`. That page and the "All articles" list under
 every article are drawn from one list, `blog/posts.js`, newest first.
 
-The blog is called **Ledger Lines**. The name is written in four places: the heading and title of
+The blog is called **Ledger Lines**. The buttons and menu links that lead to it carry the name (home page,
+blog page, library page). The name is also written in four places: the heading and title of
 `blog/index.html`, `BLOG` near the top of `blog/blog.js` (the source named in every article's citation), and on
 each article page the line above its title and the `og:site_name` and `isPartOf` lines in its head.
 
@@ -120,7 +121,9 @@ no upkeep: it follows the search and the filters, a column picks that year in th
 gives the counts as a table. It starts in 2013 (`CHART_FROM` in `library.js`). Its column colour is set at the top of the `.libchart` rules in `library/library.css`
 (one teal per theme, each checked for contrast against its background).
 
-The "Top 20 authors" chart under it (published papers only) is drawn the same way and also needs no upkeep. Its
+The "Top 20 authors" chart is RETIRED FOR NOW (December 2026): its block sits in `<template id="archivedCharts">`
+at the end of `library/index.html`, and the comment there says how to bring it back. When it is on the page it
+sits under the year chart (published papers only), is drawn the same way and needs no upkeep. Its
 "Papers" and "Citations" buttons choose what it ranks by; its Field, Journal, Topic and Year menus set the same
 filters as the buttons at the top of the page; a row picks that author in the list. An author is counted under one
 exact spelling of the name, so when a publisher's record spells someone differently, add the variant to `authors`

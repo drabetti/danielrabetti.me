@@ -49,7 +49,7 @@
         <span>Daniel Rabetti</span>
       </a>
       <div class="bnav__tools">
-        <a class="bnav__link" href="../blog/">Blog</a>
+        <a class="bnav__link" href="../blog/">Ledger Lines</a>
         <a class="bnav__link" href="./" aria-current="page">DeFi Library</a>
         <a class="bnav__link" href="../cv/">Highlights</a>
         <button class="iconbtn" id="themeBtn" type="button" aria-label="Switch between dark and light theme">
@@ -110,29 +110,6 @@
       </details>
     </section>
 
-    <!-- Top 20 authors of the published papers, by papers or by citations, for the current search
-         and filters (drawn by library.js). Its menus set the same filters as the buttons above. -->
-    <section class="libchart libchart--authors" id="authorsChart" aria-labelledby="authTitle">
-      <h2 class="libchart__title" id="authTitle">Top 20 authors</h2>
-      <p class="libchart__sub" id="authSub"></p>
-      <div class="libchart__controls">
-        <div class="seg seg--sm" role="group" aria-label="Rank the authors by">
-          <button type="button" data-rank="n" aria-pressed="true">Papers</button>
-          <button type="button" data-rank="c" aria-pressed="false">Citations</button>
-        </div>
-        <label class="libchart__pick">Field <select id="authField" data-key="field"></select></label>
-        <label class="libchart__pick">Journal <select id="authJournal" data-key="journal"></select></label>
-        <label class="libchart__pick">Topic <select id="authTopic" data-key="topic"></select></label>
-        <label class="libchart__pick">Year <select id="authYear" data-key="year"></select></label>
-      </div>
-      <div class="libchart__plot" id="authPlot"></div>
-      <p class="libchart__note" id="authNote" hidden></p>
-      <details class="libchart__more">
-        <summary>Show the numbers</summary>
-        <table id="authTable"></table>
-      </details>
-    </section>
-
     <div class="lib__bar"><p id="libCount"></p><button type="button" id="libReset" hidden>Clear filters</button></div>
     <ol class="lib__list" id="libList"></ol>
     <noscript><p>The library needs JavaScript to show its list.</p></noscript>
@@ -144,12 +121,40 @@
       <p id="about-working-papers"><strong>Working papers</strong> are a separate list with its own counts: papers in the NBER Working Paper Series, and SSRN papers that have been cited at least 25 times, chosen by the same rules and reviewed by hand. SSRN holds about 16,000 papers that match the search, so the citation bar keeps the list to those the literature already uses; a recent paper appears once it passes the bar. A working paper that has since appeared in one of the journals above is marked “Published in” with a link to that version, and is counted in both lists. Topics of working papers are assigned from their titles.</p>
       <p>Is a paper missing or misfiled? <a href="mailto:rabetti@nus.edu.sg?subject=DeFi%20Library%3A%20a%20paper%20to%20add">Send it to me</a> and I will add it. Working papers and more journals will follow.</p>
     </section>
+
+    <!-- ARCHIVE (December 2026). The "Top 20 authors" chart is retired for now. Nothing inside
+         <template> is shown or run, and library.js skips the chart while it is here. To bring it
+         back, move the <section> back above <div class="lib__bar">. -->
+    <template id="archivedCharts">
+      <!-- Top 20 authors of the published papers, by papers or by citations, for the current search
+           and filters (drawn by library.js). Its menus set the same filters as the buttons above. -->
+      <section class="libchart libchart--authors" id="authorsChart" aria-labelledby="authTitle">
+        <h2 class="libchart__title" id="authTitle">Top 20 authors</h2>
+        <p class="libchart__sub" id="authSub"></p>
+        <div class="libchart__controls">
+          <div class="seg seg--sm" role="group" aria-label="Rank the authors by">
+            <button type="button" data-rank="n" aria-pressed="true">Papers</button>
+            <button type="button" data-rank="c" aria-pressed="false">Citations</button>
+          </div>
+          <label class="libchart__pick">Field <select id="authField" data-key="field"></select></label>
+          <label class="libchart__pick">Journal <select id="authJournal" data-key="journal"></select></label>
+          <label class="libchart__pick">Topic <select id="authTopic" data-key="topic"></select></label>
+          <label class="libchart__pick">Year <select id="authYear" data-key="year"></select></label>
+        </div>
+        <div class="libchart__plot" id="authPlot"></div>
+        <p class="libchart__note" id="authNote" hidden></p>
+        <details class="libchart__more">
+          <summary>Show the numbers</summary>
+          <table id="authTable"></table>
+        </details>
+      </section>
+    </template>
   </main>
 
   <footer class="footer">
     <div class="wrap footer__inner">
       <p>© 2022–2026 Daniel Rabetti. All rights reserved.</p>
-      <a href="../blog/">Blog</a>
+      <a href="../blog/">Ledger Lines</a>
       <a href="../">Main site ↗</a>
     </div>
   </footer>
