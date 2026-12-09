@@ -30,7 +30,7 @@ Edit `js/data.js` and save.
 
 ## Student programs panel
 
-The "Executive Education and other programs" panel beside the bio is in `index.html` (search for `programs`).
+The "Executive Education and Master programs" panel beside the bio is in `index.html` (search for `programs`).
 Its three course buttons are switched off for now. When a course page exists, replace that course's
 `<button class="prog" ... disabled>` with `<a class="prog" href="...">` and its closing tag with `</a>`.
 
