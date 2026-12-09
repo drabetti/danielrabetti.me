@@ -100,6 +100,11 @@ The list is `library/papers.js`. It is not edited by hand: it is built from Cros
 scripts in `library/tools/`, and the hand review (which candidates to drop, which to add, each paper's topics)
 lives in `library/tools/curation.json`. See `library/tools/README.md` for the steps.
 
+The "Papers per year" chart above the list is drawn by `library/library.js` from the same `papers.js`, so it needs
+no upkeep: it follows the search and the filters, a column picks that year in the list, and "Show the numbers"
+gives the counts as a table. Its column colour is set at the top of the `.libchart` rules in `library/library.css`
+(one teal per theme, each checked for contrast against its background).
+
 ## Live map of Singapore
 
 The "Singapore, right now" panel after the Journey stories is drawn by `js/sgmap.js`. While the panel is on

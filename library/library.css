@@ -59,6 +59,49 @@
 .fchip.is-on { background: var(--teal); border-color: var(--teal); color: var(--bg); }
 .fchip.is-on b { color: inherit; opacity: .75; }
 
+/* papers per year. The column colour is a step of the site's teal that passes the
+   chart checks (lightness, chroma, 3:1 against the surface) in each theme. */
+.libchart {
+  --series-1: #3aae9b;
+  --chart-grid: rgba(var(--rgb-text), .09);
+  --chart-axis: rgba(var(--rgb-text), .3);
+  margin-top: clamp(26px, 4vw, 44px); padding: clamp(18px, 2.6vw, 28px);
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-2);
+}
+:root[data-theme="light"] .libchart { --series-1: #00897b; }
+.libchart__title { font-family: var(--sans); font-weight: 600; font-size: 1.02rem; letter-spacing: -.005em; }
+.libchart__sub { margin-top: 4px; max-width: 60em; font-size: .86rem; color: var(--muted); }
+.libchart__plot { position: relative; margin-top: 14px; }
+.libchart__plot svg { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--sans); }
+.lc-grid { stroke: var(--chart-grid); stroke-width: 1; shape-rendering: crispEdges; }
+.lc-base { stroke: var(--chart-axis); }
+.lc-tick { fill: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.lc-val { fill: var(--text); font-size: 11.5px; font-weight: 600; }
+.lc-col { fill: var(--series-1); transition: opacity .3s, filter .2s; }
+.lc-col.is-dim { opacity: .32; }
+.lc-col.is-hot { filter: brightness(1.18); opacity: 1; }
+.lc-hit { fill: transparent; cursor: pointer; outline: none; }
+.lc-hit[data-c="0"] { cursor: default; }
+.lc-hit:focus-visible { stroke: var(--text); stroke-width: 1.5; }
+.libchart__tip {
+  position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none;
+  transform: translate(-50%, -100%);
+  display: flex; align-items: baseline; gap: 8px;
+  padding: 6px 10px; border-radius: 9px; white-space: nowrap;
+  background: var(--text); color: var(--bg); font-size: .8rem;
+}
+.libchart__tip[hidden] { display: none; }
+.libchart__tip b { font-weight: 600; }
+.libchart__tip span { opacity: .7; font-variant-numeric: tabular-nums; }
+.libchart__note { margin-top: 10px; font-size: .8rem; color: var(--faint); }
+.libchart__more { margin-top: 12px; font-size: .84rem; color: var(--muted); }
+.libchart__more summary { width: max-content; cursor: pointer; font-family: var(--mono); font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.libchart__more summary:hover { color: var(--text); }
+.libchart__more table { margin-top: 12px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.libchart__more th { padding: 6px 28px 6px 0; text-align: left; font-family: var(--mono); font-weight: 500; font-size: .64rem; letter-spacing: .1em; text-transform: uppercase; border-bottom: 1px solid var(--line-2); }
+.libchart__more td { padding: 6px 28px 6px 0; border-bottom: 1px solid var(--line); color: var(--text); }
+.libchart__more th:last-child, .libchart__more td:last-child { padding-right: 0; text-align: right; }
+
 .lib__bar { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-top: clamp(26px, 4vw, 40px); padding-bottom: 14px; }
 .lib__bar p { font-family: var(--mono); font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .lib__bar button { font-family: var(--mono); font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--teal); }
