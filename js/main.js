@@ -30,6 +30,7 @@
     Award: '<path d="m8 1.8 1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.6l-3.8 2 .7-4.3-3.1-3 4.3-.6Z"/>',
     Panel: '<path d="M5.5 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM1.5 13c0-2.2 1.8-3.5 4-3.5s4 1.3 4 3.5M11 7a1.8 1.8 0 1 0 0-3.6M11.5 9.6c1.8.2 3 1.4 3 3.4"/>',
     Teaching: '<path d="M1.5 6 8 3l6.5 3L8 9 1.5 6ZM4 7.4v3.1c0 .9 1.8 2 4 2s4-1.1 4-2V7.4M14.5 6v4"/>',
+    Paper: '<path d="M4 1.8h5.2L12.5 5v9.2h-8.5ZM9.2 1.8V5h3.3M6 8h4.5M6 10.5h4.5"/>',
   };
 
   /* ====================================================================
@@ -113,8 +114,8 @@
 
   // highlights
   $("#bento").innerHTML = S.highlights.map(function (h, i) {
-    return '<article class="card" style="--span:' + (h.span || 4) + ";--d:" + (i % 3) + '" data-reveal>' +
-      '<div class="card__top"><span class="card__kind"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[h.kind] || "") + "</svg>" + esc(h.kind) + " <span>" + esc(h.org) + '</span></span><span class="card__n">' + pad(i + 1) + "</span></div>" +
+    return '<article class="card' + (h.feature ? " card--feature" : "") + '" style="--span:' + (h.feature ? 12 : h.span || 4) + ";--d:" + (i % 3) + '" data-reveal>' +
+      '<div class="card__top"><span class="card__kind"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[h.kind] || "") + "</svg>" + esc(h.kind) + " <span>" + esc(h.org) + '</span></span><span class="card__flags">' + (h.tag ? '<span class="badge badge--award">' + esc(h.tag) + "</span>" : "") + '<span class="card__n">' + pad(i + 1) + "</span></span></div>" +
       '<div><h3 class="card__title">' + esc(h.title) + '</h3><p class="card__note">' + esc(h.note) + "</p></div>" +
       '<div class="card__links">' + h.links.map(function (l) { return '<a class="pill" href="' + esc(l[1]) + '" ' + EXT + ">" + esc(l[0]) + ARROW + "</a>"; }).join("") + "</div>" +
       "</article>";

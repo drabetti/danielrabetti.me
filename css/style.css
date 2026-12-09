@@ -532,6 +532,15 @@ input { font: inherit; color: inherit; }
 .card__kind svg { width: 16px; height: 16px; }
 .card__kind span { color: var(--muted); }
 .card__n { font-family: var(--mono); font-size: .68rem; letter-spacing: .14em; color: var(--faint); }
+.card__flags { display: inline-flex; align-items: center; gap: 12px; flex: none; }
+/* a full-width card for the item that matters most */
+.card--feature {
+  grid-column: 1 / -1;
+  border-color: rgba(var(--rgb-accent), .5);
+  background: linear-gradient(115deg, rgba(var(--rgb-accent), .13), transparent 58%), var(--bg);
+}
+.card--feature .card__title { font-size: clamp(1.7rem, 3.3vw, 2.9rem); max-width: 19em; }
+.card--feature .card__note { font-size: 1.02rem; max-width: 50em; }
 .card__title { font-family: var(--serif); font-weight: 340; font-size: clamp(1.4rem, 2.2vw, 1.95rem); line-height: 1.12; letter-spacing: -.018em; }
 .card[style*="--span:7"] .card__title { font-size: clamp(1.6rem, 2.9vw, 2.6rem); max-width: 16em; }
 .card__note { margin-top: 10px; color: var(--muted); font-size: .95rem; max-width: 36em; }
@@ -749,7 +758,7 @@ input { font: inherit; color: inherit; }
   .hero__grid { grid-template-columns: minmax(0, 1fr); gap: 52px; }
   .programs { width: min(100%, 560px); }
   .card { grid-column: span 6; }
-  .card[style*="--span:7"], .card[style*="--span:5"] { grid-column: span 12; }
+  .card[style*="--span:7"], .card[style*="--span:5"], .card--feature { grid-column: span 12; }
   .row { grid-template-columns: 5.2rem minmax(0, 1fr) 30px; }
   .row__loc { grid-column: 2; text-align: left; margin-top: -8px; }
   .row__go { grid-column: 3; grid-row: 1; }

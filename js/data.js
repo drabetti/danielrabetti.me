@@ -53,8 +53,8 @@
         year: 2026, journal: "Journal of Accounting & Economics",
         title: "Auditing Smart Contracts",
         coauthors: "Wayne Landsman, Evgeny Lyandres, Edward Maydew, and Che Zhang",
-        notes: ["Presented at the 2025 JAE Conference"],
-        url: "https://www.sciencedirect.com/science/article/pii/S0165410126000546",
+        notes: ["JAE Conference Issue", "Presented at the 2025 JAE Conference"],
+        url: "https://www.sciencedirect.com/science/article/abs/pii/S0165410126000546",
       },
       {
         year: 2025, journal: "Management Science",
@@ -100,7 +100,17 @@
 
     /* ----------------------------------------------------------- highlights */
     // span = card width on a 12-column grid (desktop)
+    // feature: true = a full-width card at the top;  tag = a small label such as "New"
     highlights: [
+      {
+        kind: "Policy", org: "U.S. SEC", feature: true, tag: "New",
+        title: "Comment Letter on 24-Hour Trading and Tokenized Stocks",
+        note: "Submitted to the U.S. Securities and Exchange Commission in December 2026 with Wayne Landsman, Edward Maydew, and Che Zhang. The letter presents evidence from tokenized U.S. stocks on who gains and who pays when investors can trade around the clock.",
+        links: [
+          ["Read the letter", "https://www.sec.gov/comments/4-913/4913-1176259-4171606.pdf"],
+          ["SEC comment file", "https://www.sec.gov/rules-regulations/public-comments/4-913"],
+        ],
+      },
       {
         kind: "Talk", org: "MIT", span: 7,
         title: "Financial Regulation in an Era of Innovation and Disruption",
@@ -128,13 +138,14 @@
         links: [["Read the article", "https://www.library.hbs.edu/working-knowledge/crypto-is-growing-up-are-companies-ready"]],
       },
       {
-        kind: "Talk", org: "2025 JAE Conference", span: 7,
+        kind: "Paper", org: "Journal of Accounting & Economics", span: 7, tag: "New",
         title: "Auditing Smart Contracts",
-        note: "Presented at the 2025 JAE Conference, Wharton, Pennsylvania, USA.",
+        note: "Now published in the Journal of Accounting & Economics, Conference Issue. Presented at the 2025 JAE Conference, Wharton, Pennsylvania, USA.",
         links: [
+          ["Paper", "https://www.sciencedirect.com/science/article/abs/pii/S0165410126000546"],
+          ["LinkedIn", "https://www.linkedin.com/feed/update/urn:li:activity:7534997701310992384/"],
           ["Conference", "https://accounting.wharton.upenn.edu/jae-2025/"],
           ["YouTube", "https://www.youtube.com/watch?v=lhPiPTtqKo0&t=450s"],
-          ["Paper", "https://www.sciencedirect.com/science/article/abs/pii/S0165410126000546"],
         ],
       },
       {
@@ -156,7 +167,10 @@
         kind: "Teaching", org: "NUS Executive Education", span: 4,
         title: "AI for Finance Leaders",
         note: "Program Director, NUS Executive Education.",
-        links: [["Programme", "https://executive-education.nus.edu.sg/programmes/ai-agent-for-finance/"]],
+        links: [
+          ["Programme", "https://executive-education.nus.edu.sg/programmes/ai-agent-for-finance/"],
+          ["LinkedIn", "https://www.linkedin.com/feed/update/urn:li:activity:7534601268183359489/"],
+        ],
       },
       {
         kind: "Teaching", org: "PwC", span: 4,
@@ -197,6 +211,8 @@
     ],
 
     social: [
+      { title: "Auditing Smart Contracts", note: "now published in the Journal of Accounting & Economics", links: [["LinkedIn", "https://www.linkedin.com/feed/update/urn:li:activity:7534997701310992384/"]] },
+      { title: "AI for Finance Leaders", note: "the inaugural edition at NUS Business School", links: [["LinkedIn", "https://www.linkedin.com/feed/update/urn:li:activity:7534601268183359489/"]] },
       { title: "Which countries use Claude AI the most?", links: [["LinkedIn", "https://www.linkedin.com/feed/update/urn:li:activity:7439322457804656640/"]] },
       { title: "Tokenized Stocks", links: [["LinkedIn", "https://www.linkedin.com/feed/update/urn:li:activity:7438916528798060545/"]] },
       {
