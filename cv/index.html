@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <!-- The ?v= number makes browsers fetch the new file: raise it whenever the CSS or a script changes. -->
-  <link rel="stylesheet" href="../css/style.css?v=17">
+  <link rel="stylesheet" href="../css/style.css?v=18">
 </head>
 
 <body>
@@ -52,8 +52,8 @@
 
       <ul class="nav__links" id="navLinks">
         <li><a href="#about">About</a></li>
-        <li><a href="#research">Research</a></li>
         <li><a href="#highlights">Highlights</a></li>
+        <li><a href="#research">Research</a></li>
         <li><a href="#media">Media</a></li>
         <li><a href="#talks">Talks</a></li>
         <li><a href="#journey">Journey</a></li>
@@ -75,8 +75,8 @@
   <div class="menu" id="menu" hidden>
     <ul>
       <li><a href="#about"><i>01</i>About</a></li>
-      <li><a href="#research"><i>02</i>Research</a></li>
-      <li><a href="#highlights"><i>03</i>Highlights</a></li>
+      <li><a href="#highlights"><i>02</i>Highlights</a></li>
+      <li><a href="#research"><i>03</i>Research</a></li>
       <li><a href="#media"><i>04</i>Media</a></li>
       <li><a href="#talks"><i>05</i>Talks</a></li>
       <li><a href="#journey"><i>06</i>Journey</a></li>
@@ -107,21 +107,25 @@
             <div><dt>Based in</dt><dd>Singapore</dd></div>
           </dl>
         </div>
+      </div>
+    </section>
 
-        <ul class="stats" id="stats" aria-label="Numbers at a glance">
-          <li data-reveal><b data-stat="talks">0</b><span>talks and conferences<br>since 2020</span></li>
-          <li data-reveal style="--d:1"><b data-stat="cities">0</b><span>host cities<br>around the world</span></li>
-          <li data-reveal style="--d:2"><b data-stat="policy">0</b><span>regulator and<br>industry events</span></li>
-          <li data-reveal style="--d:3"><b data-stat="awards">0</b><span>best paper<br>awards</span></li>
-        </ul>
+    <!-- ==================================================== HIGHLIGHTS -->
+    <section class="section section--tint" id="highlights">
+      <div class="wrap">
+        <header class="section__head" data-reveal>
+          <span class="folio">02 <b>Highlights</b></span>
+          <h2 class="h2">Recent highlights.</h2>
+        </header>
+        <div class="bento" id="bento"></div>
       </div>
     </section>
 
     <!-- ====================================================== RESEARCH -->
-    <section class="section section--flush" id="research">
+    <section class="section" id="research">
       <div class="wrap">
         <header class="section__head" data-reveal>
-          <span class="folio">02 <b>Research</b></span>
+          <span class="folio">03 <b>Research</b></span>
           <h2 class="h2">Published papers.</h2>
         </header>
 
@@ -133,19 +137,8 @@
       </div>
     </section>
 
-    <!-- ==================================================== HIGHLIGHTS -->
-    <section class="section section--tint" id="highlights">
-      <div class="wrap">
-        <header class="section__head" data-reveal>
-          <span class="folio">03 <b>Highlights</b></span>
-          <h2 class="h2">Recent highlights.</h2>
-        </header>
-        <div class="bento" id="bento"></div>
-      </div>
-    </section>
-
     <!-- ========================================================= MEDIA -->
-    <section class="section" id="media">
+    <section class="section section--flush" id="media">
       <div class="wrap">
         <header class="section__head" data-reveal>
           <span class="folio">04 <b>Media</b></span>
@@ -167,6 +160,8 @@
             <ul class="cloud" id="coverage"></ul>
           </div>
         </div>
+
+        <a class="feature" id="feature" href="https://bizbeat.nus.edu.sg/faculty/decoding-the-pros-and-cons-of-decentralised-finance/" target="_blank" rel="noopener" data-reveal></a>
       </div>
     </section>
 
@@ -230,13 +225,9 @@
       <div class="wrap">
         <header class="section__head" data-reveal>
           <span class="folio">06 <b>My journey</b></span>
-          <h2 class="h2">Life in Singapore.</h2>
+          <h2 class="sr">My journey</h2>
+          <p class="journey__intro">I joined NUS Business School in July 2023 and have been experiencing Singapore ever since. These are a few moments from the journey so far.</p>
         </header>
-
-        <figure class="quote" data-reveal>
-          <blockquote id="quote"></blockquote>
-          <figcaption id="quoteBy"></figcaption>
-        </figure>
 
         <div class="stories" id="stories"></div>
 
@@ -269,8 +260,6 @@
 
           <p class="sgnow__foot"><span data-sg="status">Reading the live feeds.</span> Each dot is an available taxi; icons show the forecast by area; diamonds mark venues with coming events; the lines are planning areas. Live data from <a href="https://data.gov.sg/" target="_blank" rel="noopener">data.gov.sg</a> (NEA, LTA and URA), under the Singapore Open Data Licence.</p>
         </section>
-
-        <a class="feature" id="feature" href="https://bizbeat.nus.edu.sg/faculty/decoding-the-pros-and-cons-of-decentralised-finance/" target="_blank" rel="noopener" data-reveal></a>
       </div>
     </section>
 
@@ -293,9 +282,9 @@
 
   <noscript><p class="noscript">This page lists papers, highlights, media coverage and talks with JavaScript. Please enable it, or write to rabetti@nus.edu.sg.</p></noscript>
 
-  <script src="../js/data.js?v=17"></script>
-  <script src="../js/globe.js?v=17"></script>
-  <script src="../js/sgmap.js?v=17"></script>
-  <script src="../js/main.js?v=17"></script>
+  <script src="../js/data.js?v=18"></script>
+  <script src="../js/globe.js?v=18"></script>
+  <script src="../js/sgmap.js?v=18"></script>
+  <script src="../js/main.js?v=18"></script>
 </body>
 </html>

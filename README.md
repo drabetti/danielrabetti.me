@@ -4,7 +4,7 @@ A static site: plain HTML, CSS and JavaScript, with no build step and no depende
 
 ```
 index.html      the home page: the opening screen, its buttons and the "Covered by" strip
-cv/             the CV page: About, Research, Highlights, Media, Talks and Journey
+cv/             the CV page: About, Highlights, Research, Media, Talks and Journey
 assets/         photos and the map outlines
 css/style.css   design; colours and fonts are the tokens at the top
 js/data.js      ALL lists: highlights, press, social, events, videos, journey
@@ -27,7 +27,8 @@ Edit `js/data.js` and save.
 - **New published paper**: add an entry at the top of `papers` (year, journal, title, coauthors, link). The journal
   chips above the list are counted from it.
 - **New press item, highlight or video**: add an entry to `press`, `highlights` or `videos` (a video needs only its YouTube id).
-- The four numbers in the About section are counted from the lists, so they update on their own.
+- The short opening of the Journey section and the BizBeat banner under Media are in `cv/index.html`
+  (the banner's title and link are `journey.feature` in `js/data.js`).
 - Change `profile.updated` for the "Last update" line in the footer.
 - After changing `css/style.css` or a file in `js/`, raise the `?v=` number on its lines in `index.html` and
   `cv/index.html` (near the top and at the bottom; the blog and library pages also load `style.css`).

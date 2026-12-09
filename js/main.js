@@ -182,8 +182,6 @@
   (function () {
     var J = S.journey;
     if (!$("#stories")) return;
-    $("#quote").textContent = J.quote;
-    $("#quoteBy").textContent = J.quoteBy;
     var flip = false, n = 0;
     var f = $("#feature");
     f.href = J.feature.url;
@@ -306,36 +304,6 @@
       draw();
       if (name) $("#archive").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
     };
-  })();
-
-  /* ====================================================================
-     4. Numbers
-     ==================================================================== */
-  (function () {
-    var awards = ACAD.filter(function (e) { return e.award; }).length + (S.extraAwards || 0);
-    var values = {
-      talks: [Math.floor(ACAD.length / 10) * 10, "+"],
-      cities: [cityList.length, ""],
-      policy: [REG.length, ""],
-      awards: [awards, ""],
-    };
-    var els = $$("[data-stat]");
-    els.forEach(function (el) { var v = values[el.dataset.stat]; el.dataset.to = v[0]; el.dataset.suffix = v[1]; el.textContent = "0"; });
-    var show = function (el, n) { el.innerHTML = n + (el.dataset.suffix ? "<sup>" + el.dataset.suffix + "</sup>" : ""); };
-    var run = function (el) {
-      var to = +el.dataset.to, t0 = performance.now(), dur = 1700;
-      if (reduce) { show(el, to); return; }
-      (function tick(t) {
-        var p = clamp((t - t0) / dur, 0, 1), k = 1 - Math.pow(1 - p, 4);
-        show(el, Math.round(to * k));
-        if (p < 1) requestAnimationFrame(tick);
-      })(t0);
-    };
-    if (!("IntersectionObserver" in window)) { els.forEach(run); return; }
-    var io = new IntersectionObserver(function (en) {
-      en.forEach(function (x) { if (x.isIntersecting) { run(x.target); io.unobserve(x.target); } });
-    }, { threshold: 0.5 });
-    els.forEach(function (el) { io.observe(el); });
   })();
 
   /* ====================================================================

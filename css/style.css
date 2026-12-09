@@ -456,18 +456,8 @@ input { font: inherit; color: inherit; }
 .facts dt { font-family: var(--mono); font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); padding-top: .3em; }
 .facts dd { font-size: .98rem; }
 
-.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: clamp(56px, 8vw, 110px); border-top: 1px solid var(--line-2); }
-.stats li { padding: 26px 24px 0 0; }
-.stats li + li { padding-left: 24px; border-left: 1px solid var(--line); }
-.stats b {
-  display: block; font-family: var(--serif); font-weight: 300;
-  font-size: clamp(3rem, 7.4vw, 6.2rem); line-height: 1; letter-spacing: -.04em;
-  font-variant-numeric: tabular-nums;
-}
-.stats b sup { font-size: .45em; color: var(--accent); vertical-align: top; position: relative; top: .25em; margin-left: .04em; }
-.stats span { display: block; margin-top: 14px; font-family: var(--mono); font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); line-height: 1.7; }
-
 /* ---------------------------------------------------------------- papers */
+/* a section that follows another untinted one drops its top padding */
 .section--flush { padding-top: 0; }
 
 .journals { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
@@ -690,10 +680,12 @@ input { font: inherit; color: inherit; }
 .video__title { margin-top: 6px; font-family: var(--serif); font-size: 1.22rem; line-height: 1.22; letter-spacing: -.01em; }
 
 /* --------------------------------------------------------------- journey */
-.quote { max-width: 980px; margin: 0 auto clamp(64px, 10vw, 130px); text-align: center; position: relative; }
-.quote::before { content: "“"; display: block; font-family: var(--serif); font-size: 6rem; line-height: .6; color: var(--accent); height: .42em; }
-.quote blockquote { font-family: var(--serif); font-style: italic; font-weight: 300; font-size: clamp(1.9rem, 5vw, 4rem); line-height: 1.1; letter-spacing: -.025em; }
-.quote figcaption { margin-top: 26px; font-family: var(--mono); font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.journey__intro {
+  max-width: 30em;
+  font-family: var(--serif); font-weight: 330;
+  font-size: clamp(1.45rem, 2.7vw, 2.25rem);
+  line-height: 1.26; letter-spacing: -.016em;
+}
 
 .stories { display: grid; gap: clamp(56px, 9vw, 130px); }
 .story { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(26px, 6vw, 90px); align-items: center; }
@@ -827,11 +819,6 @@ html:not(.js) .sgnow { display: none; }
   .portrait__orbit { display: none; }
   .scrollcue { display: none; }
   .about, .road, .mediagrid { grid-template-columns: 1fr; }
-  .stats { grid-template-columns: 1fr 1fr; }
-  .stats li { padding: 24px 16px 24px 0; }
-  .stats li + li { padding-left: 0; border-left: 0; }
-  .stats li:nth-child(even) { padding-left: 20px; border-left: 1px solid var(--line); }
-  .stats li:nth-child(n + 3) { border-top: 1px solid var(--line); }
   .press a { grid-template-columns: 2rem minmax(0, 1fr) auto; }
   .press__outlet { grid-column: 2; }
   .press__outlet em { display: inline; margin-left: .8em; }

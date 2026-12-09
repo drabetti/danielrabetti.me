@@ -36,9 +36,6 @@
       "AI in finance and auditing",
     ],
 
-    // Best paper awards that are not attached to a row in the talks archive (none at the moment).
-    extraAwards: 0,
-
     marquee: [
       "Financial Times", "Reuters", "Bloomberg", "The Washington Post", "The Straits Times",
       "CNA", "Harvard Business School", "CGTN", "Goldman Sachs", "Yahoo Finance",
@@ -500,8 +497,6 @@
 
     /* -------------------------------------------------------------- journey */
     journey: {
-      quote: "The only impossible journey is the one you never begin.",
-      quoteBy: "Tony Robbins",
       feature: {
         outlet: "NUS BizBeat",
         title: "Decoding the Pros and Cons of Decentralised Finance",
