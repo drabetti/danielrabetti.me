@@ -3,8 +3,9 @@
 A static site: plain HTML, CSS and JavaScript, with no build step and no dependencies to install.
 
 ```
-index.html      page structure and the fixed text (hero, About facts)
-assets/         photos and the map outline for the globe
+index.html      the home page: the opening screen, its buttons and the "Covered by" strip
+cv/             the CV page: About, Research, Highlights, Media, Talks and Journey
+assets/         photos and the map outlines
 css/style.css   design; colours and fonts are the tokens at the top
 js/data.js      ALL lists: highlights, press, social, events, videos, journey
 js/main.js      rendering and effects
@@ -28,8 +29,13 @@ Edit `js/data.js` and save.
 - **New press item, highlight or video**: add an entry to `press`, `highlights` or `videos` (a video needs only its YouTube id).
 - The four numbers in the About section are counted from the lists, so they update on their own.
 - Change `profile.updated` for the "Last update" line in the footer.
-- After changing `css/style.css` or a file in `js/`, raise the `?v=` number on its line in `index.html`
-  (one near the top, three at the bottom). Otherwise returning visitors keep the old file for a few minutes.
+- After changing `css/style.css` or a file in `js/`, raise the `?v=` number on its lines in `index.html` and
+  `cv/index.html` (near the top and at the bottom; the blog and library pages also load `style.css`).
+  Otherwise returning visitors keep the old file for a few minutes.
+
+The home page and the CV page share `js/data.js` and `js/main.js`. The lists in `data.js` appear on the CV page;
+the home page uses only the "Covered by" list (`marquee`). The fixed text of the CV sections (About facts,
+section headings) is in `cv/index.html`.
 
 ## Student programs panel
 

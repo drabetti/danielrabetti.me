@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <!-- The ?v= number makes browsers fetch the new file: raise it whenever the CSS or a script changes. -->
-  <link rel="stylesheet" href="css/style.css?v=15">
+  <link rel="stylesheet" href="css/style.css?v=16">
 
   <script type="application/ld+json">
   {
@@ -50,7 +50,7 @@
 </head>
 
 <body>
-  <a class="skip" href="#about">Skip to content</a>
+  <a class="skip" href="#top">Skip to content</a>
   <div class="progress" id="progress" aria-hidden="true"></div>
 
   <!-- ============================================================ NAV -->
@@ -67,12 +67,9 @@
       </a>
 
       <ul class="nav__links" id="navLinks">
-        <li><a href="#about">About</a></li>
-        <li><a href="#research">Research</a></li>
-        <li><a href="#highlights">Highlights</a></li>
-        <li><a href="#media">Media</a></li>
-        <li><a href="#talks">Talks</a></li>
-        <li><a href="#journey">Journey</a></li>
+        <li><a href="blog/">Blog</a></li>
+        <li><a href="library/">DeFi Library</a></li>
+        <li><a href="cv/">CV</a></li>
       </ul>
 
       <div class="nav__tools">
@@ -90,13 +87,10 @@
 
   <div class="menu" id="menu" hidden>
     <ul>
-      <li><a href="#about"><i>01</i>About</a></li>
-      <li><a href="#research"><i>02</i>Research</a></li>
-      <li><a href="#highlights"><i>03</i>Highlights</a></li>
-      <li><a href="#media"><i>04</i>Media</a></li>
-      <li><a href="#talks"><i>05</i>Talks</a></li>
-      <li><a href="#journey"><i>06</i>Journey</a></li>
-      <li><a href="mailto:rabetti@nus.edu.sg"><i>07</i>Contact</a></li>
+      <li><a href="blog/"><i>01</i>Blog</a></li>
+      <li><a href="library/"><i>02</i>DeFi Library</a></li>
+      <li><a href="cv/"><i>03</i>CV</a></li>
+      <li><a href="mailto:rabetti@nus.edu.sg"><i>04</i>Contact</a></li>
     </ul>
   </div>
 
@@ -136,6 +130,7 @@
         <div class="hero__cta">
           <a class="btn btn--solid magnetic" href="blog/">Blog</a>
           <a class="btn btn--teal magnetic" href="library/">DeFi Library</a>
+          <a class="btn btn--light magnetic" href="cv/">CV</a>
         </div>
         <div class="hero__links">
           <a class="btn btn--sm btn--line magnetic" href="https://scholar.google.com/citations?user=NlXkQPMAAAAJ&hl=en&oi=ao" target="_blank" rel="noopener">Google Scholar</a>
@@ -163,7 +158,6 @@
       </section>
     </div>
 
-    <a class="scrollcue" href="#about"><span>Scroll</span><i aria-hidden="true"></i></a>
   </header>
 
   <!-- ======================================================== MARQUEE -->
@@ -172,211 +166,16 @@
     <div class="marquee" id="marquee"></div>
   </section>
 
-  <main>
-    <!-- ========================================================= ABOUT -->
-    <section class="section" id="about">
-      <div class="wrap">
-        <header class="section__head" data-reveal>
-          <span class="folio">01 <b>About</b></span>
-          <h2 class="h2">Technology, markets<br>and the rules between them.</h2>
-        </header>
-
-        <div class="about">
-          <div class="about__main">
-            <p class="statement" id="statement">Daniel Rabetti is a Presidential Young Assistant Professor of Accounting and Finance at NUS Business School and a fellow at the Asian Bureau of Finance and Economic Research. He studies how emerging technologies reshape markets and their implications for investors, industry, regulators, and policy.</p>
-            <ul class="chips" id="themes" aria-label="Research themes" data-reveal></ul>
-          </div>
-
-          <dl class="facts" data-reveal>
-            <div><dt>Position</dt><dd>Presidential Young Assistant Professor of Accounting and Finance, NUS Business School</dd></div>
-            <div><dt>Fellow</dt><dd>Asian Bureau of Finance and Economic Research</dd></div>
-            <div><dt>Published in</dt><dd>Management Science, Journal of Accounting Research, Journal of Accounting &amp; Economics</dd></div>
-            <div><dt>Covered by</dt><dd>Bloomberg, The Washington Post, Financial Times</dd></div>
-            <div><dt>Based in</dt><dd>Singapore</dd></div>
-          </dl>
-        </div>
-
-        <ul class="stats" id="stats" aria-label="Numbers at a glance">
-          <li data-reveal><b data-stat="talks">0</b><span>talks and conferences<br>since 2020</span></li>
-          <li data-reveal style="--d:1"><b data-stat="cities">0</b><span>host cities<br>around the world</span></li>
-          <li data-reveal style="--d:2"><b data-stat="policy">0</b><span>regulator and<br>industry events</span></li>
-          <li data-reveal style="--d:3"><b data-stat="awards">0</b><span>best paper<br>awards</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ====================================================== RESEARCH -->
-    <section class="section section--flush" id="research">
-      <div class="wrap">
-        <header class="section__head" data-reveal>
-          <span class="folio">02 <b>Research</b></span>
-          <h2 class="h2">Published papers.</h2>
-        </header>
-
-        <div class="journals" id="journals" role="group" aria-label="Highlight papers by journal" data-reveal></div>
-        <ol class="papers" id="papers"></ol>
-        <a class="btn btn--line magnetic papers__more" href="https://scholar.google.com/citations?user=NlXkQPMAAAAJ&hl=en&oi=ao" target="_blank" rel="noopener" data-reveal>Google Scholar
-          <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-      </div>
-    </section>
-
-    <!-- ==================================================== HIGHLIGHTS -->
-    <section class="section section--tint" id="highlights">
-      <div class="wrap">
-        <header class="section__head" data-reveal>
-          <span class="folio">03 <b>Highlights</b></span>
-          <h2 class="h2">Recent highlights.</h2>
-        </header>
-        <div class="bento" id="bento"></div>
-      </div>
-    </section>
-
-    <!-- ========================================================= MEDIA -->
-    <section class="section" id="media">
-      <div class="wrap">
-        <header class="section__head" data-reveal>
-          <span class="folio">04 <b>Media</b></span>
-          <h2 class="h2">In the press.</h2>
-        </header>
-
-        <ol class="press" id="press"></ol>
-
-        <div class="mediagrid">
-          <div class="mediagrid__col" data-reveal>
-            <h3 class="h3">Social media</h3>
-            <ul class="social" id="social"></ul>
-          </div>
-          <div class="mediagrid__col" data-reveal style="--d:1">
-            <h3 class="h3" lang="zh">Chinese articles <span class="h3__zh">中文报道</span></h3>
-            <ul class="social" id="chinese" lang="zh"></ul>
-
-            <h3 class="h3 h3--gap">History</h3>
-            <ul class="cloud" id="coverage"></ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================================================= TALKS -->
-    <section class="section section--tint" id="talks">
-      <div class="wrap">
-        <header class="section__head" data-reveal>
-          <span class="folio">05 <b>Talks &amp; events</b></span>
-          <h2 class="h2">On the road.</h2>
-        </header>
-
-        <div class="road">
-          <div class="globe" id="globeBox" data-reveal>
-            <canvas id="globe" role="img" aria-label="Rotating globe marking the cities that have hosted talks. The same information is in the archive list below."></canvas>
-            <div class="globe__tip" id="globeTip" hidden></div>
-            <p class="globe__hint"><span class="key key--home"></span>Singapore <span class="key"></span>host city <em>Drag to rotate. Click a city to filter the archive.</em></p>
-          </div>
-
-          <div class="upcoming" data-reveal style="--d:1">
-            <h3 class="h3">Upcoming events</h3>
-            <ol class="uplist" id="upcoming"></ol>
-            <a class="btn btn--line magnetic" href="mailto:rabetti@nus.edu.sg">Invite me
-              <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-          </div>
-        </div>
-
-        <div class="archive" id="archive">
-          <div class="archive__bar" data-reveal>
-            <div class="seg" role="group" aria-label="Event type">
-              <button type="button" data-view="academic" aria-pressed="true">Academic events</button>
-              <button type="button" data-view="policy" aria-pressed="false">Regulators and industry</button>
-            </div>
-            <label class="search">
-              <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-              <span class="sr">Search events</span>
-              <input type="search" id="archSearch" placeholder="Search a city, school or conference" autocomplete="off">
-            </label>
-          </div>
-          <div class="archive__years" id="archYears" role="group" aria-label="Filter by year"></div>
-          <p class="archive__count" id="archCount" aria-live="polite"></p>
-          <ol class="archlist" id="archList"></ol>
-          <button class="btn btn--line archive__more" id="archMore" type="button" hidden></button>
-        </div>
-
-        <div class="recorded">
-          <div class="recorded__head" data-reveal>
-            <h3 class="h3">Recorded talks</h3>
-            <div class="recorded__nav">
-              <button class="iconbtn" type="button" id="vidPrev" aria-label="Scroll recorded talks left"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-              <button class="iconbtn" type="button" id="vidNext" aria-label="Scroll recorded talks right"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            </div>
-          </div>
-          <ul class="videos" id="videos"></ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================= JOURNEY -->
-    <section class="section" id="journey">
-      <div class="wrap">
-        <header class="section__head" data-reveal>
-          <span class="folio">06 <b>My journey</b></span>
-          <h2 class="h2">Life in Singapore.</h2>
-        </header>
-
-        <figure class="quote" data-reveal>
-          <blockquote id="quote"></blockquote>
-          <figcaption id="quoteBy"></figcaption>
-        </figure>
-
-        <div class="stories" id="stories"></div>
-
-        <!-- Singapore, right now: a live map drawn by js/sgmap.js from data.gov.sg -->
-        <section class="sgnow" id="sgnow" aria-labelledby="sgnowTitle" data-reveal>
-          <div class="sgnow__copy">
-            <p class="eyebrow sgnow__eyebrow"><span class="live" aria-hidden="true"></span>Live <span class="sep">/</span> <span class="sgt" data-sg="clock"></span></p>
-            <h3 class="sgnow__title" id="sgnowTitle">Singapore, right now</h3>
-            <p class="sgnow__period" data-sg="period">Two-hour forecast</p>
-            <p class="sgnow__outlook" data-sg="outlook">Reading the island’s live data.</p>
-          </div>
-
-          <div class="sgnow__map">
-            <canvas role="img" aria-label="Live map of Singapore. Each dot is an available taxi, and each icon is the two-hour weather forecast for an area. The main figures are also given as text beside the map."></canvas>
-            <div class="globe__tip" data-sg-tip hidden></div>
-          </div>
-
-          <ul class="sgnow__stats">
-            <li><span>Taxis</span><b data-sg="taxis">–</b><small data-sg="taxisNote">available for hire</small></li>
-            <li><span>Temperature</span><b data-sg="temp">–</b><small data-sg="tempNote">across the island</small></li>
-            <li><span>Rain</span><b data-sg="rain">–</b><small data-sg="rainNote">in the last 5 minutes</small></li>
-            <li><span>Air quality</span><b data-sg="air">–</b><small data-sg="airNote">24-hour index</small></li>
-          </ul>
-
-          <p class="sgnow__foot"><span data-sg="status">Reading the live feeds.</span> Each dot is an available taxi; icons show the forecast by area; the lines are planning areas. Data from <a href="https://data.gov.sg/" target="_blank" rel="noopener">data.gov.sg</a> (NEA, LTA and URA), under the Singapore Open Data Licence.</p>
-        </section>
-
-        <a class="feature" id="feature" href="https://bizbeat.nus.edu.sg/faculty/decoding-the-pros-and-cons-of-decentralised-finance/" target="_blank" rel="noopener" data-reveal></a>
-      </div>
-    </section>
-
-  </main>
-
   <footer class="footer">
     <div class="wrap footer__inner">
       <p>© 2022–2026 Daniel Rabetti. All rights reserved.</p>
       <p>Last update: <span id="updated">December 2026</span></p>
-      <a href="#top">Back to top ↑</a>
+      <a href="cv/">CV</a>
     </div>
   </footer>
 
-  <!-- video lightbox -->
-  <dialog class="lightbox" id="lightbox" aria-label="Recorded talk">
-    <button class="iconbtn lightbox__close" type="button" id="lightboxClose" aria-label="Close video"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
-    <div class="lightbox__frame" id="lightboxFrame"></div>
-  </dialog>
 
-  <noscript><p class="noscript">This site lists highlights, media coverage and talks with JavaScript. Please enable it, or write to rabetti@nus.edu.sg.</p></noscript>
-
-  <script src="js/data.js?v=15"></script>
-  <script src="js/globe.js?v=15"></script>
-  <script src="js/sgmap.js?v=15"></script>
-  <script src="js/main.js?v=15"></script>
+  <script src="js/data.js?v=16"></script>
+  <script src="js/main.js?v=16"></script>
 </body>
 </html>

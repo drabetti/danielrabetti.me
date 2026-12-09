@@ -9,7 +9,12 @@
   if (!S) return;
 
   var doc = document, root = doc.documentElement;
+  // The home page and the CV page share this script, and each has only some of the sections.
+  // BASE is the path back to the site's top folder ("" on the home page, "../" on the CV page).
+  var BASE = root.getAttribute("data-base") || "";
   var $ = function (s, r) { return (r || doc).querySelector(s); };
+  // the element, or a spare one when this page does not have it, so that filling it is harmless
+  var $or = function (s) { return $(s) || doc.createElement("div"); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || doc).querySelectorAll(s)); };
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
@@ -76,11 +81,11 @@
   // marquee
   (function () {
     var items = S.marquee.map(function (m) { return "<li>" + esc(m) + "</li>"; }).join("");
-    $("#marquee").innerHTML = '<ul class="marquee__track">' + items + '</ul><ul class="marquee__track" aria-hidden="true">' + items + "</ul>";
+    $or("#marquee").innerHTML = '<ul class="marquee__track">' + items + '</ul><ul class="marquee__track" aria-hidden="true">' + items + "</ul>";
   })();
 
   // research themes
-  $("#themes").innerHTML = S.themes.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("");
+  $or("#themes").innerHTML = S.themes.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("");
 
   // published papers, with journal chips that highlight their papers
   (function () {
@@ -113,7 +118,7 @@
   })();
 
   // highlights
-  $("#bento").innerHTML = S.highlights.map(function (h, i) {
+  $or("#bento").innerHTML = S.highlights.map(function (h, i) {
     return '<article class="card' + (h.feature ? " card--feature" : "") + '" style="--span:' + (h.feature ? 12 : h.span || 4) + ";--d:" + (i % 3) + '" data-reveal>' +
       '<div class="card__top"><span class="card__kind"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[h.kind] || "") + "</svg>" + esc(h.kind) + " <span>" + esc(h.org) + '</span></span><span class="card__flags">' + (h.tag ? '<span class="badge badge--award">' + esc(h.tag) + "</span>" : "") + '<span class="card__n">' + pad(i + 1) + "</span></span></div>" +
       '<div><h3 class="card__title">' + esc(h.title) + '</h3><p class="card__note">' + esc(h.note) + "</p></div>" +
@@ -122,7 +127,7 @@
   }).join("");
 
   // press
-  $("#press").innerHTML = S.press.map(function (p, i) {
+  $or("#press").innerHTML = S.press.map(function (p, i) {
     return '<li data-reveal style="--d:' + (i % 4) + '"><a href="' + esc(p.url) + '" ' + EXT + ">" +
       '<span class="press__n">' + pad(i + 1) + "</span>" +
       '<span class="press__outlet">' + esc(p.outlet) + (p.kind ? "<em>" + esc(p.kind) + "</em>" : "") + "</span>" +
@@ -132,22 +137,23 @@
   }).join("");
 
   // social, Chinese articles, coverage history
-  $("#social").innerHTML = S.social.map(function (s) {
+  $or("#social").innerHTML = S.social.map(function (s) {
     return '<li><p class="social__title">' + esc(s.title) + (s.note ? "<small>" + esc(s.note) + "</small>" : "") + "</p>" +
       '<div class="social__links">' + s.links.map(function (l) { return '<a class="pill" href="' + esc(l[1]) + '" ' + EXT + ">" + esc(l[0]) + ARROW + "</a>"; }).join("") + "</div></li>";
   }).join("");
 
-  $("#chinese").innerHTML = S.chinese.map(function (c) {
+  $or("#chinese").innerHTML = S.chinese.map(function (c) {
     return '<li><a class="social__title" href="' + esc(c.url) + '" ' + EXT + ">" + esc(c.title) + "</a></li>";
   }).join("");
 
-  $("#coverage").innerHTML = S.coverage.map(function (c) {
+  $or("#coverage").innerHTML = S.coverage.map(function (c) {
     return "<li>" + (c[1] ? '<a href="' + esc(c[1]) + '" ' + EXT + ">" + esc(c[0]) + "</a>" : "<span>" + esc(c[0]) + "</span>") + "</li>";
   }).join("");
 
   // upcoming events
   (function () {
     var box = $("#upcoming");
+    if (!box) return;
     if (!upcoming.length) { box.innerHTML = '<li class="up__empty">New dates will be posted here.</li>'; return; }
     box.innerHTML = upcoming.map(function (e) {
       var a = e.start.split("-").map(Number), b = e.end.split("-").map(Number);
@@ -164,7 +170,7 @@
   })();
 
   // recorded talks
-  $("#videos").innerHTML = S.videos.map(function (v) {
+  $or("#videos").innerHTML = S.videos.map(function (v) {
     return '<li class="video"><button type="button" data-id="' + esc(v.id) + '" data-start="' + (v.start || 0) + '" data-title="' + esc(v.title) + '">' +
       '<div class="video__thumb"><img loading="lazy" src="https://i.ytimg.com/vi/' + esc(v.id) + '/hqdefault.jpg" alt="" width="480" height="360">' +
       '<span class="video__play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5Z" fill="currentColor"/></svg></span></div>' +
@@ -175,6 +181,7 @@
   // journey
   (function () {
     var J = S.journey;
+    if (!$("#stories")) return;
     $("#quote").textContent = J.quote;
     $("#quoteBy").textContent = J.quoteBy;
     var flip = false, n = 0;
@@ -190,7 +197,7 @@
       var ratio = parseFloat(s.ratio);
       if (ratio > 0) cls += " story--full";
       return '<article class="' + cls + '"' + (ratio > 0 ? ' style="--ar:' + ratio + '"' : "") + " data-reveal>" +
-        '<div class="story__media"><img loading="lazy" src="' + esc(s.img) + '" alt="' + esc(s.alt || "") + '"></div>' +
+        '<div class="story__media"><img loading="lazy" src="' + esc(BASE + s.img) + '" alt="' + esc(s.alt || "") + '"></div>' +
         '<div class="story__copy">' + (s.wide ? "" : '<p class="story__n">' + esc(label) + "</p>") +
         '<h3 class="story__title">' + esc(s.title) + "</h3>" +
         (s.text ? '<p class="story__text">' + esc(s.text) + "</p>" : "") +
@@ -199,7 +206,7 @@
     }).join("");
   })();
 
-  $("#updated").textContent = S.profile.updated;
+  $or("#updated").textContent = S.profile.updated;
 
   /* ====================================================================
      3. Talks archive (filters + search)
@@ -208,6 +215,7 @@
   (function () {
     var list = $("#archList"), count = $("#archCount"), yearsBox = $("#archYears"),
       more = $("#archMore"), search = $("#archSearch"), segs = $$(".seg button");
+    if (!list) return;
     var years = [];
     ACAD.forEach(function (e) { if (years.indexOf(e.y) < 0) years.push(e.y); });
     var LIMIT = 40;
@@ -637,6 +645,7 @@
   // recorded talks: scroller + player
   (function () {
     var box = $("#videos"), lb = $("#lightbox"), frame = $("#lightboxFrame");
+    if (!box || !lb) return;
     $("#vidPrev").addEventListener("click", function () { box.scrollBy({ left: -420, behavior: reduce ? "auto" : "smooth" }); });
     $("#vidNext").addEventListener("click", function () { box.scrollBy({ left: 420, behavior: reduce ? "auto" : "smooth" }); });
     var close = function () { frame.innerHTML = ""; if (lb.open) lb.close(); };

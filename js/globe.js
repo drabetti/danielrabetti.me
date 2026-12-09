@@ -7,7 +7,8 @@
 (function () {
   "use strict";
 
-  var LAND_URL = "assets/land-110m.json";
+  // data-base on <html> is the path back to the site's top folder ("../" on the CV page)
+  var LAND_URL = (document.documentElement.getAttribute("data-base") || "") + "assets/land-110m.json";
   var RAD = Math.PI / 180;
 
   function vec(lat, lon) {

@@ -20,7 +20,8 @@
   var V2 = "https://api-open.data.gov.sg/v2/real-time/api/";
   var V1 = "https://api.data.gov.sg/v1/";
 
-  var LAND_URL = "assets/sg-areas.json";
+  // data-base on <html> is the path back to the site's top folder ("../" on the CV page)
+  var LAND_URL = (document.documentElement.getAttribute("data-base") || "") + "assets/sg-areas.json";
 
   // the window of the map, in degrees
   var LON0 = 103.59, LON1 = 104.10, LAT0 = 1.155, LAT1 = 1.485;

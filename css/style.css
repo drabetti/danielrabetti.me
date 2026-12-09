@@ -154,6 +154,8 @@ input { font: inherit; color: inherit; }
 .btn--solid:hover { background: var(--text); color: var(--bg); }
 .btn--teal { background: var(--teal); color: var(--bg); }
 .btn--teal:hover { background: var(--text); color: var(--bg); }
+.btn--light { background: var(--text); color: var(--bg); }
+.btn--light:hover { background: var(--accent); color: var(--accent-ink); }
 .btn--line { border-color: var(--line-2); }
 .btn--line:hover { background: var(--text); color: var(--bg); border-color: var(--text); }
 .btn .ico { transition: transform .4s var(--ease); }
