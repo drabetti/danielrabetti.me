@@ -42,7 +42,11 @@ python 7_build_working.py  WORK ../papers.js ../working.js --print
 
 5. Asks OpenAlex for NBER working papers (DOI prefix 10.3386) and for SSRN papers above the citation bar
    (`SSRN_MIN_CITES` in steps 5 and 7) whose title or abstract names a DeFi term.
-6. Merges a paper that is on both NBER and SSRN and prints every candidate: read the list.
+6. Merges a paper that is on both NBER and SSRN and prints every candidate: read the list. SSRN can hold a title
+   more than once. Records that share an author are one paper posted again, and one record is kept whole (an SSRN
+   DOI first, then the most cited). Records that share no author are different papers, or a copy someone else
+   uploaded (the Bitcoin white paper has two such copies): the script lists these titles first, and each record is
+   then judged on its own.
 7. Applies `curation_wp.json` and writes `working.js`. A working paper whose title is also in `papers.js` gets a
    "Published in" pointer and that paper's topics.
 

@@ -30,8 +30,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <!-- The ?v= number makes browsers fetch the new file: raise it whenever that file changes. -->
-  <link rel="stylesheet" href="../css/style.css?v=23">
-  <link rel="stylesheet" href="library.css?v=3">
+  <link rel="stylesheet" href="../css/style.css?v=24">
+  <link rel="stylesheet" href="library.css?v=4">
 </head>
 
 <body>
@@ -110,6 +110,29 @@
       </details>
     </section>
 
+    <!-- Top 20 authors of the published papers, by papers or by citations, for the current search
+         and filters (drawn by library.js). Its menus set the same filters as the buttons above. -->
+    <section class="libchart libchart--authors" id="authorsChart" aria-labelledby="authTitle">
+      <h2 class="libchart__title" id="authTitle">Top 20 authors</h2>
+      <p class="libchart__sub" id="authSub"></p>
+      <div class="libchart__controls">
+        <div class="seg seg--sm" role="group" aria-label="Rank the authors by">
+          <button type="button" data-rank="n" aria-pressed="true">Papers</button>
+          <button type="button" data-rank="c" aria-pressed="false">Citations</button>
+        </div>
+        <label class="libchart__pick">Field <select id="authField" data-key="field"></select></label>
+        <label class="libchart__pick">Journal <select id="authJournal" data-key="journal"></select></label>
+        <label class="libchart__pick">Topic <select id="authTopic" data-key="topic"></select></label>
+        <label class="libchart__pick">Year <select id="authYear" data-key="year"></select></label>
+      </div>
+      <div class="libchart__plot" id="authPlot"></div>
+      <p class="libchart__note" id="authNote" hidden></p>
+      <details class="libchart__more">
+        <summary>Show the numbers</summary>
+        <table id="authTable"></table>
+      </details>
+    </section>
+
     <div class="lib__bar"><p id="libCount"></p><button type="button" id="libReset" hidden>Clear filters</button></div>
     <ol class="lib__list" id="libList"></ol>
     <noscript><p>The library needs JavaScript to show its list.</p></noscript>
@@ -131,8 +154,8 @@
     </div>
   </footer>
 
-  <script src="papers.js?v=3"></script>
-  <script src="working.js?v=1"></script>
-  <script src="library.js?v=4"></script>
+  <script src="papers.js?v=4"></script>
+  <script src="working.js?v=2"></script>
+  <script src="library.js?v=5"></script>
 </body>
 </html>

@@ -160,6 +160,7 @@ input { font: inherit; color: inherit; }
 .btn--line:hover { background: var(--text); color: var(--bg); border-color: var(--text); }
 .btn .ico { transition: transform .4s var(--ease); }
 .btn:hover .ico { transform: translate(2px, -2px); }
+.btn:hover .ico--down { transform: translateY(2px); }      /* a download arrow moves down */
 
 .iconbtn {
   display: inline-grid; place-items: center;

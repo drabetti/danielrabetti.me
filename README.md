@@ -114,6 +114,17 @@ no upkeep: it follows the search and the filters, a column picks that year in th
 gives the counts as a table. It starts in 2013 (`CHART_FROM` in `library.js`). Its column colour is set at the top of the `.libchart` rules in `library/library.css`
 (one teal per theme, each checked for contrast against its background).
 
+The "Top 20 authors" chart under it (published papers only) is drawn the same way and also needs no upkeep. Its
+"Papers" and "Citations" buttons choose what it ranks by; its Field, Journal, Topic and Year menus set the same
+filters as the buttons at the top of the page; a row picks that author in the list. An author is counted under one
+exact spelling of the name, so when a publisher's record spells someone differently, add the variant to `authors`
+in `library/tools/curation.json` (or `curation_wp.json`) and rebuild.
+
+## Resume (the CV as a PDF)
+
+The "Resume" button on the opening screen downloads `assets/Daniel-Rabetti-CV.pdf`. To update the CV, save the
+new PDF under that same name. The file is public: anything in it (phone number, addresses) can be read by anyone.
+
 ## Live map of Singapore
 
 The "Singapore, right now" panel on the home page (under the "Covered by" strip) is drawn by `js/sgmap.js`. While the panel is on

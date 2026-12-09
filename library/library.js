@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DeFi Library: search, filters, chart and list, drawn from papers.js and working.js.
+   DeFi Library: search, filters, charts and list, drawn from papers.js and working.js.
    ========================================================================== */
 (function () {
   "use strict";
@@ -42,7 +42,9 @@
   };
   var S = SETS.pub, TXT = WORDS.pub, J = S.J, T = S.T, papers = S.papers;      // the list on screen
 
-  var state = { q: "", field: "", journal: "", topic: "", year: 0, sort: "new" };
+  // author: the author picked on the authors chart; rank: what that chart ranks by, "n" papers or "c" citations
+  var state = { q: "", field: "", journal: "", topic: "", year: 0, author: "", rank: "n", sort: "new" };
+  var FIELDS = [{ id: "Accounting", name: "Accounting" }, { id: "Finance", name: "Finance" }, { id: "Management", name: "Management" }];
 
   function authors(a) {
     if (a.length > 6) return a.slice(0, 3).join(", ") + ", and " + (a.length - 3) + " others";
@@ -55,7 +57,8 @@
     if (S.kind === "wp") {
       var out = [];
       if (p.l.NBER) out.push(doiLink(p.l.NBER, "<em>NBER Working Paper</em> " + esc(p.l.NBER.split("/").pop().replace(/^w/, ""))));
-      if (p.l.SSRN) out.push(doiLink(p.l.SSRN, "<em>SSRN</em> " + esc(p.l.SSRN.split(".").pop())));
+      // the SSRN number is shown only when the record carries SSRN's own DOI
+      if (p.l.SSRN) out.push(doiLink(p.l.SSRN, "<em>SSRN</em>" + (/^10\.2139\/ssrn\./.test(p.l.SSRN) ? " " + esc(p.l.SSRN.split(".").pop()) : "")));
       return out.join('<span class="lp__sep">·</span>');
     }
     var s = "<em>" + esc(J[p.j] ? J[p.j].name : p.j) + "</em>";
@@ -69,6 +72,7 @@
     if (state.journal && p.js.indexOf(state.journal) < 0) return false;
     if (state.topic && (p.k || []).indexOf(state.topic) < 0) return false;
     if (state.year && p.y !== state.year) return false;
+    if (state.author && p.a.indexOf(state.author) < 0) return false;
     if (state.q) {
       var words = fold(state.q).split(/\s+/).filter(Boolean);
       for (var i = 0; i < words.length; i++) if (p.text.indexOf(words[i]) < 0) return false;
@@ -108,7 +112,7 @@
         : function (a, b) { return (b.d || "").localeCompare(a.d || "") || b.y - a.y || a.t.localeCompare(b.t); });
 
     if (S.kind === "pub") {
-      fchips($("#fFields"), "field", [{ id: "Accounting", name: "Accounting" }, { id: "Finance", name: "Finance" }, { id: "Management", name: "Management" }],
+      fchips($("#fFields"), "field", FIELDS,
         countBy("field", function (p) { return J[p.j] ? [J[p.j].field] : []; }), "All fields");
     }
     var jr = S.journals.filter(function (j) { return !state.field || j.field === state.field; })
@@ -117,9 +121,10 @@
     fchips($("#fTopics"), "topic", S.topics, countBy("topic", function (p) { return p.k || []; }), "All topics");
 
     $("#libCount").textContent = (list.length === papers.length ? nice(papers.length) + " " + TXT.many
-      : nice(list.length) + " of " + nice(papers.length) + " " + TXT.many) + (state.year ? " · " + state.year : "");
-    $("#libReset").hidden = !(state.q || state.field || state.journal || state.topic || state.year);
+      : nice(list.length) + " of " + nice(papers.length) + " " + TXT.many) + (state.year ? " · " + state.year : "") + (state.author ? " · " + state.author : "");
+    $("#libReset").hidden = !(state.q || state.field || state.journal || state.topic || state.year || state.author);
     drawChart();
+    drawAuthors();
 
     var last = null;
     $("#libList").innerHTML = list.map(function (p) {
@@ -157,7 +162,7 @@
   function show(kind, quiet) {
     if (!SETS[kind] || !SETS[kind].papers.length) kind = "pub";
     S = SETS[kind]; TXT = WORDS[kind]; J = S.J; T = S.T; papers = S.papers;
-    state.q = state.field = state.journal = state.topic = ""; state.year = 0;
+    state.q = state.field = state.journal = state.topic = state.author = ""; state.year = 0;
     var box = $("#libSearch");
     if (box) { box.value = ""; box.placeholder = TXT.search; }
     viewBtns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-view") === kind)); });
@@ -180,7 +185,7 @@
   var search = $("#libSearch"), timer;
   search.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(function () { state.q = search.value.trim(); draw(); }, 120); });
   $("#libSort").addEventListener("change", function (ev) { state.sort = ev.target.value; draw(); });
-  $("#libReset").addEventListener("click", function () { state.q = state.field = state.journal = state.topic = ""; state.year = 0; search.value = ""; draw(); });
+  $("#libReset").addEventListener("click", function () { state.q = state.field = state.journal = state.topic = state.author = ""; state.year = 0; search.value = ""; draw(); });
 
   /* ---- papers per year ----------------------------------------------------
      One column per year for the papers that match the search and the filters.
@@ -236,7 +241,7 @@
     tipEl.className = "libchart__tip"; tipEl.hidden = true;
     plot.appendChild(tipEl);
 
-    var filtered = state.q || state.field || state.journal || state.topic;
+    var filtered = state.q || state.field || state.journal || state.topic || state.author;
     $("#chartSub").textContent = (filtered ? "The " + nice(total) + " " + (total === 1 ? TXT.one + " that matches" : TXT.many + " that match") + " the search and filters above, " + TXT.by + "."
       : "All " + nice(total) + " " + TXT.many + " in the library, " + TXT.by + ".") + " Select a column to list that year.";
     var press = S.kind === "pub" ? shown.filter(function (p) { return p.y === Y1 && !p.v; }).length : 0, note = $("#chartNote");
@@ -291,6 +296,147 @@
       again = setTimeout(function () { if (plot.clientWidth !== wide) { wide = plot.clientWidth; drawChart(); } }, 120);
     });
   }
+  /* ---- top authors ----------------------------------------------------------
+     The authors with the most papers, or with the most citations to their papers, among the
+     published papers that match the search and the filters. A paper counts once for each of its
+     authors, with all of its citations. Ties follow the other measure, then the name. The author
+     picked on the chart is not applied to the chart itself, so the other authors stay in view.
+     The menus above the bars show the page's filters and set them. */
+  var TOP = 20;
+  var aSec = $("#authorsChart"), aPlot = $("#authPlot"), aTip = null;
+  var rankBtns = aSec ? Array.prototype.slice.call(aSec.querySelectorAll("[data-rank]")) : [];
+  var plural = function (n, one, many) { return nice(n) + " " + (n === 1 ? one : many); };
+
+  function options(sel, items, value, allLabel) {
+    if (!sel) return;
+    sel.innerHTML = '<option value="">' + esc(allLabel) + "</option>" + items.map(function (it) {
+      return '<option value="' + esc(it.id) + '">' + esc(it.name) + "</option>";
+    }).join("");
+    sel.value = value || "";
+    sel.classList.toggle("is-set", !!value);
+  }
+
+  function drawAuthors() {
+    if (!aSec || !aPlot) return;
+    aSec.hidden = S.kind !== "pub";
+    if (S.kind !== "pub") return;
+
+    // like the buttons above, a menu offers only the choices that still give papers, with their number
+    var offer = function (key, items, fn) {
+      var counts = countBy(key, fn);
+      return items.filter(function (it) { return counts[it.id] || String(state[key]) === String(it.id); })
+        .map(function (it) { return { id: it.id, name: it.name + " (" + (counts[it.id] || 0) + ")" }; });
+    };
+    var years = {};
+    papers.forEach(function (p) { years[p.y] = 1; });
+    options($("#authField"), offer("field", FIELDS, function (p) { return J[p.j] ? [J[p.j].field] : []; }), state.field, "All fields");
+    options($("#authJournal"), offer("journal", S.journals.filter(function (j) { return !state.field || j.field === state.field; })
+      .map(function (j) { return { id: j.code, name: j.name }; }), function (p) { return p.js; }), state.journal, "All journals");
+    options($("#authTopic"), offer("topic", S.topics, function (p) { return p.k || []; }), state.topic, "All topics");
+    options($("#authYear"), offer("year", Object.keys(years).sort().reverse().map(function (y) { return { id: y, name: y }; }), function (p) { return [p.y]; }),
+      state.year ? String(state.year) : "", "All years");
+    rankBtns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-rank") === state.rank)); });
+
+    var saved = state.author;
+    state.author = "";
+    var shown = papers.filter(matches);
+    state.author = saved;
+
+    var by = {}, rows = [];
+    shown.forEach(function (p) {
+      p.a.forEach(function (a) {
+        var r = by[a];
+        if (!r) { r = by[a] = { name: a, n: 0, c: 0 }; rows.push(r); }
+        r.n++; r.c += p.c || 0;
+      });
+    });
+    var key = state.rank === "c" ? "c" : "n", other = key === "n" ? "c" : "n";
+    var unit = function (v) { return key === "n" ? plural(v, "paper", "papers") : plural(v, "citation", "citations"); };
+    rows = rows.filter(function (r) { return r[key] > 0; });
+    rows.sort(function (a, b) { return b[key] - a[key] || b[other] - a[other] || a.name.localeCompare(b.name); });
+    rows.forEach(function (r, i) { r.pos = i + 1; });
+    var top = rows.slice(0, TOP), max = top.length ? top[0][key] : 0;
+    // the picked author stays in view below the list when the filters push them out of it
+    var picked = state.author ? by[state.author] : null;
+    var extra = picked && picked.pos > TOP ? picked : null;
+
+    var row = function (r, cls) {
+      var on = state.author === r.name;
+      return '<li><button type="button" class="abar' + (on ? " is-on" : state.author ? " is-dim" : "") + (cls || "") + '" data-a="' + esc(r.name) +
+        '" data-n="' + r.n + '" data-c="' + r.c + '" aria-pressed="' + on + '" aria-label="' + r.pos + ". " + esc(r.name) + ": " +
+        plural(r.n, "paper", "papers") + ", " + plural(r.c, "citation", "citations") + '">' +
+        '<span class="abar__rank">' + r.pos + '</span><span class="abar__name">' + esc(r.name) + "</span>" +
+        '<span class="abar__track"><span class="abar__fill" style="width:' + (max ? (r[key] / max * 100).toFixed(2) : 0) + '%"></span></span>' +
+        '<span class="abar__val">' + nice(r[key]) + "</span></button></li>";
+    };
+    aPlot.innerHTML = top.length ? '<ol class="abars">' + top.map(function (r) { return row(r); }).join("") + (extra ? row(extra, " abar--extra") : "") + "</ol>"
+      : '<p class="abars__none">' + (shown.length ? "None of these papers has been cited yet." : "No paper matches. Try fewer words or clear the filters.") + "</p>";
+    aTip = doc.createElement("div");
+    aTip.className = "libchart__tip libchart__tip--stack"; aTip.hidden = true;
+    aPlot.appendChild(aTip);
+
+    var filtered = state.q || state.field || state.journal || state.topic || state.year;
+    $("#authTitle").textContent = rows.length > TOP ? "Top " + TOP + " authors" : "Top authors";
+    $("#authSub").textContent = (key === "n" ? "Ranked by number of papers" : "Ranked by citations to their papers") + ", among " +
+      (filtered ? "the " + nice(shown.length) + (shown.length === 1 ? " paper that matches" : " papers that match") + " the search and filters" : "all " + nice(shown.length) + " papers in the library") +
+      ". Select an author to list their papers.";
+
+    var lines = [], note = $("#authNote");
+    if (rows.length > TOP) {
+      var last = top[TOP - 1][key], more = rows.filter(function (r) { return r.pos > TOP && r[key] === last; }).length;
+      if (more) lines.push((more === 1 ? "One more author also has " : nice(more) + " more authors also have ") + unit(last) + ".");
+    }
+    if (top.length > 1) lines.push(key === "n" ? "Authors with the same number of papers are ordered by citations." : "Authors with the same citations are ordered by number of papers.");
+    if (top.length) lines.push("A paper counts once for each of its authors, with all of its citations. Citations are those of the papers listed here (OpenAlex), not of an author’s other work.");
+    note.hidden = !lines.length;
+    note.textContent = lines.join(" ");
+
+    $("#authTable").innerHTML = "<thead><tr><th>Place</th><th>Author</th><th>Papers</th><th>Citations</th></tr></thead><tbody>" +
+      (top.concat(extra ? [extra] : []).map(function (r) {
+        return "<tr><td>" + r.pos + "</td><td>" + esc(r.name) + "</td><td>" + nice(r.n) + "</td><td>" + nice(r.c) + "</td></tr>";
+      }).join("") || '<tr><td colspan="4">No papers match.</td></tr>') + "</tbody>";
+  }
+
+  if (aSec && aPlot) {
+    rankBtns.forEach(function (b) {
+      b.addEventListener("click", function () { state.rank = b.getAttribute("data-rank"); drawAuthors(); });
+    });
+    Array.prototype.forEach.call(aSec.querySelectorAll("select[data-key]"), function (sel) {
+      sel.addEventListener("change", function () {
+        var k = sel.getAttribute("data-key");
+        state[k] = k === "year" ? +sel.value || 0 : sel.value;
+        if (k === "field") state.journal = "";
+        draw();
+      });
+    });
+    var rowOf = function (ev) { return ev.target.closest ? ev.target.closest(".abar") : null; };
+    var aShow = function (b) {
+      if (!aTip) return;
+      var name = doc.createElement("b"), nums = doc.createElement("span");
+      name.textContent = b.getAttribute("data-a");
+      nums.textContent = plural(+b.getAttribute("data-n"), "paper", "papers") + " · " + plural(+b.getAttribute("data-c"), "citation", "citations");
+      aTip.textContent = ""; aTip.appendChild(name); aTip.appendChild(nums); aTip.hidden = false;
+      var host = aPlot.getBoundingClientRect(), box = b.getBoundingClientRect(), fill = b.querySelector(".abar__fill").getBoundingClientRect();
+      var half = aTip.offsetWidth / 2 + 2;
+      aTip.style.left = Math.min(Math.max(fill.right - host.left, half), host.width - half) + "px";
+      aTip.style.top = (box.top - host.top - 4) + "px";
+    };
+    var aHide = function () { if (aTip) aTip.hidden = true; };
+    aPlot.addEventListener("pointermove", function (ev) { var b = rowOf(ev); if (b) aShow(b); else aHide(); });
+    aPlot.addEventListener("pointerleave", aHide);
+    aPlot.addEventListener("focusin", function (ev) { var b = rowOf(ev); if (b) aShow(b); });
+    aPlot.addEventListener("focusout", aHide);
+    aPlot.addEventListener("click", function (ev) {
+      var b = rowOf(ev);
+      if (!b) return;
+      var a = b.getAttribute("data-a"), again = null;
+      state.author = state.author === a ? "" : a;
+      draw();
+      Array.prototype.forEach.call(aPlot.querySelectorAll(".abar"), function (el) { if (el.getAttribute("data-a") === a) again = el; });
+      if (again && doc.activeElement === doc.body) again.focus({ preventScroll: true });
+    });
+  }
+
   // open on the working papers when the address says so (library/#working-papers)
   show(location.hash === "#working-papers" ? "wp" : "pub", true);
   window.addEventListener("hashchange", function () { show(location.hash === "#working-papers" ? "wp" : "pub", true); });

@@ -25,6 +25,10 @@ def key_of(title):
     return re.sub(r"[^a-z0-9]+", " ", t).strip()
 
 
+def surnames(names):
+    return {key_of(n).split()[-1] for n in names if key_of(n)}
+
+
 def tidy_title(t):
     t = re.sub(r"\s+", " ", t).strip().replace("‐", "-").replace("‑", "-")
     t = re.sub(r"\s*\*+$", "", t)
@@ -45,8 +49,9 @@ published = {key_of(p["t"]): p for p in json.loads(s[s.index("{"):s.rindex("}") 
 papers, unreviewed = [], []
 for c in cands:
     doi = c["src"].get("NBER") or c["src"]["SSRN"]
-    if doi not in include:
-        if doi not in exclude:
+    ids = {doi} | set(c["src"].values()) | set(c.get("alt", []))      # the review may name any record of the paper
+    if doi in exclude or not ids & include:
+        if not ids & (include | exclude):
             unreviewed.append(doi + " | " + c["title"])
         continue
     title = tidy_title(c["title"])
@@ -79,7 +84,7 @@ for c in cands:
          "s": [code for code, _ in SOURCES if code in c["src"]], "l": {code: c["src"][code] for code, _ in SOURCES if code in c["src"]},
          "c": c["c"], "k": topics}
     pub = published.get(c["key"])
-    if pub:
+    if pub and surnames(pub["a"]) & surnames(names):      # the same title by other authors is another paper
         p["pub"] = {"j": pub["j"], "y": pub["y"], "doi": pub["doi"]}
         if doi not in cur.get("topics", {}):
             p["k"] = pub["k"]          # the published version's topics were set by hand

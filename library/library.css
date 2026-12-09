@@ -108,6 +108,39 @@
 .libchart__more td { padding: 6px 28px 6px 0; border-bottom: 1px solid var(--line); color: var(--text); }
 .libchart__more th:last-child, .libchart__more td:last-child { padding-right: 0; text-align: right; }
 
+/* top authors: a ranked list, one bar for each author. The whole row is the button. */
+.libchart--authors { margin-top: 16px; }
+.libchart__controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 14px; }
+.seg--sm button { padding: 7px 15px; font-size: .84rem; }
+.libchart__pick { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: .64rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.libchart__pick select {
+  max-width: 15.5rem; padding: 8px 12px; border: 1px solid var(--line-2); border-radius: 999px;
+  background: var(--bg); color: var(--text); font-family: var(--sans); font-size: .84rem; letter-spacing: 0; text-transform: none; cursor: pointer;
+}
+.libchart__pick select.is-set { border-color: var(--teal); }
+.abars { display: grid; gap: 1px; }
+.abar {
+  display: grid; grid-template-columns: 1.6rem minmax(0, 13rem) minmax(0, 1fr) 3.8rem; align-items: center; gap: 0 12px;
+  width: 100%; padding: 4px 6px; border-radius: 8px; text-align: left; line-height: 1.35;
+  transition: background-color .2s;
+}
+.abar:hover, .abar:focus-visible { background: rgba(var(--rgb-text), .055); }
+.abar__rank { font-family: var(--mono); font-size: .66rem; text-align: right; color: var(--faint); font-variant-numeric: tabular-nums; }
+.abar__name { font-size: .9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.abar__track { display: block; height: 14px; border-left: 1px solid var(--chart-axis); }
+.abar__fill { display: block; height: 100%; min-width: 2px; border-radius: 0 4px 4px 0; background: var(--series-1); transition: opacity .3s, filter .2s; }
+.abar:hover .abar__fill, .abar:focus-visible .abar__fill { filter: brightness(1.18); }
+.abar__val { font-size: .86rem; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.abar.is-dim .abar__fill { opacity: .32; }
+.abar.is-dim .abar__name, .abar.is-dim .abar__val { color: var(--muted); font-weight: 400; }
+.abar.is-on .abar__name { font-weight: 600; }
+.abar--extra { margin-top: 8px; }
+.abars__none { padding: 18px 6px; font-size: .9rem; color: var(--muted); }
+.libchart__tip--stack { display: block; text-align: center; }
+.libchart__tip--stack span { display: block; margin-top: 1px; }
+#authTable th:nth-child(n + 3), #authTable td:nth-child(n + 3) { text-align: right; }
+#authTable th:nth-child(3), #authTable td:nth-child(3) { padding-right: 28px; }
+
 .lib__bar { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-top: clamp(26px, 4vw, 40px); padding-bottom: 14px; }
 .lib__bar p { font-family: var(--mono); font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .lib__bar button { font-family: var(--mono); font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--teal); }
@@ -152,4 +185,10 @@
   .lib__stats li:nth-child(3) { padding-left: 0; border-left: 0; }
   .lib__stats li:nth-child(n + 3) { border-top: 1px solid var(--line); }
   .bnav__link { display: none; }
+  /* authors: the name and the number on one line, the bar under them */
+  .abar { grid-template-columns: 1.4rem minmax(0, 1fr) auto; gap: 4px 10px; padding: 6px 4px; }
+  .abar__track { grid-column: 2 / 4; grid-row: 2; height: 10px; }
+  .abar__val { grid-column: 3; grid-row: 1; }
+  .libchart__pick { flex: 1 1 100%; display: grid; grid-template-columns: 4.8rem minmax(0, 1fr); }
+  .libchart__pick select { width: 100%; max-width: none; }
 }
