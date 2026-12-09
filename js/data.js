@@ -40,10 +40,9 @@
     extraAwards: 0,
 
     marquee: [
-      "Financial Times", "Bloomberg", "The Washington Post", "The Straits Times",
-      "CNA", "Harvard Business School Working Knowledge", "CGTN", "Accounting Today",
-      "Goldman Sachs", "PwC", "Yahoo", "Globes", "The Marker", "ZeroHedge",
-      "Quantpedia", "Duke Fuqua Insights",
+      "Financial Times", "Reuters", "Bloomberg", "The Washington Post", "The Straits Times",
+      "CNA", "Harvard Business School", "CGTN", "Goldman Sachs", "Yahoo Finance",
+      "Globes", "The Marker",
     ],
 
     /* --------------------------------------------------------------- papers */
