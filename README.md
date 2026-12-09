@@ -104,8 +104,13 @@ lives in `library/tools/curation.json`. See `library/tools/README.md` for the st
 
 The "Singapore, right now" panel after the Journey stories is drawn by `js/sgmap.js`. While the panel is on
 screen, the visitor's browser reads Singapore's open data from data.gov.sg (no key needed): available taxis,
-the two-hour forecast by area, rainfall, temperature and the PSI. Taxis refresh every minute, the rest every
-5 to 30 minutes.
+the two-hour forecast by area, rainfall and temperature. Taxis refresh every minute, the rest every 5 to 10
+minutes.
+
+The "Next event" box, the amber diamonds on the map and the "Coming events" list are NOT live. They come from
+the `sgEvents` list in `js/data.js`: a snapshot of the "Top Picks" on ticketmaster.sg, read by hand on the
+`asOf` date (that site refuses automatic reading). An event disappears by itself after its last day; to refresh,
+replace the list, set `asOf`, and add each new venue's latitude and longitude to `venues`.
 
 The island behind the dots is drawn from `assets/sg-areas.json`: the planning-area boundaries of URA's Master
 Plan 2019 (from data.gov.sg, Singapore Open Data Licence), simplified from 2 MB to 36 KB.

@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <!-- The ?v= number makes browsers fetch the new file: raise it whenever the CSS or a script changes. -->
-  <link rel="stylesheet" href="../css/style.css?v=16">
+  <link rel="stylesheet" href="../css/style.css?v=17">
 </head>
 
 <body>
@@ -258,10 +258,16 @@
             <li><span>Taxis</span><b data-sg="taxis">–</b><small data-sg="taxisNote">available for hire</small></li>
             <li><span>Temperature</span><b data-sg="temp">–</b><small data-sg="tempNote">across the island</small></li>
             <li><span>Rain</span><b data-sg="rain">–</b><small data-sg="rainNote">in the last 5 minutes</small></li>
-            <li><span>Air quality</span><b data-sg="air">–</b><small data-sg="airNote">24-hour index</small></li>
+            <li><span>Next event</span><b data-sg="evDate">–</b><small data-sg="evNote">top picks in Singapore</small></li>
           </ul>
 
-          <p class="sgnow__foot"><span data-sg="status">Reading the live feeds.</span> Each dot is an available taxi; icons show the forecast by area; the lines are planning areas. Data from <a href="https://data.gov.sg/" target="_blank" rel="noopener">data.gov.sg</a> (NEA, LTA and URA), under the Singapore Open Data Licence.</p>
+          <!-- Coming events: a hand-kept list in js/data.js (sgEvents), filled in by js/sgmap.js -->
+          <div class="sgnow__events" data-sg-events hidden>
+            <p class="sgnow__evhead"><span class="sgnow__evkey" aria-hidden="true"></span>Coming events <small data-sg="evSource"></small></p>
+            <ol></ol>
+          </div>
+
+          <p class="sgnow__foot"><span data-sg="status">Reading the live feeds.</span> Each dot is an available taxi; icons show the forecast by area; diamonds mark venues with coming events; the lines are planning areas. Live data from <a href="https://data.gov.sg/" target="_blank" rel="noopener">data.gov.sg</a> (NEA, LTA and URA), under the Singapore Open Data Licence.</p>
         </section>
 
         <a class="feature" id="feature" href="https://bizbeat.nus.edu.sg/faculty/decoding-the-pros-and-cons-of-decentralised-finance/" target="_blank" rel="noopener" data-reveal></a>
@@ -287,9 +293,9 @@
 
   <noscript><p class="noscript">This page lists papers, highlights, media coverage and talks with JavaScript. Please enable it, or write to rabetti@nus.edu.sg.</p></noscript>
 
-  <script src="../js/data.js?v=16"></script>
-  <script src="../js/globe.js?v=16"></script>
-  <script src="../js/sgmap.js?v=16"></script>
-  <script src="../js/main.js?v=16"></script>
+  <script src="../js/data.js?v=17"></script>
+  <script src="../js/globe.js?v=17"></script>
+  <script src="../js/sgmap.js?v=17"></script>
+  <script src="../js/main.js?v=17"></script>
 </body>
 </html>

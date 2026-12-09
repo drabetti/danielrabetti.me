@@ -5,7 +5,9 @@
    visitor's browser while the panel is on screen:
      - available taxis (LTA), drawn as dots;
      - the two-hour weather forecast for each area (NEA), drawn as icons;
-     - rainfall, air temperature and the 24-hour PSI (NEA).
+     - rainfall and air temperature (NEA).
+   Coming events are NOT live: they are a short list kept by hand in js/data.js
+   (SITE.sgEvents), shown in the fourth box, as pins on the map and as a list.
    The island behind them is drawn from assets/sg-areas.json, the planning-area
    boundaries of URA's Master Plan 2019 (also from data.gov.sg), simplified. If
    that file cannot be read, the taxis still trace the island on their own.
@@ -130,17 +132,20 @@
     return { list: out, time: time };
   }
 
-  function parsePsi(j) {
-    var d = unwrap(j), it = d.items && d.items[0];
-    var r = it && it.readings && it.readings.psi_twenty_four_hourly;
-    if (!r) throw new Error("no psi");
-    var vals = ["north", "south", "east", "west", "central"].map(function (k) { return Number(r[k]); }).filter(isFinite);
-    if (!vals.length) throw new Error("no psi");
-    return { min: Math.min.apply(null, vals), max: Math.max.apply(null, vals) };
+  /* ---- events: a hand-kept list in js/data.js, not a live feed ---- */
+  var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  var MONTH = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  function todaySg() {
+    try { return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Singapore", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()); }
+    catch (e) { return new Date().toISOString().slice(0, 10); }
   }
-
-  function psiBand(v) {
-    return v <= 50 ? "Good" : v <= 100 ? "Moderate" : v <= 200 ? "Unhealthy" : v <= 300 ? "Very unhealthy" : "Hazardous";
+  // "13 Dec", "16–18 Jan 2027", "30 Dec 2026 – 2 Jan 2027" (the year is given when it is not this year)
+  function when(start, end, today) {
+    var a = start.split("-").map(Number), b = (end || start).split("-").map(Number), yNow = +today.slice(0, 4);
+    var yr = function (y) { return y !== yNow ? " " + y : ""; };
+    if (start === (end || start)) return a[2] + " " + MON[a[1] - 1] + yr(a[0]);
+    if (a[0] === b[0] && a[1] === b[1]) return a[2] + "–" + b[2] + " " + MON[a[1] - 1] + yr(a[0]);
+    return a[2] + " " + MON[a[1] - 1] + yr(a[0]) + " – " + b[2] + " " + MON[b[1] - 1] + yr(b[0]);
   }
 
   function getJson(url) {
@@ -168,7 +173,11 @@
     var landC = document.createElement("canvas"), lctx = landC.getContext("2d"), land = null;
     var paths = {}, canPath = typeof window.Path2D === "function";
 
-    var data = { taxi: null, forecast: null, rain: null, temp: null, psi: null };
+    var data = { taxi: null, forecast: null, rain: null, temp: null };
+    // coming events, from the hand-kept list; an event leaves the panel once its last day has passed
+    var EV = (window.SITE && window.SITE.sgEvents) || null, today = todaySg(), pins = [];
+    var events = EV ? EV.list.filter(function (e) { return (e.end || e.start) >= today; })
+      .sort(function (a, b) { return a.start < b.start ? -1 : a.start > b.start ? 1 : 0; }) : [];
     var cur = null, prev = null, fadeAt = 0;      // taxi dots on screen, and the set they replace
     var nodes = [], home = null, tour = [], tourAt = 0, tourNode = null, hover = null, picked = null, pickedUntil = 0;
     var running = false, raf = 0, lastDraw = 0, onScreen = false, lastOk = 0;
@@ -273,7 +282,22 @@
         return { name: a[0], x: X(a[2]), y: Y(a[1]), text: text, kind: kind, rank: kind ? RANK[kind] : 9, icon: false };
       });
       home = { name: NUS.name, x: X(NUS.lon), y: Y(NUS.lat), home: true };
-      var placed = [home], minD = iconSize * 2.5;
+      // venues with coming events; venues a few hundred metres apart share one pin
+      pins = [];
+      events.forEach(function (e) {
+        var xy = EV.venues && EV.venues[e.venue];
+        if (!xy) return;
+        var x = X(xy[1]), y = Y(xy[0]), p = null;
+        for (var i = 0; i < pins.length; i++) if (Math.abs(pins[i].x - x) + Math.abs(pins[i].y - y) < 12) p = pins[i];
+        if (!p) { p = { pin: true, x: x, y: y, venues: [], list: [] }; pins.push(p); }
+        if (p.venues.indexOf(e.venue) < 0) p.venues.push(e.venue);
+        p.list.push(e);
+      });
+      pins.forEach(function (p) {
+        p.name = p.venues.join(" and ");
+        p.text = when(p.list[0].start, p.list[0].end, today) + ": " + p.list[0].name + (p.list.length > 1 ? " (and " + (p.list.length - 1) + " more)" : "");
+      });
+      var placed = [home].concat(pins), minD = iconSize * 2.5;
       nodes.slice().sort(function (a, b) { return a.rank - b.rank || a.x - b.x; }).forEach(function (n) {
         if (!n.kind) return;
         for (var i = 0; i < placed.length; i++) {
@@ -282,7 +306,7 @@
         }
         n.icon = true; placed.push(n);
       });
-      tour = nodes.filter(function (n) { return n.icon; }).sort(function (a, b) { return a.rank - b.rank || a.x - b.x; });
+      tour = pins.concat(nodes.filter(function (n) { return n.icon; }).sort(function (a, b) { return a.rank - b.rank || a.x - b.x; }));
       tourNode = null; tourAt = 0;
     }
 
@@ -386,9 +410,27 @@
         ctx.strokeStyle = "rgb(" + tint(n.kind) + ")";
         if (canPath) drawIcon(n.kind, n.x, n.y, iconSize);
       }
-      if (active && !active.icon && !active.home) {
+      if (active && !active.icon && !active.home && !active.pin) {
         ctx.strokeStyle = "rgba(" + col.text + ",.9)"; ctx.lineWidth = 1.2;
         ctx.beginPath(); ctx.arc(active.x, active.y, 5.5, 0, 7); ctx.stroke();
+      }
+
+      // venues with coming events: amber diamonds
+      for (var v = 0; v < pins.length; v++) {
+        var pn = pins[v], pr = clamp(W / 120, 4, 6);
+        if (!reduce) {
+          var ep = ((now + v * 700) % 2600) / 2600;
+          ctx.strokeStyle = "rgba(" + col.accent + "," + (1 - ep) * 0.7 + ")"; ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.arc(pn.x, pn.y, pr + ep * 13, 0, 7); ctx.stroke();
+        }
+        ctx.save(); ctx.translate(pn.x, pn.y); ctx.rotate(Math.PI / 4);
+        ctx.fillStyle = "rgb(" + col.bg + ")"; ctx.fillRect(-pr - 1.8, -pr - 1.8, 2 * pr + 3.6, 2 * pr + 3.6);
+        ctx.fillStyle = "rgb(" + col.accent + ")"; ctx.fillRect(-pr, -pr, 2 * pr, 2 * pr);
+        ctx.restore();
+        if (pn === active) {
+          ctx.strokeStyle = "rgba(" + col.text + ",.9)"; ctx.lineWidth = 1.3;
+          ctx.beginPath(); ctx.arc(pn.x, pn.y, pr * 1.6 + 4, 0, 7); ctx.stroke();
+        }
       }
 
       // home
@@ -450,7 +492,7 @@
     var pointerIn = false;
     function nearest(ev, reach) {
       var b = canvas.getBoundingClientRect(), x = ev.clientX - b.left, y = ev.clientY - b.top;
-      var best = null, bd = reach * reach, list = home ? nodes.concat([home]) : nodes;
+      var best = null, bd = reach * reach, list = nodes.concat(pins, home ? [home] : []);
       for (var i = 0; i < list.length; i++) {
         var d = (list[i].x - x) * (list[i].x - x) + (list[i].y - y) * (list[i].y - y);
         if (d < bd) { bd = d; best = list[i]; }
@@ -494,10 +536,29 @@
         set("rainNote", "at " + wet.length + " of " + r.list.length + " stations, heaviest at " + wet[0].name);
       }
     }
-    function showPsi() {
-      var p = data.psi; if (!p) return;
-      set("air", "PSI " + (p.min === p.max ? p.max : p.min + " to " + p.max));
-      set("airNote", psiBand(p.max) + ", 24-hour index across five regions");
+    function showEvents() {
+      var box = root.querySelector("[data-sg-events]"), list = box && box.querySelector("ol");
+      if (!events.length) {
+        set("evDate", "–"); set("evNote", "no listed events at the moment");
+        if (box) box.hidden = true;
+        return;
+      }
+      var first = events[0];
+      set("evDate", first.start <= today ? "On now" : when(first.start, first.end, today));
+      set("evNote", first.name + ", " + first.venue);
+      if (!list) return;
+      list.innerHTML = "";
+      events.forEach(function (e) {
+        var li = document.createElement("li"), a = document.createElement(e.url ? "a" : "div");
+        if (e.url) { a.href = e.url; a.target = "_blank"; a.rel = "noopener"; }
+        [["time", when(e.start, e.end, today)], ["b", e.name], ["span", e.venue]].forEach(function (part) {
+          var el = document.createElement(part[0]); el.textContent = part[1]; a.appendChild(el);
+        });
+        li.appendChild(a); list.appendChild(li);
+      });
+      var d = /^(\d{4})-(\d\d)-(\d\d)/.exec(EV.asOf || "");
+      set("evSource", (EV.source || "") + (d ? ", as listed on " + +d[3] + " " + MONTH[+d[2] - 1] + " " + d[1] : ""));
+      box.hidden = false;
     }
     function showForecast() {
       var fc = data.forecast; if (!fc) return;
@@ -540,7 +601,6 @@
       } else if (key === "forecast") { buildNodes(); showForecast(); }
       else if (key === "rain") showRain();
       else if (key === "temp") showTemp();
-      else if (key === "psi") showPsi();
       showStatus();
       refresh();
     }
@@ -551,7 +611,6 @@
       { key: "forecast", every: 600000, urls: [V2 + "two-hr-forecast", V1 + "environment/2-hour-weather-forecast"], parse: parseForecast },
       { key: "rain", every: 300000, urls: [V2 + "rainfall", V1 + "environment/rainfall"], parse: parseStations },
       { key: "temp", every: 300000, urls: [V2 + "air-temperature", V1 + "environment/air-temperature"], parse: parseStations },
-      { key: "psi", every: 1800000, urls: [V2 + "psi", V1 + "environment/psi"], parse: parsePsi },
     ];
     feeds.forEach(function (f) { f.next = 0; f.busy = false; f.ok = false; f.failed = false; });
 
@@ -590,6 +649,7 @@
 
     resize();
     showStatus();
+    showEvents();
     tick();
     setInterval(tick, 1700);
 
@@ -609,7 +669,7 @@
     return {
       state: function () {
         return {
-          size: [W, H], taxis: cur ? cur.n : 0, icons: tour.length, onScreen: onScreen, running: running,
+          size: [W, H], taxis: cur ? cur.n : 0, icons: tour.length, events: events.length, pins: pins.length, onScreen: onScreen, running: running,
           feeds: feeds.map(function (f) { return f.key + ":" + (f.ok ? "ok" : f.failed ? "failed" : "waiting"); }),
         };
       },

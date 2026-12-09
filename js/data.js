@@ -540,6 +540,29 @@
       ],
     },
 
+    /* -------------------------------- events in the "Singapore, right now" panel */
+    // NOT a live feed: a snapshot of the "Top Picks" on ticketmaster.sg, read by hand on the asOf date
+    // (that site refuses automatic reading). An event disappears by itself after its last day.
+    // To refresh: replace the list, set asOf, and give each new venue its [latitude, longitude] in venues.
+    sgEvents: {
+      asOf: "2026-12-09",
+      source: "Top Picks on Ticketmaster Singapore",
+      sourceUrl: "https://ticketmaster.sg/",
+      list: [
+        { name: "brb. “half/lives” Tour in Singapore", start: "2026-12-13", end: "2026-12-13", venue: "*SCAPE Ground Theatre", url: "https://ticketmaster.sg/activity/detail/26sg_brb" },
+        { name: "Westlife 25: The Anniversary World Tour", start: "2027-01-16", end: "2027-01-18", venue: "Singapore Indoor Stadium", url: "https://ticketmaster.sg/activity/detail/27sg_westlife" },
+        { name: "Maroon 5 Asia 2027 in Singapore", start: "2027-02-12", end: "2027-02-12", venue: "National Stadium", url: "https://ticketmaster.sg/activity/detail/27sg_maroon5" },
+        { name: "Disney On Ice presents Let’s Dance!", start: "2027-03-13", end: "2027-03-21", venue: "Singapore Indoor Stadium", url: "https://ticketmaster.sg/activity/detail/27sg_doi" },
+        { name: "ENHYPEN World Tour ‘Blood Saga’ in Singapore", start: "2027-03-14", end: "2027-03-14", venue: "National Stadium", url: "https://ticketmaster.sg/activity/detail/27sg_enhypen" },
+        { name: "Bruno Mars: The Romantic Tour", start: "2027-04-13", end: "2027-04-18", venue: "National Stadium", url: "https://ticketmaster.sg/activity/detail/27sg_brunomars" },
+      ],
+      venues: {
+        "National Stadium": [1.3041, 103.8743],
+        "Singapore Indoor Stadium": [1.3006, 103.8744],
+        "*SCAPE Ground Theatre": [1.3009, 103.8355],
+      },
+    },
+
     /* ----------------------------------------------- city coordinates (globe) */
     home: "Singapore",
     cities: {
