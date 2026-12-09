@@ -9,6 +9,7 @@ css/style.css   design; colours and fonts are the tokens at the top
 js/data.js      ALL lists: highlights, press, social, events, videos, journey
 js/main.js      rendering and effects
 js/globe.js     the globe of host cities
+js/sgmap.js     the live map of Singapore at the end of the Journey section
 ```
 
 ## Updating content
@@ -55,6 +56,17 @@ git commit -m "Update events"
 git push
 ```
 
+## Live map of Singapore
+
+The "Singapore, right now" panel after the Journey stories is drawn by `js/sgmap.js`. While the panel is on
+screen, the visitor's browser reads Singapore's open data from data.gov.sg (no key needed): available taxis,
+the two-hour forecast by area, rainfall, temperature and the PSI. Taxis refresh every minute, the rest every
+5 to 30 minutes.
+
+There is nothing to update by hand. If a feed stops answering, its figure keeps the last reading and the line
+under the map says so. If data.gov.sg ever moves a feed, the addresses are in the `feeds` list near the end of
+`js/sgmap.js`. To remove the panel, delete the `<section class="sgnow" ...>` block in `index.html`.
+
 ## Photos
 
 The portrait and the four Journey photos are in `assets/`. To replace one, save the new file under the same
@@ -62,4 +74,5 @@ name, or change the `src` in `index.html` (portrait) or the `img` line in `js/da
 
 `assets/land-110m.json` is the land outline for the globe (Natural Earth, from the public `world-atlas` package).
 
-Still loaded from other servers: the fonts (Google Fonts) and the video thumbnails and player (YouTube).
+Still loaded from other servers: the fonts (Google Fonts), the video thumbnails and player (YouTube), and the
+live figures for the Singapore map (data.gov.sg).

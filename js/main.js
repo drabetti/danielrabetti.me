@@ -667,4 +667,9 @@
       onSelect: function (name) { if (window.__selectCity) window.__selectCity(name); },
     });
   })();
+
+  /* ====================================================================
+     11. Singapore, right now (live map)
+     ==================================================================== */
+  if (window.initSgMap) window.__sgmap = window.initSgMap($("#sgnow"));
 })();

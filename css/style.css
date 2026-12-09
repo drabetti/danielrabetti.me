@@ -707,6 +707,38 @@ input { font: inherit; color: inherit; }
 .story--wide .story__text { color: var(--text); font-family: var(--serif); font-style: italic; font-size: 1.15rem; }
 .story__more { margin-top: 24px; }
 
+/* Singapore, right now: the live map that closes the stories */
+.sgnow {
+  display: grid;
+  grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+  grid-template-areas: "copy map" "stats map" "foot foot";
+  gap: clamp(18px, 2.4vw, 30px) clamp(24px, 4vw, 60px);
+  align-items: center;
+  margin-top: clamp(56px, 9vw, 130px);
+  padding: clamp(20px, 3vw, 40px);
+  border: 1px solid var(--line-2); border-radius: 26px;
+  background: linear-gradient(155deg, rgba(var(--rgb-text), .05), rgba(var(--rgb-text), .012) 62%);
+}
+html:not(.js) .sgnow { display: none; }
+.sgnow__copy { grid-area: copy; align-self: end; }
+.sgnow__eyebrow { display: flex; align-items: center; flex-wrap: wrap; gap: .7em; }
+.sgnow__eyebrow .sep { color: var(--faint); }
+.sgnow__eyebrow .sgt::before { content: none; }
+.sgnow__title { margin: 14px 0 18px; font-family: var(--serif); font-weight: 320; font-size: clamp(1.9rem, 3.4vw, 2.9rem); line-height: 1.04; letter-spacing: -.025em; }
+.sgnow__period { font-family: var(--mono); font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.sgnow__outlook { margin-top: 8px; min-height: 2.7em; font-family: var(--serif); font-style: italic; font-size: 1.15rem; line-height: 1.35; }
+.sgnow__map { grid-area: map; position: relative; }
+.sgnow__map canvas { display: block; width: 100%; aspect-ratio: 49 / 30; touch-action: pan-y; }
+.sgnow__stats { grid-area: stats; align-self: start; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
+.sgnow__stats li { padding: 14px 14px 14px 0; border-bottom: 1px solid var(--line); min-width: 0; }
+.sgnow__stats li:nth-child(even) { padding-left: 18px; padding-right: 0; border-left: 1px solid var(--line); }
+.sgnow__stats span { font-family: var(--mono); font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.sgnow__stats b { display: block; margin: 6px 0 4px; font-family: var(--serif); font-weight: 340; font-size: clamp(1.45rem, 2.2vw, 1.95rem); line-height: 1.1; letter-spacing: -.015em; font-variant-numeric: tabular-nums; }
+.sgnow__stats small { display: block; min-height: 2.7em; color: var(--muted); font-size: .8rem; line-height: 1.35; }
+.sgnow__foot { grid-area: foot; padding-top: 16px; border-top: 1px solid var(--line); color: var(--faint); font-size: .78rem; line-height: 1.5; }
+.sgnow__foot a { text-decoration: underline; text-underline-offset: 3px; }
+.sgnow__foot a:hover { color: var(--text); }
+
 .feature {
   display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: clamp(16px, 4vw, 56px); align-items: center;
   margin-top: clamp(56px, 9vw, 130px);
@@ -758,6 +790,7 @@ input { font: inherit; color: inherit; }
 
 /* ------------------------------------------------------------ responsive */
 @media (max-width: 1020px) {
+  .sgnow { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "map" "stats" "foot"; }
   .hero__grid { grid-template-columns: minmax(0, 1fr); gap: 52px; }
   .programs { width: min(100%, 560px); }
   .card { grid-column: span 6; }
