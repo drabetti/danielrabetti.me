@@ -21,8 +21,9 @@
 .blog__head h1 {
   margin: 14px 0 16px;
   font-family: var(--serif); font-weight: 300;
-  font-size: clamp(3.2rem, 9vw, 6.4rem); line-height: .95; letter-spacing: -.035em;
+  font-size: clamp(2.6rem, 6.6vw, 4.8rem); line-height: 1; letter-spacing: -.032em;
 }
+.blog__head h1 em { font-style: italic; color: var(--accent); }
 .blog__lede { max-width: 36em; color: var(--muted); }
 
 .lead-post {
@@ -116,6 +117,7 @@ a.posts__row:hover, a.posts__row:focus-visible { padding-left: 14px; color: var(
 }
 .cite__title { font-family: var(--mono); font-weight: 500; font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
 .cite__text { margin: 14px 0 16px; font-size: 1rem; line-height: 1.55; overflow-wrap: anywhere; }
+.cite__text em { font-style: italic; }
 .cite__tools { display: flex; flex-wrap: wrap; gap: 8px; }
 .cite .pill { cursor: pointer; font: inherit; font-size: .82rem; }
 .cite__bib { margin-top: 16px; }

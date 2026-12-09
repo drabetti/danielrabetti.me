@@ -21,6 +21,7 @@
   var HEART = '<svg class="ico ico--heart" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.6S2.4 10.3 2.4 6.3A3 3 0 0 1 8 4.8a3 3 0 0 1 5.6 1.5c0 4-5.6 7.3-5.6 7.3Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>';
   var EYE = '<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><circle cx="8" cy="8" r="2" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>';
 
+  var BLOG = "Ledger Lines";      // the blog's name: the source named in every article's citation
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   function parts(iso) { var m = /^(\d{4})-(\d\d)-(\d\d)/.exec(iso || ""); return m ? { y: +m[1], m: +m[2], d: +m[3] } : null; }
   function day(iso) { var p = parts(iso); return p ? p.d + " " + MONTHS[p.m - 1] + " " + p.y : iso; }
@@ -137,13 +138,14 @@
   if (end) {
     var d = parts(date) || { y: new Date().getFullYear(), m: 1, d: 1 };
     var longest = title.replace(/[^A-Za-z0-9 ]/g, "").split(/\s+/).reduce(function (a, w) { return w.length > a.length ? w : a; }, "");
-    var cite = "Rabetti, D (" + d.y + "), “" + title + "”, blog article, " + d.d + " " + MONTHS[d.m - 1] + ", " + url + ".";
+    var citeA = "Rabetti, D (" + d.y + "), “" + title + "”, ", citeB = ", " + d.d + " " + MONTHS[d.m - 1] + ", " + url + ".";
+    var cite = citeA + BLOG + citeB;      // the text that "Copy citation" copies; on the page the blog's name is in italics
     var bib = "@misc{rabetti" + d.y + longest.toLowerCase() + ",\n" +
       "  author       = {Rabetti, Daniel},\n" +
       "  title        = {" + title + "},\n" +
       "  year         = {" + d.y + "},\n" +
       "  month        = " + MONTHS[d.m - 1].slice(0, 3).toLowerCase() + ",\n" +
-      "  howpublished = {Blog article, " + d.d + " " + MONTHS[d.m - 1] + " " + d.y + "},\n" +
+      "  howpublished = {" + BLOG + " (blog), " + d.d + " " + MONTHS[d.m - 1] + " " + d.y + "},\n" +
       "  url          = {" + url + "}\n}";
     end.className = "post__end";
     end.innerHTML =
@@ -151,7 +153,7 @@
       '<div class="share">' + shareButtons() + "</div></div>" +
       '<section class="cite" aria-labelledby="citeTitle">' +
       '<h2 class="cite__title" id="citeTitle">How to cite this article</h2>' +
-      '<p class="cite__text" data-cite-text>' + esc(cite) + "</p>" +
+      '<p class="cite__text" data-cite-text>' + esc(citeA) + "<em>" + esc(BLOG) + "</em>" + esc(citeB) + "</p>" +
       '<div class="cite__tools"><button class="pill" type="button" data-copy="cite">Copy citation</button>' +
       '<button class="pill" type="button" data-bib-toggle aria-expanded="false">BibTeX</button></div>' +
       '<div class="cite__bib" data-bib hidden><pre>' + esc(bib) + '</pre><button class="pill" type="button" data-copy="bib">Copy BibTeX</button></div>' +

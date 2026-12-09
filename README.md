@@ -75,6 +75,10 @@ git push
 The amber "Blog" button on the opening screen leads to `blog/`. That page and the "All articles" list under
 every article are drawn from one list, `blog/posts.js`, newest first.
 
+The blog is called **Ledger Lines**. The name is written in four places: the heading and title of
+`blog/index.html`, `BLOG` near the top of `blog/blog.js` (the source named in every article's citation), and on
+each article page the line above its title and the `og:site_name` and `isPartOf` lines in its head.
+
 To add an article, add a block at the top of `blog/posts.js` with its `title`, `date` (YYYY-MM-DD), `url` and a
 one or two sentence `summary`:
 
@@ -91,7 +95,8 @@ a "How to cite this article" box. `blog/blog.js` draws them into two empty eleme
   cannot be reached the numbers are hidden. A counter that nobody touches for about six months is reset by that
   service.
 - WeChat has no share link, so its button shows a QR code of the article's address.
-- The picture that social networks show for a shared article is `blog/share/<article>.png` (1200 x 630).
+- The picture that social networks show for a shared article is `blog/share/<article>.png` (1200 x 630). It is
+  drawn by `blog/share/make_share_image.py` (Python with Pillow; the command is at the top of that file).
 
 A link to a private Claude document does not work for visitors, so such an article has to be turned into a page
 here. The first article was converted that way, with its figures redrawn from the document's own data.
