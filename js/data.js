@@ -496,6 +496,7 @@
     ],
 
     /* ------------------------------------------------------- working papers */
+    // ARCHIVED with its section on the CV page (December 2026); kept for when the section returns.
     // Selected working papers, in the order they should appear. `url` is optional: a paper
     // without one is listed without a link. `awards` and `notes` are optional lists.
     workingPapers: [
@@ -510,10 +511,6 @@
         coauthors: "Ofir Gefen, Yannan Sun, and Che Zhang",
         awards: ["Best Corporate Finance Paper, SFS Cavalcade", "Best Conference Paper, China Tech-Fin Research Conference"],
         url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5068292",
-      },
-      {
-        title: "Tokenization and Financial Democratization",
-        coauthors: "Lin William Cong, Wayne Landsman, and Che Zhang",
       },
       {
         title: "Tokenized Gold",
@@ -541,6 +538,7 @@
     ],
 
     /* ------------------------------------------------------------ placements */
+    // ARCHIVED with its section on the CV page (December 2026); kept for when the section returns.
     // One row per person: year, name, where they were (`from`), where they went (`to`) and as what (`role`).
     placements: [
       { year: 2026, name: "C. Zhang", from: "PhD in Finance, PBC School of Finance, Tsinghua University", to: "Monash University", role: "Assistant Professor of Accounting" },
