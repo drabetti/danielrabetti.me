@@ -94,7 +94,7 @@ here. The first article was converted that way, with its figures redrawn from th
 ## DeFi Library
 
 The teal "DeFi Library" button on the opening screen leads to `library/`: a searchable list of published papers on
-blockchain, crypto assets, digital money, DeFi and prediction markets in eleven accounting, finance and
+blockchain, crypto assets, digital money and DeFi in eleven accounting, finance and
 management journals, with filters by field, journal and topic.
 
 The list is `library/papers.js`. It is not edited by hand: it is built from Crossref and OpenAlex records by the
@@ -103,7 +103,7 @@ lives in `library/tools/curation.json`. See `library/tools/README.md` for the st
 
 The "Papers per year" chart above the list is drawn by `library/library.js` from the same `papers.js`, so it needs
 no upkeep: it follows the search and the filters, a column picks that year in the list, and "Show the numbers"
-gives the counts as a table. Its column colour is set at the top of the `.libchart` rules in `library/library.css`
+gives the counts as a table. It starts in 2013 (`CHART_FROM` in `library.js`). Its column colour is set at the top of the `.libchart` rules in `library/library.css`
 (one teal per theme, each checked for contrast against its background).
 
 ## Live map of Singapore

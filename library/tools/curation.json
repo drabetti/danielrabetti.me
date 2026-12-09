@@ -1,5 +1,5 @@
 {
-  "note": "The library's hand review. 'exclude' lists candidates that matched a search term but are not about DeFi, blockchain, crypto assets, digital money or prediction markets (sports and horse-race betting papers are left out). 'include' adds papers the search terms miss. 'topics' sets each paper's topics by hand; a paper not listed there gets its topics from keyword rules. 'authors' corrects names as the publisher's record gives them.",
+  "note": "The library's hand review. 'exclude' lists candidates that matched a search term but are not about DeFi, blockchain, crypto assets or digital money. Prediction-market papers belong only when they concern crypto or blockchain (a venue such as Polymarket or Augur, or a blockchain design); the other prediction-market and information-market papers are excluded, and so are sports and horse-race betting papers. 'include' adds papers the search terms miss. 'topics' sets each paper's topics by hand; a paper not listed there gets its topics from keyword rules. 'authors' corrects names as the publisher's record gives them.",
   "include": [
     "10.1016/j.jfineco.2025.104050"
   ],
@@ -58,7 +58,18 @@
     "10.1287/mnsc.1060.0506",
     "10.1287/mnsc.1040.0291",
     "10.1287/mnsc.41.6.1048",
-    "10.1287/mnsc.27.6.668"
+    "10.1287/mnsc.27.6.668",
+    "10.1287/mnsc.2022.01223",
+    "10.1287/mnsc.2022.4463",
+    "10.1287/mnsc.2021.4213",
+    "10.1287/mnsc.2015.2374",
+    "10.1287/mnsc.1110.1404",
+    "10.1287/mnsc.1100.1226",
+    "10.1287/mnsc.1080.0977",
+    "10.1287/mnsc.1080.0956",
+    "10.1287/mnsc.1080.0872",
+    "10.1287/mnsc.1040.0247",
+    "10.1287/mnsc.1040.0191"
   ],
   "topics": {
     "10.1016/j.jacceco.2026.101911": ["acct", "defi"],
@@ -158,7 +169,6 @@
     "10.1287/mnsc.2021.03132": ["chain"],
     "10.1287/mnsc.2023.02577": ["acct", "enterprise"],
     "10.1287/mnsc.2022.01238": ["markets", "chain"],
-    "10.1287/mnsc.2022.01223": ["prediction"],
     "10.1287/mnsc.2023.03872": ["chain"],
     "10.1287/mnsc.2021.02949": ["enterprise"],
     "10.1287/mnsc.2023.00969": ["crime"],
@@ -194,13 +204,11 @@
     "10.1287/mnsc.2023.4900": ["markets"],
     "10.1287/mnsc.2023.4882": ["tokens"],
     "10.1287/mnsc.2023.4917": ["tokens"],
-    "10.1287/mnsc.2022.4463": ["prediction"],
     "10.1287/mnsc.2023.4901": ["chain"],
     "10.1287/mnsc.2022.4314": ["tokens"],
     "10.1287/mnsc.2021.4095": ["chain"],
     "10.1287/mnsc.2022.4300": ["crime"],
     "10.1287/mnsc.2022.4312": ["tokens"],
-    "10.1287/mnsc.2021.4213": ["prediction"],
     "10.1287/mnsc.2021.4225": ["tokens"],
     "10.1287/mnsc.2021.4271": ["chain"],
     "10.1287/mnsc.2020.3754": ["tokens"],
@@ -209,14 +217,6 @@
     "10.1287/mnsc.2020.3633": ["assets"],
     "10.1287/mnsc.2019.3434": ["enterprise"],
     "10.1287/mnsc.2019.3515": ["tokens"],
-    "10.1287/mnsc.2019.3357": ["acct"],
-    "10.1287/mnsc.2015.2374": ["prediction"],
-    "10.1287/mnsc.1110.1404": ["prediction"],
-    "10.1287/mnsc.1100.1226": ["prediction"],
-    "10.1287/mnsc.1080.0977": ["prediction"],
-    "10.1287/mnsc.1080.0956": ["prediction"],
-    "10.1287/mnsc.1080.0872": ["prediction"],
-    "10.1287/mnsc.1040.0247": ["prediction"],
-    "10.1287/mnsc.1040.0191": ["prediction"]
+    "10.1287/mnsc.2019.3357": ["acct"]
   }
 }

@@ -220,7 +220,8 @@ papers.sort(key=lambda p: (p["d"], p["t"]), reverse=True)
 doc = {
     "updated": datetime.date.today().isoformat(),
     "journals": [{"code": c, "name": n, "field": f} for c, n, f in JOURNALS],
-    "topics": [{"id": k, "name": n} for k, n in TOPICS],
+    # a topic with no paper is left out, so the page shows no empty filter
+    "topics": [{"id": k, "name": n} for k, n in TOPICS if any(k in p["k"] for p in papers)],
     "papers": papers,
 }
 head = ("/* ==========================================================================\n"

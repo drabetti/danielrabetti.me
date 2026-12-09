@@ -20,6 +20,8 @@ python 4_build.py           WORK/crossref WORK/openalex WORK ../papers.js --prin
 ## The hand review: `curation.json`
 
 - `exclude`: DOIs that matched a term but do not belong (for example "ICO" meaning internal control opinion).
+  Prediction-market papers belong only when they concern crypto or blockchain; the others go here. The search
+  still looks for "prediction market" so that a crypto-related one is not missed.
 - `include`: DOIs to add that the terms miss. The paper must be in one of the eleven journals.
 - `topics`: the topics of each paper, set by hand. A paper without an entry gets topics from keyword rules, and
   step 4 prints its DOI so that it can be set.

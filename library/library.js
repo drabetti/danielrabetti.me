@@ -127,9 +127,11 @@
   /* ---- papers per year ----------------------------------------------------
      One column per year for the papers that match the search and the filters.
      The year picked on the chart is not applied to the chart itself, so every
-     year stays in view and the picked one stands out. */
-  var plot = $("#chartPlot"), tipEl = null, yearsAll = papers.map(function (p) { return p.y; });
-  var Y0 = Math.min.apply(null, yearsAll), Y1 = Math.max.apply(null, yearsAll);
+     year stays in view and the picked one stands out. The chart starts in CHART_FROM;
+     a paper from an earlier year stays in the list and is counted in the note under the chart. */
+  var CHART_FROM = 2013;
+  var plot = $("#chartPlot"), tipEl = null;
+  var Y0 = CHART_FROM, Y1 = Math.max.apply(null, papers.map(function (p) { return p.y; }).concat(CHART_FROM));
 
   function drawChart() {
     if (!plot || !papers.length) return;
@@ -180,8 +182,11 @@
     $("#chartSub").textContent = (filtered ? "The " + nice(total) + (total === 1 ? " paper that matches" : " papers that match") + " the search and filters above, by year of publication."
       : "All " + nice(total) + " papers in the library, by year of publication.") + " Select a column to list that year.";
     var press = shown.filter(function (p) { return p.y === Y1 && !p.v; }).length, note = $("#chartNote");
-    note.hidden = !press;
-    note.textContent = press ? Y1 + " includes " + press + (press === 1 ? " paper" : " papers") + " in press (online ahead of print)." : "";
+    var early = shown.filter(function (p) { return p.y < Y0; }).length, lines = [];
+    if (press) lines.push(Y1 + " includes " + press + (press === 1 ? " paper" : " papers") + " in press (online ahead of print).");
+    if (early) lines.push(early + (early === 1 ? " paper" : " papers") + " from before " + Y0 + (early === 1 ? " is" : " are") + " in the list below and not in the chart.");
+    note.hidden = !lines.length;
+    note.textContent = lines.join(" ");
 
     var rows = "";
     for (y = Y1; y >= Y0; y--) if (counts[y]) rows += "<tr><td>" + y + "</td><td>" + counts[y] + "</td></tr>";
