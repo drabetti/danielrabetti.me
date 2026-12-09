@@ -6,7 +6,9 @@
      - available taxis (LTA), drawn as dots;
      - the two-hour weather forecast for each area (NEA), drawn as icons;
      - rainfall, air temperature and the 24-hour PSI (NEA).
-   There is no coastline file: the taxis trace the island themselves.
+   The island behind them is drawn from assets/sg-areas.json, the planning-area
+   boundaries of URA's Master Plan 2019 (also from data.gov.sg), simplified. If
+   that file cannot be read, the taxis still trace the island on their own.
 
    The feeds need no key but allow only a few requests every ten seconds, so
    they are read one at a time. If a feed does not answer, its figure keeps
@@ -18,8 +20,10 @@
   var V2 = "https://api-open.data.gov.sg/v2/real-time/api/";
   var V1 = "https://api.data.gov.sg/v1/";
 
+  var LAND_URL = "assets/sg-areas.json";
+
   // the window of the map, in degrees
-  var LON0 = 103.585, LON1 = 104.075, LAT0 = 1.185, LAT1 = 1.485;
+  var LON0 = 103.59, LON1 = 104.10, LAT0 = 1.155, LAT1 = 1.485;
   var KM10 = 10 / 111.32; // ten kilometres, in degrees
 
   // the forecast areas [name, latitude, longitude], as the forecast feed lists them
@@ -160,6 +164,7 @@
     var col = readColors();
     var glow = document.createElement("canvas"), gctx = glow.getContext("2d");
     var grid = document.createElement("canvas"), dctx = grid.getContext("2d");
+    var landC = document.createElement("canvas"), lctx = landC.getContext("2d"), land = null;
     var paths = {}, canPath = typeof window.Path2D === "function";
 
     var data = { taxi: null, forecast: null, rain: null, temp: null, psi: null };
@@ -202,8 +207,40 @@
       ox = (W - sc * (LON1 - LON0)) / 2; oy = (H - sc * (LAT1 - LAT0)) / 2;
       iconSize = clamp(W / 44, 11, 17);
       cur = data.taxi ? project(data.taxi.pts) : null; prev = null;
-      buildGrid(); buildGlow(); buildNodes();
+      buildGrid(); buildLand(); buildGlow(); buildNodes();
       if (!running) draw(performance.now());
+    }
+
+    // the island: a coastline, a faint fill, and the planning-area borders inside it
+    function buildLand() {
+      landC.width = canvas.width; landC.height = canvas.height;
+      lctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      lctx.clearRect(0, 0, W, H);
+      if (!land) return;
+      var trace = function (area) {
+        lctx.beginPath();
+        for (var r = 0; r < area.length; r++) {
+          var ring = area[r];
+          for (var i = 0; i < ring.length; i += 2) {
+            if (i) lctx.lineTo(X(ring[i]), Y(ring[i + 1])); else lctx.moveTo(X(ring[i]), Y(ring[i + 1]));
+          }
+          lctx.closePath();
+        }
+      };
+      var a;
+      lctx.lineJoin = "round";
+      // 1. a line around every area; the fills below hide all of it except the coast
+      lctx.strokeStyle = "rgba(" + col.text + ",.42)"; lctx.lineWidth = 2.4;
+      for (a = 0; a < land.length; a++) { trace(land[a]); lctx.stroke(); }
+      // 2. the land itself, a shade off the background
+      for (a = 0; a < land.length; a++) {
+        trace(land[a]);
+        lctx.fillStyle = "rgb(" + col.bg + ")"; lctx.fill("evenodd");
+        lctx.fillStyle = "rgba(" + col.text + ",.065)"; lctx.fill("evenodd");
+      }
+      // 3. the borders between planning areas
+      lctx.strokeStyle = "rgba(" + col.text + ",.1)"; lctx.lineWidth = 1;
+      for (a = 0; a < land.length; a++) { trace(land[a]); lctx.stroke(); }
     }
 
     // faint graph-paper dots behind everything
@@ -293,6 +330,7 @@
       if (!W) return;
       ctx.clearRect(0, 0, W, H);
       ctx.drawImage(grid, 0, 0, W, H);
+      if (land) ctx.drawImage(landC, 0, 0, W, H);
 
       // taxis
       var k = prev ? clamp((now - fadeAt) / 1400, 0, 1) : 1;
@@ -538,7 +576,7 @@
 
     /* ---- start ----------------------------------------------------------- */
     window.addEventListener("resize", resize);
-    document.addEventListener("themechange", function () { col = readColors(); buildGrid(); buildGlow(); refresh(); });
+    document.addEventListener("themechange", function () { col = readColors(); buildGrid(); buildLand(); buildGlow(); refresh(); });
     document.addEventListener("visibilitychange", function () { if (document.hidden) stop(); else if (onScreen && !reduce) start(); });
 
     if ("IntersectionObserver" in window) {
@@ -553,6 +591,19 @@
     showStatus();
     tick();
     setInterval(tick, 1700);
+
+    // the island's outline: a small file of this site, read once
+    fetch(LAND_URL).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(function (j) {
+      var o = j.origin, s = j.scale;
+      land = j.areas.map(function (a) {
+        return a.p.map(function (ring) {
+          var out = new Float32Array(ring.length);
+          for (var i = 0; i < ring.length; i += 2) { out[i] = o[0] + ring[i] / s; out[i + 1] = o[1] + ring[i + 1] / s; }
+          return out;
+        });
+      });
+      buildLand(); refresh();
+    }).catch(function () { /* no outline: the taxis still trace the island */ });
 
     return {
       state: function () {

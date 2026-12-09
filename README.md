@@ -79,6 +79,9 @@ screen, the visitor's browser reads Singapore's open data from data.gov.sg (no k
 the two-hour forecast by area, rainfall, temperature and the PSI. Taxis refresh every minute, the rest every
 5 to 30 minutes.
 
+The island behind the dots is drawn from `assets/sg-areas.json`: the planning-area boundaries of URA's Master
+Plan 2019 (from data.gov.sg, Singapore Open Data Licence), simplified from 2 MB to 36 KB.
+
 There is nothing to update by hand. If a feed stops answering, its figure keeps the last reading and the line
 under the map says so. If data.gov.sg ever moves a feed, the addresses are in the `feeds` list near the end of
 `js/sgmap.js`. To remove the panel, delete the `<section class="sgnow" ...>` block in `index.html`.
