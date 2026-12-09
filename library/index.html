@@ -31,7 +31,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <!-- The ?v= number makes browsers fetch the new file: raise it whenever that file changes. -->
   <link rel="stylesheet" href="../css/style.css?v=23">
-  <link rel="stylesheet" href="library.css?v=2">
+  <link rel="stylesheet" href="library.css?v=3">
 </head>
 
 <body>
@@ -65,10 +65,14 @@
     <header class="lib__head">
       <p class="eyebrow">Daniel Rabetti</p>
       <h1><em>DeFi</em> Library</h1>
-      <p class="lib__lede">Published research on blockchain, cryptocurrencies, stablecoins, tokenized assets, decentralized finance and crypto-related cybercrime, from the leading accounting, finance and management journals.</p>
+      <p class="lib__lede">Published research on blockchain, cryptocurrencies, stablecoins, tokenized assets, decentralized finance and crypto-related cybercrime, from the leading accounting, finance and management journals. NBER and SSRN working papers are listed apart.</p>
+      <div class="seg lib__view" role="group" aria-label="Choose a list">
+        <button type="button" data-view="pub" aria-pressed="true">Published papers <b></b></button>
+        <button type="button" data-view="wp" aria-pressed="false">Working papers <b></b></button>
+      </div>
       <ul class="lib__stats">
-        <li><b id="sPapers">–</b><span>Published papers</span></li>
-        <li><b id="sJournals">–</b><span>Journals</span></li>
+        <li><b id="sPapers">–</b><span id="sPapersL">Published papers</span></li>
+        <li><b id="sJournals">–</b><span id="sJournalsL">Journals</span></li>
         <li><b id="sYears">–</b><span>Years covered</span></li>
         <li><b id="sUpdated">–</b><span>Last updated</span></li>
       </ul>
@@ -89,8 +93,8 @@
           </select>
         </label>
       </div>
-      <div class="lib__group"><span class="lib__label">Field</span><div class="fchips" id="fFields"></div></div>
-      <div class="lib__group"><span class="lib__label">Journal</span><div class="fchips" id="fJournals"></div></div>
+      <div class="lib__group" id="gFields"><span class="lib__label">Field</span><div class="fchips" id="fFields"></div></div>
+      <div class="lib__group"><span class="lib__label" id="lJournals">Journal</span><div class="fchips" id="fJournals"></div></div>
       <div class="lib__group"><span class="lib__label">Topic</span><div class="fchips" id="fTopics"></div></div>
     </section>
 
@@ -114,6 +118,7 @@
       <h2 id="notesTitle">About this library</h2>
       <p>The library lists articles published in twelve journals: the <em>Journal of Accounting and Economics</em>, <em>Journal of Accounting Research</em>, <em>Review of Accounting Studies</em>, <em>The Accounting Review</em> and <em>Contemporary Accounting Research</em>; <em>The Journal of Finance</em>, <em>Journal of Financial Economics</em>, <em>The Review of Financial Studies</em>, <em>Journal of Financial and Quantitative Analysis</em> and <em>Review of Finance</em>; and <em>Management Science</em> and the <em>Journal of International Business Studies</em>. Articles posted online ahead of print are marked “in press”. Papers on prediction markets are listed only when they concern crypto or blockchain, and papers on sports betting are left out.</p>
       <p>Records and citation counts come from <a href="https://www.crossref.org/" target="_blank" rel="noopener">Crossref</a> and <a href="https://openalex.org/" target="_blank" rel="noopener">OpenAlex</a>. Each journal’s articles were searched by title and abstract, and the results were then reviewed by hand. A paper that never names its subject in the title or abstract can be missed.</p>
+      <p id="about-working-papers"><strong>Working papers</strong> are a separate list with its own counts: papers in the NBER Working Paper Series, and SSRN papers that have been cited at least 25 times, chosen by the same rules and reviewed by hand. SSRN holds about 16,000 papers that match the search, so the citation bar keeps the list to those the literature already uses; a recent paper appears once it passes the bar. A working paper that has since appeared in one of the journals above is marked “Published in” with a link to that version, and is counted in both lists. Topics of working papers are assigned from their titles.</p>
       <p>Is a paper missing or misfiled? <a href="mailto:rabetti@nus.edu.sg?subject=DeFi%20Library%3A%20a%20paper%20to%20add">Send it to me</a> and I will add it. Working papers and more journals will follow.</p>
     </section>
   </main>
@@ -127,6 +132,7 @@
   </footer>
 
   <script src="papers.js?v=3"></script>
-  <script src="library.js?v=3"></script>
+  <script src="working.js?v=1"></script>
+  <script src="library.js?v=4"></script>
 </body>
 </html>

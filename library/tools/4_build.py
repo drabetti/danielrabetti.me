@@ -17,6 +17,8 @@ import time
 import urllib.parse
 import urllib.request
 
+from terms import RULES, TOPICS
+
 CR_DIR, OA_DIR, WORK, OUT = sys.argv[1:5]
 SHOW = "--print" in sys.argv
 KEY = os.environ.get("OPENALEX_API_KEY", "")
@@ -35,31 +37,6 @@ JOURNALS = [
     ("MS", "Management Science", "Management"),
     ("JIBS", "Journal of International Business Studies", "Management"),
 ]
-TOPICS = [
-    ("markets", "Cryptocurrency markets"),
-    ("chain", "Blockchain design and mining"),
-    ("tokens", "Tokens and ICOs"),
-    ("defi", "DeFi protocols"),
-    ("money", "Stablecoins and digital money"),
-    ("assets", "Tokenized assets and NFTs"),
-    ("crime", "Cybercrime and manipulation"),
-    ("acct", "Accounting, audit, tax and regulation"),
-    ("enterprise", "Enterprise blockchain"),
-    ("prediction", "Prediction markets"),
-]
-RULES = [
-    ("prediction", r"prediction markets?|information markets?|iowa electronic|polymarket|kalshi"),
-    ("money", r"stable[- ]?coins?|cbdcs?|central bank digital|digital currenc|digital money|tether|payment (?:system|vehicle|competition)|currency competition"),
-    ("defi", r"decentrali[sz]ed finance|\bdefi\b|decentrali[sz]ed exchanges?|automated market mak|uniswap|\bdex\b|liquidity (?:pool|provision)|lending protocol|maximal extractable|front-?running|\bdaos?\b|decentrali[sz]ed autonomous|decentrali[sz]ed governance|smart contracts?"),
-    ("tokens", r"initial coin offerings?|\bicos?\b|token (?:sale|offering|retention)s?|tokenomics|utility tokens?|token-based|digital tokens?|crypto[- ]?tokens?|platform tokeni|token systems?"),
-    ("assets", r"tokeni[sz]ation|tokeni[sz]ed|\bnfts?\b|non-?fungible|fractional (?:equity|ownership)|asset-backed|royalt"),
-    ("crime", r"ransomware|darknet|dark web|illegal|illicit|launder|cyber-?crimes?|cybersecurity|fraud|scams?|terroris|manipulat|wash trading|pump-and-dump|hack|attacks?"),
-    ("acct", r"\baudit|financial report|\btax|disclosure|accounting|assurance|regulat|\birs\b"),
-    ("chain", r"proof[- ]of[- ](?:work|stake)|\bmining\b|\bminers?\b|consensus|permissionless|\bfork|scal(?:e|ing)|lightning network|committee-based|transaction fees?|blockchain (?:design|protocol|governance|security)|folk theorem|layer-2"),
-    ("enterprise", r"supply chain|traceab|newsvendor|trade finance|permissioned|supplier|greenhouse|environmental monitoring"),
-    ("markets", r"returns?|pricing|trading|arbitrage|exchanges?|volatility|factors?|liquidity|investors?|bubbles?|futures|price discovery|market quality|carry"),
-]
-RULES = [(k, re.compile(rx, re.I)) for k, rx in RULES]
 PARTICLES = {"de", "del", "della", "der", "den", "di", "da", "dos", "du", "la", "le", "van", "von", "ter", "ten", "el", "al", "bin", "y"}
 
 

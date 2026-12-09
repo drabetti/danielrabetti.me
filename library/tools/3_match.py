@@ -10,23 +10,11 @@ import os
 import re
 import sys
 
+from terms import RX_STRONG, RX_WEAK
+
 CR_DIR, OA_DIR, WORK = sys.argv[1], sys.argv[2], sys.argv[3]
 os.makedirs(WORK, exist_ok=True)
 
-STRONG = [
-    r"bitcoins?", r"blockchains?", r"block[- ]chains?", r"crypto[- ]?currenc(?:y|ies)", r"crypto[- ]?assets?", r"cryptos?",
-    r"ethereum", r"stable[- ]?coins?", r"initial coin offerings?", r"tokeni[sz]ation", r"tokeni[sz]ed?", r"tokenomics",
-    r"smart contracts?", r"decentrali[sz]ed finance", r"defi", r"decentrali[sz]ed exchanges?", r"automated market mak(?:er|ers|ing)",
-    r"distributed ledgers?", r"digital currenc(?:y|ies)", r"cbdcs?", r"central bank digital", r"nfts?", r"non-?fungible",
-    r"prediction markets?", r"proof[- ]of[- ](?:work|stake)", r"mining pools?", r"ransomware", r"darknet", r"dark web",
-    r"digital assets?", r"uniswap", r"decentrali[sz]ed autonomous", r"daos?", r"dogecoin", r"utility tokens?", r"security tokens?",
-    r"token (?:offering|sale|holder|issuance|price|value)s?", r"crypto[- ]?tokens?", r"permissionless", r"on-chain", r"satoshi",
-    r"maximal extractable value", r"lightning network", r"iowa electronic markets?", r"information markets?", r"digital money",
-    r"digital tokens?", r"token-based", r"crypto[- ](?:exchange|market|mining|trading|carry|wash)\w*", r"cryptomining", r"polymarket", r"kalshi",
-]
-WEAK = [r"tokens?", r"icos?", r"tether", r"coins?", r"miners?", r"mining", r"wash trading", r"betting markets?", r"fintech"]
-RX_STRONG = re.compile(r"(?<![A-Za-z])(?:%s)(?![A-Za-z])" % "|".join(STRONG), re.I)
-RX_WEAK = re.compile(r"(?<![A-Za-z])(?:%s)(?![A-Za-z])" % "|".join(WEAK), re.I)
 SKIP_TITLE = re.compile(r"^(issue information|front matter|back matter|editorial board|management insights|erratum|corrigendum|correction|retraction|announcements?|"
                         r"report of the|call for papers|referees?|reviewers?|acknowledg|in memoriam|miscellanea|contents|index)", re.I)
 

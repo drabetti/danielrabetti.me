@@ -29,6 +29,31 @@ python 4_build.py           WORK/crossref WORK/openalex WORK ../papers.js --prin
 
 After a rebuild, raise the `?v=` number of `papers.js` in `library/index.html`.
 
+## Working papers: `working.js`
+
+The working papers (NBER, and SSRN papers cited at least 25 times) are a second list with its own file and its
+own hand review. From this folder:
+
+```
+python 5_search_working.py WORK/wp
+python 6_match_working.py  WORK/wp WORK
+python 7_build_working.py  WORK ../papers.js ../working.js --print
+```
+
+5. Asks OpenAlex for NBER working papers (DOI prefix 10.3386) and for SSRN papers above the citation bar
+   (`SSRN_MIN_CITES` in steps 5 and 7) whose title or abstract names a DeFi term.
+6. Merges a paper that is on both NBER and SSRN and prints every candidate: read the list.
+7. Applies `curation_wp.json` and writes `working.js`. A working paper whose title is also in `papers.js` gets a
+   "Published in" pointer and that paper's topics.
+
+`curation_wp.json` lists every candidate under `include` or `exclude` by DOI; step 7 prints the candidates that are
+in neither list and leaves them out, so a rerun shows what is new. Its note states the rules. Topics come from
+keyword rules on the title (`terms.py`); `topics` in the file overrides them for a paper, and `authors` corrects
+names. After a rebuild, raise the `?v=` number of `working.js` in `library/index.html`.
+
+SSRN has no public list of its papers, so OpenAlex is the only source here, and most SSRN records carry no
+abstract: a paper is found by its title. Lowering the citation bar to 10 brings about 1,450 SSRN candidates.
+
 ## Limits worth knowing
 
 - OpenAlex gives only a few dozen free requests a day without a key. A free key (set it in the environment

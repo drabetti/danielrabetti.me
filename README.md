@@ -105,6 +105,10 @@ The list is `library/papers.js`. It is not edited by hand: it is built from Cros
 scripts in `library/tools/`, and the hand review (which candidates to drop, which to add, each paper's topics)
 lives in `library/tools/curation.json`. See `library/tools/README.md` for the steps.
 
+Working papers are a second list, `library/working.js`, shown by the "Working papers" switch under the title (or
+at `library/#working-papers`): NBER working papers and SSRN papers cited at least 25 times, reviewed by hand in
+`library/tools/curation_wp.json`. The two lists keep separate counts and charts.
+
 The "Papers per year" chart above the list is drawn by `library/library.js` from the same `papers.js`, so it needs
 no upkeep: it follows the search and the filters, a column picks that year in the list, and "Show the numbers"
 gives the counts as a table. It starts in 2013 (`CHART_FROM` in `library.js`). Its column colour is set at the top of the `.libchart` rules in `library/library.css`
