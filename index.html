@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <!-- The ?v= number makes browsers fetch the new file: raise it whenever the CSS or a script changes. -->
-  <link rel="stylesheet" href="css/style.css?v=25">
+  <link rel="stylesheet" href="css/style.css?v=26">
 
   <script type="application/ld+json">
   {
@@ -161,45 +161,6 @@
 
   </header>
 
-  <!-- ======================================================== MARQUEE -->
-  <section class="covered" aria-label="Media outlets that have covered the research">
-    <p class="eyebrow wrap">Covered by</p>
-    <div class="marquee" id="marquee"></div>
-  </section>
-
-  <!-- ============================================ SINGAPORE, RIGHT NOW -->
-  <div class="wrap sgnow-wrap">
-    <!-- Singapore, right now: a live map drawn by js/sgmap.js from data.gov.sg -->
-    <section class="sgnow" id="sgnow" aria-labelledby="sgnowTitle" data-reveal>
-      <div class="sgnow__copy">
-        <p class="eyebrow sgnow__eyebrow"><span class="live" aria-hidden="true"></span>Live <span class="sep">/</span> <span class="sgt" data-sg="clock"></span></p>
-        <h2 class="sgnow__title" id="sgnowTitle">Singapore, right now</h2>
-        <p class="sgnow__period" data-sg="period">Two-hour forecast</p>
-        <p class="sgnow__outlook" data-sg="outlook">Reading the island’s live data.</p>
-      </div>
-
-      <div class="sgnow__map">
-        <canvas role="img" aria-label="Live map of Singapore. Each dot is an available taxi, and each icon is the two-hour weather forecast for an area. The main figures are also given as text beside the map."></canvas>
-        <div class="globe__tip" data-sg-tip hidden></div>
-      </div>
-
-      <ul class="sgnow__stats">
-        <li><span>Taxis</span><b data-sg="taxis">–</b><small data-sg="taxisNote">available for hire</small></li>
-        <li><span>Temperature</span><b data-sg="temp">–</b><small data-sg="tempNote">across the island</small></li>
-        <li><span>Rain</span><b data-sg="rain">–</b><small data-sg="rainNote">in the last 5 minutes</small></li>
-        <li><span>Next event</span><b data-sg="evDate">–</b><small data-sg="evNote">top picks in Singapore</small></li>
-      </ul>
-
-      <!-- Coming events: a hand-kept list in js/data.js (sgEvents), filled in by js/sgmap.js -->
-      <div class="sgnow__events" data-sg-events hidden>
-        <p class="sgnow__evhead"><span class="sgnow__evkey" aria-hidden="true"></span>Coming events <small data-sg="evSource"></small></p>
-        <ol></ol>
-      </div>
-
-      <p class="sgnow__foot"><span data-sg="status">Reading the live feeds.</span> Each dot is an available taxi; icons show the forecast by area; diamonds mark venues with coming events; the lines are planning areas. Live data from <a href="https://data.gov.sg/" target="_blank" rel="noopener">data.gov.sg</a> (NEA, LTA and URA), under the Singapore Open Data Licence.</p>
-    </section>
-  </div>
-
   <footer class="footer">
     <div class="wrap footer__inner">
       <p>© 2022–2026 Daniel Rabetti. All rights reserved.</p>
@@ -208,9 +169,57 @@
     </div>
   </footer>
 
+  <!-- =====================================================================
+       ARCHIVE (December 2026). The "Covered by" strip and the "Singapore, right now" panel are
+       retired for now. Nothing inside <template> is shown, loaded or run. To bring them back,
+       move the block (or either part of it) back above the footer; for the Singapore panel also
+       put this line back before the js/main.js line at the end of the page:
+           <script src="js/sgmap.js?v=NN"></script>      (NN = the number the other scripts use)
+       The list of outlets is `marquee` in js/data.js; the events are `sgEvents`.
+       ===================================================================== -->
+  <template id="archivedSections">
+    <!-- ======================================================== MARQUEE -->
+    <section class="covered" aria-label="Media outlets that have covered the research">
+      <p class="eyebrow wrap">Covered by</p>
+      <div class="marquee" id="marquee"></div>
+    </section>
 
-  <script src="js/data.js?v=25"></script>
-  <script src="js/sgmap.js?v=25"></script>
-  <script src="js/main.js?v=25"></script>
+    <!-- ============================================ SINGAPORE, RIGHT NOW -->
+    <div class="wrap sgnow-wrap">
+      <!-- Singapore, right now: a live map drawn by js/sgmap.js from data.gov.sg -->
+      <section class="sgnow" id="sgnow" aria-labelledby="sgnowTitle" data-reveal>
+        <div class="sgnow__copy">
+          <p class="eyebrow sgnow__eyebrow"><span class="live" aria-hidden="true"></span>Live <span class="sep">/</span> <span class="sgt" data-sg="clock"></span></p>
+          <h2 class="sgnow__title" id="sgnowTitle">Singapore, right now</h2>
+          <p class="sgnow__period" data-sg="period">Two-hour forecast</p>
+          <p class="sgnow__outlook" data-sg="outlook">Reading the island’s live data.</p>
+        </div>
+
+        <div class="sgnow__map">
+          <canvas role="img" aria-label="Live map of Singapore. Each dot is an available taxi, and each icon is the two-hour weather forecast for an area. The main figures are also given as text beside the map."></canvas>
+          <div class="globe__tip" data-sg-tip hidden></div>
+        </div>
+
+        <ul class="sgnow__stats">
+          <li><span>Taxis</span><b data-sg="taxis">–</b><small data-sg="taxisNote">available for hire</small></li>
+          <li><span>Temperature</span><b data-sg="temp">–</b><small data-sg="tempNote">across the island</small></li>
+          <li><span>Rain</span><b data-sg="rain">–</b><small data-sg="rainNote">in the last 5 minutes</small></li>
+          <li><span>Next event</span><b data-sg="evDate">–</b><small data-sg="evNote">top picks in Singapore</small></li>
+        </ul>
+
+        <!-- Coming events: a hand-kept list in js/data.js (sgEvents), filled in by js/sgmap.js -->
+        <div class="sgnow__events" data-sg-events hidden>
+          <p class="sgnow__evhead"><span class="sgnow__evkey" aria-hidden="true"></span>Coming events <small data-sg="evSource"></small></p>
+          <ol></ol>
+        </div>
+
+        <p class="sgnow__foot"><span data-sg="status">Reading the live feeds.</span> Each dot is an available taxi; icons show the forecast by area; diamonds mark venues with coming events; the lines are planning areas. Live data from <a href="https://data.gov.sg/" target="_blank" rel="noopener">data.gov.sg</a> (NEA, LTA and URA), under the Singapore Open Data Licence.</p>
+      </section>
+    </div>
+  </template>
+
+
+  <script src="js/data.js?v=26"></script>
+  <script src="js/main.js?v=26"></script>
 </body>
 </html>

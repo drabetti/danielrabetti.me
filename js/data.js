@@ -570,6 +570,9 @@
           alt: "A plate of Lo Yusheng",
         },
         {
+          // ARCHIVED (December 2026): `archived: true` keeps this story off the page. Delete that line
+          // to bring the photo and its text back.
+          archived: true,
           wide: true,
           // ratio = the photo's width divided by its height. Give it for a wide group photo so the
           // frame takes the photo's shape and nobody at the edges is cut off.

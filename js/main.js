@@ -220,7 +220,8 @@
     f.innerHTML = '<span class="feature__label">Featured in ' + esc(J.feature.outlet) + "</span>" +
       '<span class="feature__title">' + esc(J.feature.title) + "</span>" +
       '<span class="feature__go">Read the feature' + ARROW + "</span>";
-    $("#stories").innerHTML = J.stories.map(function (s) {
+    // a story marked `archived: true` in data.js stays off the page
+    $("#stories").innerHTML = J.stories.filter(function (s) { return !s.archived; }).map(function (s) {
       var cls = "story";
       if (s.wide) cls += " story--wide"; else { if (flip) cls += " story--flip"; flip = !flip; }
       var label = s.label || pad(++n);

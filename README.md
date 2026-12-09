@@ -3,7 +3,8 @@
 A static site: plain HTML, CSS and JavaScript, with no build step and no dependencies to install.
 
 ```
-index.html      the home page: the opening screen, its buttons and the "Covered by" strip
+index.html      the home page: the opening screen and its buttons (the "Covered by" strip and the live
+                Singapore panel are archived in a <template> at the end of index.html)
 cv/             the CV page: About, Highlights, Media, Talks and Singapore (Research, Working papers and
                 Placements are archived in a <template> at the end of cv/index.html)
 assets/         photos and the map outlines
@@ -11,7 +12,7 @@ css/style.css   design; colours and fonts are the tokens at the top
 js/data.js      ALL lists: papers, working papers, placements, highlights, press, social, events, videos, journey
 js/main.js      rendering and effects
 js/globe.js     the globe of host cities
-js/sgmap.js     the live map of Singapore on the home page, under the Covered by strip
+js/sgmap.js     the live map of Singapore (archived with its panel, so not loaded at the moment)
 blog/           the blog: its list page, one page per article, and posts.js (the list of articles)
 library/        the DeFi Library: its page, papers.js (the list of papers) and tools/ (the scripts that build it)
 ```
@@ -39,7 +40,7 @@ Edit `js/data.js` and save.
   Otherwise returning visitors keep the old file for a few minutes.
 
 The home page and the CV page share `js/data.js` and `js/main.js`. The lists in `data.js` appear on the CV page;
-the home page uses only the "Covered by" list (`marquee`). The fixed text of the CV sections (About facts,
+the home page uses none of them while its "Covered by" strip (the `marquee` list) is archived. The fixed text of the CV sections (About facts,
 section headings) is in `cv/index.html`.
 
 ## Student programs panel
@@ -127,6 +128,11 @@ new PDF under that same name. The file is public: anything in it (phone number, 
 
 ## Live map of Singapore
 
+RETIRED FOR NOW (December 2026), together with the "Covered by" strip: both blocks sit in the
+`<template id="archivedSections">` at the end of `index.html`, where nothing is shown, loaded or run, and the
+`js/sgmap.js` line is off the page. The comment above the template says how to bring them back. The rest of this
+section describes the panel as it works when it is on the page.
+
 The "Singapore, right now" panel on the home page (under the "Covered by" strip) is drawn by `js/sgmap.js`. While the panel is on
 screen, the visitor's browser reads Singapore's open data from data.gov.sg (no key needed): available taxis,
 the two-hour forecast by area, rainfall and temperature. Taxis refresh every minute, the rest every 5 to 10
@@ -146,7 +152,9 @@ under the map says so. If data.gov.sg ever moves a feed, the addresses are in th
 
 ## Photos
 
-The portrait and the four Singapore photos are in `assets/`. To replace one, save the new file under the same
+The portrait and the four Singapore photos are in `assets/`. One of the four, the AI for Finance Leaders group
+photo, is retired for now: its entry in the `journey` list carries `archived: true`, and deleting that line brings
+the photo and its text back. To replace one, save the new file under the same
 name, or change the `src` in `index.html` (portrait) or the `img` line in `js/data.js` (the `journey` list, shown in the Singapore section).
 
 `assets/land-110m.json` is the land outline for the globe (Natural Earth, from the public `world-atlas` package).
