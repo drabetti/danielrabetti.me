@@ -520,7 +520,8 @@
           // frame takes the photo's shape and nobody at the edges is cut off.
           ratio: 2.58,
           title: "2026 NUS Executive Education: AI for Finance Leaders",
-          text: "I had a fantastic experience with the most talented group of students!",
+          text: "I had a fantastic experience with this incredible group of talented, curious, and forward-thinking executives!",
+          link: ["https://executive-education.nus.edu.sg/programmes/ai-agent-for-finance/", "See the programme"],
           img: "assets/ai-for-finance-leaders-2026.webp",
           alt: "Group photo with the participants of the 2026 NUS Executive Education programme AI for Finance Leaders",
         },

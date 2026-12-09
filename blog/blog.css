@@ -77,6 +77,61 @@ a.posts__row:hover, a.posts__row:focus-visible { padding-left: 14px; color: var(
   font-family: var(--serif); font-style: italic; font-weight: 340; font-size: 1.18rem; line-height: 1.5;
 }
 
+/* views, like and share */
+.post__bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 22px;
+  margin-top: 22px; padding: 14px 0;
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+}
+.post__stats, .share { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.post__stats { gap: 8px 16px; }
+.views { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.views[hidden] { display: none; }
+.views .ico { width: 15px; height: 15px; }
+.share__label { margin-right: 4px; font-family: var(--mono); font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+.post__bar .pill { cursor: pointer; font: inherit; font-size: .82rem; }
+.like { gap: 8px; }
+.like .ico--heart { width: 14px; height: 14px; transition: transform .5s var(--ease); }
+.like b { font-family: var(--mono); font-weight: 500; font-size: .74rem; }
+.like b[hidden] { display: none; }
+.like[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); cursor: default; }
+.like[aria-pressed="true"]:hover { background: none; color: var(--accent); border-color: var(--accent); }
+.like[aria-pressed="true"] .ico--heart path { fill: currentColor; }
+.like.is-pop .ico--heart { animation: likePop .6s var(--ease); }
+@keyframes likePop { 0% { transform: scale(1); } 40% { transform: scale(1.55); } 100% { transform: scale(1); } }
+
+/* the end of an article: like and share again, then how to cite */
+.post__end { margin-top: 3em; }
+.post__bar--end { margin-top: 0; }
+.cite {
+  margin-top: 28px; padding: clamp(18px, 3vw, 28px);
+  border: 1px solid var(--line-2); border-radius: var(--radius);
+  background: linear-gradient(120deg, rgba(var(--rgb-accent), .09), transparent 60%), var(--bg-2);
+}
+.cite__title { font-family: var(--mono); font-weight: 500; font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+.cite__text { margin: 14px 0 16px; font-size: 1rem; line-height: 1.55; overflow-wrap: anywhere; }
+.cite__tools { display: flex; flex-wrap: wrap; gap: 8px; }
+.cite .pill { cursor: pointer; font: inherit; font-size: .82rem; }
+.cite__bib { margin-top: 16px; }
+.cite__bib pre {
+  margin: 0 0 12px; padding: 14px 16px; overflow-x: auto;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--bg);
+  font-family: var(--mono); font-size: .78rem; line-height: 1.6;
+}
+
+/* the WeChat code */
+.qr {
+  width: min(360px, calc(100% - 40px)); padding: 26px;
+  border: 1px solid var(--line-2); border-radius: 22px;
+  background: var(--bg-2); color: var(--text); text-align: center;
+}
+.qr::backdrop { background: rgba(0, 0, 0, .62); backdrop-filter: blur(4px); }
+.qr__title { font-family: var(--serif); font-weight: 340; font-size: 1.5rem; letter-spacing: -.015em; }
+.qr__code { width: 208px; margin: 18px auto 16px; padding: 6px; border-radius: 12px; background: #fff; }
+.qr__code svg { display: block; width: 100%; height: auto; }
+.qr p { font-size: .9rem; line-height: 1.5; color: var(--muted); }
+.qr .qr__url { margin: 12px 0 18px; font-family: var(--mono); font-size: .68rem; color: var(--faint); overflow-wrap: anywhere; }
+
 .post__body { margin-top: 42px; font-size: 1.06rem; line-height: 1.72; }
 .post__body p { margin: 0 0 1.25em; }
 .post__body h2 {

@@ -69,6 +69,17 @@ one or two sentence `summary`:
 - an article that should live on this site: it needs its own page in `blog/` (copy the structure of an existing
   article page), and `url` is that file's name.
 
+Every article page shows its views, a Like button, share buttons (LinkedIn, X, WeChat, Facebook, copy link) and
+a "How to cite this article" box. `blog/blog.js` draws them into two empty elements on the page
+(`<div data-post-bar></div>` under the byline and `<div data-post-end></div>` after the text).
+
+- Views and likes are kept by a free public counter, abacus.jasoncameron.dev, because the site has no server.
+  A visit counts once per browser every 12 hours; a like is remembered in the visitor's browser. If the counter
+  cannot be reached the numbers are hidden. A counter that nobody touches for about six months is reset by that
+  service.
+- WeChat has no share link, so its button shows a QR code of the article's address.
+- The picture that social networks show for a shared article is `blog/share/<article>.png` (1200 x 630).
+
 A link to a private Claude document does not work for visitors, so such an article has to be turned into a page
 here. The first article was converted that way, with its figures redrawn from the document's own data.
 
