@@ -77,6 +77,12 @@ a.posts__row:hover, a.posts__row:focus-visible { padding-left: 14px; color: var(
   font-family: var(--serif); font-style: italic; font-weight: 340; font-size: 1.18rem; line-height: 1.5;
 }
 
+/* keywords */
+.keys { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.keys span { padding: 4px 10px; border: 1px solid var(--line-2); border-radius: 999px; font-family: var(--mono); font-size: .64rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.keys b { margin-right: 6px; font-family: var(--mono); font-weight: 500; font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.keys--post { margin-top: 22px; }
+
 /* views, like and share */
 .post__bar {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 22px;

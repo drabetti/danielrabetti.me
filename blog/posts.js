@@ -8,6 +8,8 @@
      url      the article's page in this folder ("my-article.html"), or a full
               web address ("https://...") for an article published elsewhere
      summary  one or two sentences shown on the blog page
+     keywords a short list of keywords, shown under the article's opening
+              paragraph and on the blog page
    ========================================================================== */
 window.POSTS = [
   {
@@ -15,5 +17,6 @@ window.POSTS = [
     date: "2026-12-06",
     url: "is-it-really-the-end-of-bitcoin.html",
     summary: "Bitcoin lost more than a quarter of its value in three days in early December 2026, after the US government urged a faster move to post-quantum cryptography. This column argues that the fall is consistent with a rise of two to four percentage points in the perceived annual probability of failure, applied to an asset whose value lies entirely in the future.",
+    keywords: ["Bitcoin", "Quantum computing", "Post-quantum cryptography", "Blockchain governance", "Stablecoins", "Tokenisation"],
   },
 ];

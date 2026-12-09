@@ -36,6 +36,7 @@
       '<span class="lead-post__meta">Latest <i>/</i> <time datetime="' + esc(p.date) + '">' + esc(day(p.date)) + "</time></span>" +
       '<span class="lead-post__title">' + esc(p.title) + "</span>" +
       (p.summary ? '<span class="lead-post__sum">' + esc(p.summary) + "</span>" : "") +
+      (p.keywords && p.keywords.length ? '<span class="keys">' + p.keywords.map(function (k) { return "<span>" + esc(k) + "</span>"; }).join("") + "</span>" : "") +
       '<span class="lead-post__go">Read the article' + ARROW + "</span></a>";
   }
 
@@ -69,6 +70,16 @@
      ====================================================================== */
   var bar = doc.querySelector("[data-post-bar]"), end = doc.querySelector("[data-post-end]");
   if (!bar && !end) return;
+
+  // the article's keywords, from posts.js, under its opening paragraph
+  (function () {
+    var post = posts.filter(function (p) { return !outside(p) && p.url === here; })[0], leadEl = doc.querySelector(".post__lead");
+    if (!post || !post.keywords || !post.keywords.length || !leadEl) return;
+    var box = doc.createElement("p");
+    box.className = "keys keys--post";
+    box.innerHTML = '<b>Keywords</b>' + post.keywords.map(function (k) { return "<span>" + esc(k) + "</span>"; }).join("");
+    leadEl.parentNode.insertBefore(box, leadEl.nextSibling);
+  })();
 
   var slug = here.replace(/\.html?$/i, "");
   var titleEl = doc.querySelector(".post__title"), timeEl = doc.querySelector(".post__by time");
