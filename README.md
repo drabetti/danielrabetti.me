@@ -31,8 +31,7 @@ Edit `js/data.js` and save.
 - **New placement**: add a line to `placements` (year, name, where from, where to, role). Honors theses and
   their prizes are the `theses` list below it.
 - **New press item, highlight or video**: add an entry to `press`, `highlights` or `videos` (a video needs only its YouTube id).
-- The short opening of the Journey section and the BizBeat banner under Media are in `cv/index.html`
-  (the banner's title and link are `journey.feature` in `js/data.js`).
+- The BizBeat banner under Media is in `cv/index.html`; its title and link are `journey.feature` in `js/data.js`.
 - Change `profile.updated` for the "Last update" line in the footer.
 - After changing `css/style.css` or a file in `js/`, raise the `?v=` number on its lines in `index.html` and
   `cv/index.html` (near the top and at the bottom; the blog and library pages also load `style.css`).

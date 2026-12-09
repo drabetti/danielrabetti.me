@@ -699,13 +699,6 @@ input { font: inherit; color: inherit; }
 .video__title { margin-top: 6px; font-family: var(--serif); font-size: 1.22rem; line-height: 1.22; letter-spacing: -.01em; }
 
 /* --------------------------------------------------------------- journey */
-.journey__intro {
-  max-width: 30em;
-  font-family: var(--serif); font-weight: 330;
-  font-size: clamp(1.45rem, 2.7vw, 2.25rem);
-  line-height: 1.26; letter-spacing: -.016em;
-}
-
 .stories { display: grid; gap: clamp(56px, 9vw, 130px); }
 .story { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(26px, 6vw, 90px); align-items: center; }
 .story--flip .story__media { order: 2; }
