@@ -696,6 +696,9 @@ input { font: inherit; color: inherit; }
 .story__media { position: relative; overflow: hidden; border-radius: var(--radius); aspect-ratio: 5 / 4; background: var(--bg-3); }
 .story--wide .story__media { aspect-ratio: 16 / 8; }
 .story__media img { position: absolute; left: 0; top: -9%; width: 100%; height: 118%; object-fit: cover; transform: translate3d(0, var(--py, 0px), 0) scale(1.01); transition: filter .6s; will-change: transform; }
+/* a photo shown at its full width: the frame is 1.18 times wider in shape than the photo,
+   because the photo is 118% of the frame's height to leave room for its drift on scroll */
+.story--full .story__media { aspect-ratio: calc(var(--ar) * 1.18); }
 .story__n { font-family: var(--mono); font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
 .story__title { margin: 14px 0 16px; font-family: var(--serif); font-weight: 320; font-size: clamp(1.9rem, 4vw, 3.2rem); line-height: 1.04; letter-spacing: -.025em; }
 .story__text { color: var(--muted); max-width: 34em; }
@@ -789,6 +792,9 @@ input { font: inherit; color: inherit; }
   .paper__year { font-size: 1.15rem; padding-top: .2em; }
   .paper__go { display: none; }
   .story, .story--flip { grid-template-columns: 1fr; }
+  /* on small screens a full-width photo is shown whole and still, so it stays as tall as it can */
+  .story--full .story__media { aspect-ratio: var(--ar); }
+  .story--full .story__media img { top: 0; height: 100%; transform: none; }
   .story--flip .story__media { order: 0; }
   .globe { max-width: 520px; margin-inline: auto; width: 100%; }
 }

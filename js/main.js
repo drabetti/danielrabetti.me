@@ -187,7 +187,9 @@
       var cls = "story";
       if (s.wide) cls += " story--wide"; else { if (flip) cls += " story--flip"; flip = !flip; }
       var label = s.label || pad(++n);
-      return '<article class="' + cls + '" data-reveal>' +
+      var ratio = parseFloat(s.ratio);
+      if (ratio > 0) cls += " story--full";
+      return '<article class="' + cls + '"' + (ratio > 0 ? ' style="--ar:' + ratio + '"' : "") + " data-reveal>" +
         '<div class="story__media"><img loading="lazy" src="' + esc(s.img) + '" alt="' + esc(s.alt || "") + '"></div>' +
         '<div class="story__copy">' + (s.wide ? "" : '<p class="story__n">' + esc(label) + "</p>") +
         '<h3 class="story__title">' + esc(s.title) + "</h3>" +

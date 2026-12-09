@@ -516,10 +516,13 @@
         },
         {
           wide: true,
-          title: "NUS MSc Accounting 23/24",
+          // ratio = the photo's width divided by its height. Give it for a wide group photo so the
+          // frame takes the photo's shape and nobody at the edges is cut off.
+          ratio: 2.58,
+          title: "2026 NUS Executive Education: AI for Finance Leaders",
           text: "I had a fantastic experience with the most talented group of students!",
-          img: "assets/nus-msc-accounting.jpg",
-          alt: "Group photo with the NUS MSc Accounting class of 23/24",
+          img: "assets/ai-for-finance-leaders-2026.webp",
+          alt: "Group photo with the participants of the 2026 NUS Executive Education programme AI for Finance Leaders",
         },
         {
           title: "Yummy Street Food",
