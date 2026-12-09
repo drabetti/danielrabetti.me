@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blog | Daniel Rabetti</title>
+  <meta name="description" content="Columns and commentary by Daniel Rabetti on technology, markets and policy.">
+  <link rel="canonical" href="https://www.danielrabetti.me/blog/">
+  <meta name="theme-color" content="#0a0c10">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Daniel Rabetti">
+  <meta property="og:url" content="https://www.danielrabetti.me/blog/">
+  <meta property="og:title" content="Blog | Daniel Rabetti">
+  <meta property="og:description" content="Columns and commentary by Daniel Rabetti on technology, markets and policy.">
+  <meta property="og:image" content="https://www.danielrabetti.me/assets/daniel-rabetti.jpg">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0c10'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='29' text-anchor='middle' fill='%23f0b354'%3EDR%3C/text%3E%3C/svg%3E">
+
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add("js");
+      try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") d.dataset.theme = t; } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <!-- The ?v= number makes browsers fetch the new file: raise it whenever that file changes. -->
+  <link rel="stylesheet" href="../css/style.css?v=12">
+  <link rel="stylesheet" href="blog.css?v=1">
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="bnav">
+    <div class="wrap bnav__inner">
+      <a class="brand" href="../" aria-label="Daniel Rabetti, main site">
+        <svg class="brand__mark" viewBox="0 0 28 28" aria-hidden="true">
+          <rect x="2" y="2" width="9" height="9" rx="2" fill="currentColor"/>
+          <rect x="17" y="2" width="9" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".45"/>
+          <rect x="17" y="17" width="9" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M11 11l6 6" stroke="currentColor" stroke-width="1.6"/>
+        </svg>
+        <span>Daniel Rabetti</span>
+      </a>
+      <div class="bnav__tools">
+        <a class="bnav__link" href="./" aria-current="page">Blog</a>
+        <button class="iconbtn" id="themeBtn" type="button" aria-label="Switch between dark and light theme">
+          <svg class="ico-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <svg class="ico-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </button>
+        <a class="btn btn--sm btn--line" href="../">Main site</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap blog" id="main">
+    <header class="blog__head">
+      <p class="eyebrow">Daniel Rabetti</p>
+      <h1>Blog</h1>
+      <p class="blog__lede">Columns and commentary, newest first.</p>
+    </header>
+
+    <!-- The newest article and the list below are drawn from posts.js -->
+    <div id="latest"></div>
+
+    <section class="blog__list" aria-labelledby="allTitle">
+      <div class="blog__listhead"><h2 id="allTitle">All articles</h2><span id="postCount"></span></div>
+      <ol class="posts" id="posts"></ol>
+    </section>
+
+    <noscript><p>Latest article: <a href="is-it-really-the-end-of-bitcoin.html">Is it really the end of Bitcoin?</a></p></noscript>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <p>© 2022–2026 Daniel Rabetti. All rights reserved.</p>
+      <a href="../">Main site ↗</a>
+    </div>
+  </footer>
+
+  <script src="posts.js?v=1"></script>
+  <script src="blog.js?v=1"></script>
+</body>
+</html>

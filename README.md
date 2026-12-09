@@ -10,6 +10,7 @@ js/data.js      ALL lists: highlights, press, social, events, videos, journey
 js/main.js      rendering and effects
 js/globe.js     the globe of host cities
 js/sgmap.js     the live map of Singapore at the end of the Journey section
+blog/           the blog: its list page, one page per article, and posts.js (the list of articles)
 ```
 
 ## Updating content
@@ -55,6 +56,21 @@ git add -A
 git commit -m "Update events"
 git push
 ```
+
+## Blog
+
+The amber "Blog" button on the opening screen leads to `blog/`. That page and the "All articles" list under
+every article are drawn from one list, `blog/posts.js`, newest first.
+
+To add an article, add a block at the top of `blog/posts.js` with its `title`, `date` (YYYY-MM-DD), `url` and a
+one or two sentence `summary`:
+
+- an article published elsewhere: put its full web address in `url`, and the blog links out to it;
+- an article that should live on this site: it needs its own page in `blog/` (copy the structure of an existing
+  article page), and `url` is that file's name.
+
+A link to a private Claude document does not work for visitors, so such an article has to be turned into a page
+here. The first article was converted that way, with its figures redrawn from the document's own data.
 
 ## Live map of Singapore
 
