@@ -169,13 +169,14 @@
     }).join("");
   })();
 
-  // recorded talks
+  // recorded talks: a plain list with no pictures; the whole row plays the recording
   $or("#videos").innerHTML = S.videos.map(function (v) {
-    return '<li class="video"><button type="button" data-id="' + esc(v.id) + '" data-start="' + (v.start || 0) + '" data-title="' + esc(v.title) + '">' +
-      '<div class="video__thumb"><img loading="lazy" src="https://i.ytimg.com/vi/' + esc(v.id) + '/hqdefault.jpg" alt="" width="480" height="360">' +
-      '<span class="video__play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5Z" fill="currentColor"/></svg></span></div>' +
-      '<p class="video__meta"><b>' + v.year + "</b>" + esc(v.venue) + "</p>" +
-      '<p class="video__title">' + esc(v.title) + "</p></button></li>";
+    return '<li><button class="vrow" type="button" data-id="' + esc(v.id) + '" data-start="' + (v.start || 0) + '" data-title="' + esc(v.title) +
+      '" aria-label="Play the recording: ' + esc(v.title) + ", " + esc(v.venue) + ", " + v.year + '">' +
+      '<span class="vrow__play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5Z" fill="currentColor"/></svg></span>' +
+      '<span class="vrow__year">' + v.year + "</span>" +
+      '<span class="vrow__title">' + esc(v.title) + "</span>" +
+      '<span class="vrow__venue">' + esc(v.venue) + "</span></button></li>";
   }).join("");
 
   // working papers: the same rows as the published papers, without the year column
@@ -643,12 +644,10 @@
     window.addEventListener("resize", function () { if (window.innerWidth > 860 && root.classList.contains("menu-open")) set(false); });
   })();
 
-  // recorded talks: scroller + player
+  // recorded talks: the player
   (function () {
     var box = $("#videos"), lb = $("#lightbox"), frame = $("#lightboxFrame");
     if (!box || !lb) return;
-    $("#vidPrev").addEventListener("click", function () { box.scrollBy({ left: -420, behavior: reduce ? "auto" : "smooth" }); });
-    $("#vidNext").addEventListener("click", function () { box.scrollBy({ left: 420, behavior: reduce ? "auto" : "smooth" }); });
     var close = function () { frame.innerHTML = ""; if (lb.open) lb.close(); };
     box.addEventListener("click", function (ev) {
       var b = ev.target.closest("button[data-id]");

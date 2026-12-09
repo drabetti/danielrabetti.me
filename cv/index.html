@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <!-- The ?v= number makes browsers fetch the new file: raise it whenever the CSS or a script changes. -->
-  <link rel="stylesheet" href="../css/style.css?v=26">
+  <link rel="stylesheet" href="../css/style.css?v=27">
 </head>
 
 <body>
@@ -190,14 +190,9 @@
         </div>
 
         <div class="recorded">
-          <div class="recorded__head" data-reveal>
-            <h3 class="h3">Recorded talks</h3>
-            <div class="recorded__nav">
-              <button class="iconbtn" type="button" id="vidPrev" aria-label="Scroll recorded talks left"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-              <button class="iconbtn" type="button" id="vidNext" aria-label="Scroll recorded talks right"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            </div>
-          </div>
-          <ul class="videos" id="videos"></ul>
+          <h3 class="h3" data-reveal>Recorded talks</h3>
+          <!-- one row for each talk in `videos` (js/data.js); a row plays the recording on this page -->
+          <ul class="vlist" id="videos"></ul>
         </div>
       </div>
     </section>
@@ -279,8 +274,8 @@
 
   <noscript><p class="noscript">This page lists highlights, media coverage and talks with JavaScript. Please enable it, or write to rabetti@nus.edu.sg.</p></noscript>
 
-  <script src="../js/data.js?v=26"></script>
-  <script src="../js/globe.js?v=26"></script>
-  <script src="../js/main.js?v=26"></script>
+  <script src="../js/data.js?v=27"></script>
+  <script src="../js/globe.js?v=27"></script>
+  <script src="../js/main.js?v=27"></script>
 </body>
 </html>

@@ -159,5 +159,6 @@ name, or change the `src` in `index.html` (portrait) or the `img` line in `js/da
 
 `assets/land-110m.json` is the land outline for the globe (Natural Earth, from the public `world-atlas` package).
 
-Still loaded from other servers: the fonts (Google Fonts), the video thumbnails and player (YouTube), and the
-live figures for the Singapore map (data.gov.sg).
+Still loaded from other servers: the fonts (Google Fonts) and, when a visitor plays a recorded talk, the YouTube
+player. Recorded talks are a plain list (no video pictures), so nothing is fetched from YouTube before that. The
+live figures for the Singapore map (data.gov.sg) are read only while that panel is on the page.

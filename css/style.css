@@ -678,21 +678,24 @@ input { font: inherit; color: inherit; }
 .archlist__empty { padding: 34px 4px; color: var(--muted); }
 
 .recorded { margin-top: clamp(64px, 9vw, 120px); }
-.recorded__head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 22px; border-bottom: 1px solid var(--line); padding-bottom: 14px; }
-.recorded__head .h3 { margin: 0; padding: 0; border: 0; }
-.recorded__nav { display: flex; gap: 8px; }
-.videos { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 16px; scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
-.video { flex: 0 0 min(380px, 80vw); scroll-snap-align: start; }
-.video button { display: block; width: 100%; text-align: left; }
-.video__thumb { position: relative; overflow: hidden; aspect-ratio: 16 / 9; border-radius: 16px; background: var(--bg-3); border: 1px solid var(--line); }
-.video__thumb img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.75) contrast(1.02); transform: scale(1.02); transition: transform .9s var(--ease), filter .5s; }
-.video button:hover img, .video button:focus-visible img { transform: scale(1.08); filter: none; }
-.video__play { position: absolute; left: 16px; bottom: 16px; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); transition: transform .5s var(--ease); }
-.video__play svg { width: 16px; height: 16px; margin-left: 2px; }
-.video button:hover .video__play { transform: scale(1.12); }
-.video__meta { margin-top: 14px; font-family: var(--mono); font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-.video__meta b { font-weight: 500; color: var(--accent); margin-right: .8em; }
-.video__title { margin-top: 6px; font-family: var(--serif); font-size: 1.22rem; line-height: 1.22; letter-spacing: -.01em; }
+.recorded .h3 { margin-bottom: 0; }
+/* recorded talks: one row for each talk and no pictures; the whole row is the play button */
+.vrow {
+  display: grid; grid-template-columns: 38px 3.2rem minmax(0, 1fr) minmax(0, 27rem); gap: 4px 18px; align-items: center;
+  width: 100%; padding: 11px 4px; border-bottom: 1px solid var(--line); text-align: left;
+  transition: background-color .3s;
+}
+.vrow:hover, .vrow:focus-visible { background: rgba(var(--rgb-text), .04); }
+.vrow__play {
+  display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%;
+  border: 1px solid var(--line-2); color: var(--accent);
+  transition: background-color .3s, color .3s, border-color .3s, transform .5s var(--ease);
+}
+.vrow__play svg { width: 12px; height: 12px; margin-left: 2px; }
+.vrow:hover .vrow__play, .vrow:focus-visible .vrow__play { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); transform: scale(1.08); }
+.vrow__year { font-family: var(--mono); font-size: .74rem; letter-spacing: .08em; color: var(--muted); }
+.vrow__title { font-family: var(--serif); font-size: 1.2rem; line-height: 1.25; letter-spacing: -.01em; }
+.vrow__venue { color: var(--muted); font-size: .9rem; text-align: right; }
 
 /* --------------------------------------------------------------- journey */
 .stories { display: grid; gap: clamp(56px, 9vw, 130px); }
@@ -819,6 +822,12 @@ html:not(.js) .sgnow { display: none; }
   .row { grid-template-columns: 5.2rem minmax(0, 1fr) 30px; }
   .row__loc { grid-column: 2; text-align: left; margin-top: -8px; }
   .row__go { grid-column: 3; grid-row: 1; }
+  /* recorded talks: the year and the venue on one line, the title under them */
+  .vrow { grid-template-columns: 38px auto minmax(0, 1fr); gap: 4px 12px; }
+  .vrow__play { grid-row: 1 / span 2; }
+  .vrow__year { align-self: baseline; }
+  .vrow__venue { grid-column: 3; grid-row: 1; align-self: baseline; text-align: left; font-size: .8rem; }
+  .vrow__title { grid-column: 2 / 4; grid-row: 2; }
 }
 
 @media (max-width: 1180px) {
