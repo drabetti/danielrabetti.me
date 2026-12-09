@@ -11,6 +11,7 @@ js/main.js      rendering and effects
 js/globe.js     the globe of host cities
 js/sgmap.js     the live map of Singapore at the end of the Journey section
 blog/           the blog: its list page, one page per article, and posts.js (the list of articles)
+library/        the DeFi Library: its page, papers.js (the list of papers) and tools/ (the scripts that build it)
 ```
 
 ## Updating content
@@ -82,6 +83,16 @@ a "How to cite this article" box. `blog/blog.js` draws them into two empty eleme
 
 A link to a private Claude document does not work for visitors, so such an article has to be turned into a page
 here. The first article was converted that way, with its figures redrawn from the document's own data.
+
+## DeFi Library
+
+The teal "DeFi Library" button on the opening screen leads to `library/`: a searchable list of published papers on
+blockchain, crypto assets, digital money, DeFi and prediction markets in eleven accounting, finance and
+management journals, with filters by field, journal and topic.
+
+The list is `library/papers.js`. It is not edited by hand: it is built from Crossref and OpenAlex records by the
+scripts in `library/tools/`, and the hand review (which candidates to drop, which to add, each paper's topics)
+lives in `library/tools/curation.json`. See `library/tools/README.md` for the steps.
 
 ## Live map of Singapore
 

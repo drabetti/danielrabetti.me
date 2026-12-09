@@ -1,0 +1,36 @@
+# Rebuilding the DeFi Library
+
+`library/papers.js` is written by these scripts. Nothing here runs on the website.
+
+The four steps, from this folder (Python 3, no packages to install). `WORK` is any empty folder outside the site:
+
+```
+python 1_search_openalex.py WORK/openalex
+python 2_list_crossref.py   WORK/crossref
+python 3_match.py           WORK/crossref WORK/openalex WORK
+python 4_build.py           WORK/crossref WORK/openalex WORK ../papers.js --print
+```
+
+1. Asks OpenAlex for articles in the eleven journals whose title or abstract names a DeFi term.
+2. Lists every article of the eleven journals since 2000 from Crossref (about 26,000 records, a few minutes).
+3. Matches the Crossref titles and abstracts against the terms and merges both sources into `WORK/candidates.json`.
+   It prints every candidate: read the list.
+4. Applies `curation.json` and writes `papers.js`.
+
+## The hand review: `curation.json`
+
+- `exclude`: DOIs that matched a term but do not belong (for example "ICO" meaning internal control opinion).
+- `include`: DOIs to add that the terms miss. The paper must be in one of the eleven journals.
+- `topics`: the topics of each paper, set by hand. A paper without an entry gets topics from keyword rules, and
+  step 4 prints its DOI so that it can be set.
+- `authors`: corrections to names as the publisher's record gives them.
+
+After a rebuild, raise the `?v=` number of `papers.js` in `library/index.html`.
+
+## Limits worth knowing
+
+- OpenAlex gives only a few dozen free requests a day without a key. A free key (set it in the environment
+  variable `OPENALEX_API_KEY`) lifts that.
+- Elsevier journals (JFE, JAE) do not publish abstracts to Crossref, and OpenAlex holds only some of them, so a
+  paper in those journals that does not name its subject in the title can be missed. Add it with `include`.
+- To add a journal, add its code, name, ISSN and field to the `JOURNALS` lists in steps 1, 2 and 4.

@@ -152,6 +152,8 @@ input { font: inherit; color: inherit; }
 .btn--sm { padding: 10px 16px; font-size: .86rem; }
 .btn--solid { background: var(--accent); color: var(--accent-ink); }
 .btn--solid:hover { background: var(--text); color: var(--bg); }
+.btn--teal { background: var(--teal); color: var(--bg); }
+.btn--teal:hover { background: var(--text); color: var(--bg); }
 .btn--line { border-color: var(--line-2); }
 .btn--line:hover { background: var(--text); color: var(--bg); border-color: var(--text); }
 .btn .ico { transition: transform .4s var(--ease); }
@@ -316,6 +318,8 @@ input { font: inherit; color: inherit; }
 .rotator span.is-out { transform: translateY(-105%); opacity: 0; }
 
 .hero__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+.hero__links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.js .hero__links { opacity: 0; transform: translateY(18px); animation: rise 1s var(--ease) 1.15s forwards; }
 
 /* student programs panel: the buttons stay switched off until the login pages exist */
 .programs {
