@@ -208,7 +208,7 @@ input { font: inherit; color: inherit; }
 .brand__mark { width: 22px; height: 22px; color: var(--accent); transition: transform .7s var(--ease); }
 .brand:hover .brand__mark { transform: rotate(90deg); }
 
-.nav__links { display: flex; gap: clamp(14px, 2.4vw, 34px); }
+.nav__links { display: flex; gap: clamp(14px, 2.4vw, 34px); white-space: nowrap; }
 .nav__links a {
   position: relative; font-size: .9rem; color: var(--muted); padding: 8px 0;
   transition: color .3s;
@@ -503,6 +503,25 @@ input { font: inherit; color: inherit; }
 .paper__go { width: 24px; height: 24px; margin-top: 6px; color: var(--accent); transform: translate(-8px, 8px); opacity: 0; transition: transform .55s var(--ease), opacity .3s; }
 .paper > a:hover .paper__go, .paper > a:focus-visible .paper__go { transform: none; opacity: 1; }
 .papers__more { margin-top: 32px; }
+
+/* working papers: the paper rows without the year column */
+.papers--plain .paper > a, .papers--plain .paper > div { grid-template-columns: minmax(0, 1fr) auto; }
+.papers--plain .paper__title { max-width: 30em; }
+
+/* ------------------------------------------------------------ placements */
+.places { border-top: 1px solid var(--line-2); }
+.place {
+  display: grid; grid-template-columns: 4.6rem minmax(0, 1fr) minmax(0, 1.1fr); gap: 8px clamp(16px, 3vw, 44px);
+  align-items: start; padding: 22px 6px; border-bottom: 1px solid var(--line);
+}
+.place__year { padding-top: .42em; font-family: var(--mono); font-size: .74rem; letter-spacing: .08em; color: var(--muted); font-variant-numeric: tabular-nums; }
+.place__who, .place__to > span:last-child { display: grid; gap: 4px; }
+.place b { font-family: var(--serif); font-weight: 340; font-size: clamp(1.15rem, 1.7vw, 1.4rem); line-height: 1.2; letter-spacing: -.012em; }
+.place__who > span, .place__to > span:last-child > span { color: var(--muted); font-size: .94rem; line-height: 1.4; }
+.place__to { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 14px; align-items: start; }
+.place__to svg { width: 18px; height: 18px; margin-top: .36em; color: var(--accent); }
+.places + .h3 { margin-top: clamp(44px, 6vw, 72px); }
+.places__head { margin-bottom: 0; border-bottom: 0; }   /* the list's own top rule sits under it */
 
 /* ------------------------------------------------------------ highlights */
 .bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; }
@@ -810,6 +829,11 @@ html:not(.js) .sgnow { display: none; }
   .row__go { grid-column: 3; grid-row: 1; }
 }
 
+@media (max-width: 1180px) {
+  .nav--long .nav__links, .nav--long .nav__contact { display: none; }
+  .nav--long .nav__burger { display: inline-grid; }
+}
+
 @media (max-width: 860px) {
   body { font-size: 16px; }
   .nav__links, .nav__contact { display: none; }
@@ -829,6 +853,10 @@ html:not(.js) .sgnow { display: none; }
   .paper > a:hover, .paper > a:focus-visible { padding-left: 14px; }
   .paper__year { font-size: 1.15rem; padding-top: .2em; }
   .paper__go { display: none; }
+  .papers--plain .paper > a, .papers--plain .paper > div { grid-template-columns: minmax(0, 1fr); }
+  .place { grid-template-columns: 3.4rem minmax(0, 1fr); padding: 20px 2px; }
+  .paper__notes .badge { white-space: normal; border-radius: 12px; line-height: 1.5; }   /* a long award name wraps */
+  .place__to { grid-column: 2; }
   .story, .story--flip { grid-template-columns: 1fr; }
   /* on small screens a full-width photo is shown whole and still, so it stays as tall as it can */
   .story--full .story__media { aspect-ratio: var(--ar); }

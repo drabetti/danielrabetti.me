@@ -178,6 +178,38 @@
       '<p class="video__title">' + esc(v.title) + "</p></button></li>";
   }).join("");
 
+  // working papers: the same rows as the published papers, without the year column
+  (function () {
+    var box = $("#workingList");
+    if (!box || !S.workingPapers) return;
+    box.innerHTML = S.workingPapers.map(function (p, i) {
+      var tags = (p.awards || []).map(function (n) { return '<span class="badge badge--award">' + esc(n) + "</span>"; })
+        .concat((p.notes || []).map(function (n) { return '<span class="badge">' + esc(n) + "</span>"; }));
+      var inner = '<span class="paper__main"><span class="paper__title">' + esc(p.title) + "</span>" +
+        (p.coauthors ? '<span class="paper__meta"><span>with ' + esc(p.coauthors) + "</span></span>" : "") +
+        (tags.length ? '<span class="paper__notes">' + tags.join("") + "</span>" : "") + "</span>" +
+        (p.url ? '<svg class="paper__go" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>' : "<span></span>");
+      return '<li class="paper" data-reveal style="--d:' + (i % 3) + '">' +
+        (p.url ? '<a href="' + esc(p.url) + '" ' + EXT + ">" + inner + "</a>" : "<div>" + inner + "</div>") + "</li>";
+    }).join("");
+  })();
+
+  // placements and honors theses
+  (function () {
+    var rows = function (list, verb) {
+      return list.map(function (x, i) {
+        return '<li class="place" data-reveal style="--d:' + (i % 3) + '">' +
+        '<span class="place__year">' + esc(x.year) + "</span>" +
+        '<span class="place__who"><b>' + esc(x.name) + "</b><span>" + esc(x.from) + "</span></span>" +
+        '<span class="place__to"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+        '<span class="sr">' + verb + ' </span><span><b>' + esc(x.to) + "</b><span>" + esc(x.role) + "</span></span></span></li>";
+      }).join("");
+    };
+    // `verb` is read out by screen readers in place of the arrow
+    if ($("#placeList") && S.placements) $("#placeList").innerHTML = rows(S.placements, "went to");
+    if ($("#thesisList") && S.theses) $("#thesisList").innerHTML = rows(S.theses, "received the");
+  })();
+
   // journey
   (function () {
     var J = S.journey;

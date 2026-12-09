@@ -4,10 +4,10 @@ A static site: plain HTML, CSS and JavaScript, with no build step and no depende
 
 ```
 index.html      the home page: the opening screen, its buttons and the "Covered by" strip
-cv/             the CV page: About, Highlights, Research, Media, Talks and Journey
+cv/             the CV page: About, Highlights, Research, Working papers, Placements, Media, Talks and Journey
 assets/         photos and the map outlines
 css/style.css   design; colours and fonts are the tokens at the top
-js/data.js      ALL lists: highlights, press, social, events, videos, journey
+js/data.js      ALL lists: papers, working papers, placements, highlights, press, social, events, videos, journey
 js/main.js      rendering and effects
 js/globe.js     the globe of host cities
 js/sgmap.js     the live map of Singapore at the end of the Journey section
@@ -26,6 +26,10 @@ Edit `js/data.js` and save.
   (latitude, longitude).
 - **New published paper**: add an entry at the top of `papers` (year, journal, title, coauthors, link). The journal
   chips above the list are counted from it.
+- **New working paper**: add an entry to `workingPapers` (title, coauthors, and optionally `url` and `awards`).
+  When a paper is published, move it to `papers`.
+- **New placement**: add a line to `placements` (year, name, where from, where to, role). Honors theses and
+  their prizes are the `theses` list below it.
 - **New press item, highlight or video**: add an entry to `press`, `highlights` or `videos` (a video needs only its YouTube id).
 - The short opening of the Journey section and the BizBeat banner under Media are in `cv/index.html`
   (the banner's title and link are `journey.feature` in `js/data.js`).

@@ -495,6 +495,68 @@
       { id: "T1LEyiLIsx0", year: 2021, venue: "JAR Conference", title: "2021 Journal of Accounting Research Conference, Day 2" },
     ],
 
+    /* ------------------------------------------------------- working papers */
+    // Selected working papers, in the order they should appear. `url` is optional: a paper
+    // without one is listed without a link. `awards` and `notes` are optional lists.
+    workingPapers: [
+      {
+        title: "Centralized Governance in Decentralized Organizations",
+        coauthors: "Lin William Cong, Charles Wang, and Yu Yan",
+        awards: ["Best Corporate Governance Paper, FMA Annual Meeting"],
+        url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5168660",
+      },
+      {
+        title: "Code-Washing: Evidence from Open-Source Blockchain Startups",
+        coauthors: "Ofir Gefen, Yannan Sun, and Che Zhang",
+        awards: ["Best Corporate Finance Paper, SFS Cavalcade", "Best Conference Paper, China Tech-Fin Research Conference"],
+        url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5068292",
+      },
+      {
+        title: "Tokenization and Financial Democratization",
+        coauthors: "Lin William Cong, Wayne Landsman, and Che Zhang",
+      },
+      {
+        title: "Tokenized Gold",
+        coauthors: "Campbell R. Harvey, Chen Lin, and Che Zhang",
+        url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5995434",
+      },
+      {
+        title: "Crypto Capture of Foreign Aid",
+        coauthors: "Sumit Agarwal, Peiyi Jin, and Eswar Prasad",
+        url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5869682",
+      },
+      {
+        title: "Beating the Earnings Game: Why Do Prediction Markets Outperform Professional Analysts?",
+        coauthors: "Jiaqi Shao and Che Zhang",
+        url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6649938",
+      },
+      {
+        title: "The Economics of Tokenized Treasuries",
+        coauthors: "Chen Lin, Eswar Prasad, and Che Zhang",
+      },
+      {
+        title: "AI-Powered Trading with Emotional Dividends",
+        coauthors: "Valeria Fedyk and De-Rong Kong",
+      },
+    ],
+
+    /* ------------------------------------------------------------ placements */
+    // One row per person: year, name, where they were (`from`), where they went (`to`) and as what (`role`).
+    placements: [
+      { year: 2026, name: "C. Zhang", from: "PhD in Finance, PBC School of Finance, Tsinghua University", to: "Monash University", role: "Assistant Professor of Accounting" },
+      { year: 2026, name: "Y. Yan", from: "PhD in Finance, NUS", to: "Macau University", role: "Assistant Professor of Finance" },
+      { year: 2026, name: "P. Jin", from: "PhD in Economics, NUS", to: "Princeton University", role: "Postdoctoral fellow in Economics" },
+      { year: 2026, name: "J. Wu", from: "Postdoctoral fellow in Accounting, NUS", to: "University of North Carolina (UNC)", role: "Research visit" },
+      { year: 2026, name: "Xinyi Zhang", from: "MSc, NUS", to: "CUHK, Shenzhen", role: "PhD in Management" },
+      { year: 2026, name: "Z. Li", from: "MSc, NUS", to: "IESE Business School, Spain", role: "PhD in Accounting" },
+      { year: 2025, name: "Z. Xie", from: "MSc, NUS", to: "Penn State, United States", role: "PhD in Accounting" },
+    ],
+    // Honors theses supervised, with the prize each one received.
+    theses: [
+      { year: 2025, name: "V. Puri", from: "BBA honors thesis, NUS", to: "Outstanding Undergraduate Researcher Prize (OURP)", role: "2026 Excellence in Research Award" },
+      { year: 2024, name: "S. W. Xuan", from: "BBA honors thesis, NUS", to: "Outstanding Undergraduate Researcher Prize (OURP)", role: "2025 Excellence in Research Award" },
+    ],
+
     /* -------------------------------------------------------------- journey */
     journey: {
       feature: {

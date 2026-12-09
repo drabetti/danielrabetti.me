@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CV | Daniel Rabetti</title>
-  <meta name="description" content="Daniel Rabetti's research, published papers, highlights, media coverage, talks and events, and notes from Singapore.">
+  <meta name="description" content="Daniel Rabetti's research, published and working papers, highlights, placements, media coverage, talks and events, and notes from Singapore.">
   <link rel="canonical" href="https://drabetti.github.io/danielrabetti.me/cv/">
   <meta name="theme-color" content="#0a0c10">
 
@@ -12,7 +12,7 @@
   <meta property="og:site_name" content="Daniel Rabetti">
   <meta property="og:url" content="https://drabetti.github.io/danielrabetti.me/cv/">
   <meta property="og:title" content="CV | Daniel Rabetti">
-  <meta property="og:description" content="Research, published papers, highlights, media coverage, talks and events.">
+  <meta property="og:description" content="Research, published and working papers, highlights, placements, media coverage, talks and events.">
   <meta property="og:image" content="https://drabetti.github.io/danielrabetti.me/assets/daniel-rabetti.jpg">
   <meta name="twitter:card" content="summary">
 
@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <!-- The ?v= number makes browsers fetch the new file: raise it whenever the CSS or a script changes. -->
-  <link rel="stylesheet" href="../css/style.css?v=18">
+  <link rel="stylesheet" href="../css/style.css?v=19">
 </head>
 
 <body>
@@ -38,7 +38,7 @@
   <div class="progress" id="progress" aria-hidden="true"></div>
 
   <!-- ============================================================ NAV -->
-  <nav class="nav" id="nav" aria-label="Primary">
+  <nav class="nav nav--long" id="nav" aria-label="Primary">
     <div class="wrap nav__inner">
       <a class="brand" href="../" aria-label="Daniel Rabetti, main page">
         <svg class="brand__mark" viewBox="0 0 28 28" aria-hidden="true">
@@ -54,6 +54,8 @@
         <li><a href="#about">About</a></li>
         <li><a href="#highlights">Highlights</a></li>
         <li><a href="#research">Research</a></li>
+        <li><a href="#working">Working papers</a></li>
+        <li><a href="#placements">Placements</a></li>
         <li><a href="#media">Media</a></li>
         <li><a href="#talks">Talks</a></li>
         <li><a href="#journey">Journey</a></li>
@@ -77,10 +79,12 @@
       <li><a href="#about"><i>01</i>About</a></li>
       <li><a href="#highlights"><i>02</i>Highlights</a></li>
       <li><a href="#research"><i>03</i>Research</a></li>
-      <li><a href="#media"><i>04</i>Media</a></li>
-      <li><a href="#talks"><i>05</i>Talks</a></li>
-      <li><a href="#journey"><i>06</i>Journey</a></li>
-      <li><a href="../"><i>07</i>Main page</a></li>
+      <li><a href="#working"><i>04</i>Working papers</a></li>
+      <li><a href="#placements"><i>05</i>Placements</a></li>
+      <li><a href="#media"><i>06</i>Media</a></li>
+      <li><a href="#talks"><i>07</i>Talks</a></li>
+      <li><a href="#journey"><i>08</i>Journey</a></li>
+      <li><a href="../"><i>09</i>Main page</a></li>
     </ul>
   </div>
 
@@ -137,11 +141,35 @@
       </div>
     </section>
 
+    <!-- ================================================ WORKING PAPERS -->
+    <section class="section section--tint" id="working">
+      <div class="wrap">
+        <header class="section__head" data-reveal>
+          <span class="folio">04 <b>Working papers</b></span>
+          <h2 class="h2">Selected working papers.</h2>
+        </header>
+        <ol class="papers papers--plain" id="workingList"></ol>
+      </div>
+    </section>
+
+    <!-- ==================================================== PLACEMENTS -->
+    <section class="section" id="placements">
+      <div class="wrap">
+        <header class="section__head" data-reveal>
+          <span class="folio">05 <b>Placements</b></span>
+          <h2 class="h2">Mentoring and placements.</h2>
+        </header>
+        <ol class="places" id="placeList"></ol>
+        <h3 class="h3 places__head" data-reveal>Honors theses</h3>
+        <ol class="places" id="thesisList"></ol>
+      </div>
+    </section>
+
     <!-- ========================================================= MEDIA -->
     <section class="section section--flush" id="media">
       <div class="wrap">
         <header class="section__head" data-reveal>
-          <span class="folio">04 <b>Media</b></span>
+          <span class="folio">06 <b>Media</b></span>
           <h2 class="h2">In the press.</h2>
         </header>
 
@@ -169,7 +197,7 @@
     <section class="section section--tint" id="talks">
       <div class="wrap">
         <header class="section__head" data-reveal>
-          <span class="folio">05 <b>Talks &amp; events</b></span>
+          <span class="folio">07 <b>Talks &amp; events</b></span>
           <h2 class="h2">On the road.</h2>
         </header>
 
@@ -224,7 +252,7 @@
     <section class="section" id="journey">
       <div class="wrap">
         <header class="section__head" data-reveal>
-          <span class="folio">06 <b>My journey</b></span>
+          <span class="folio">08 <b>My journey</b></span>
           <h2 class="sr">My journey</h2>
           <p class="journey__intro">I joined NUS Business School in July 2023 and have been experiencing Singapore ever since. These are a few moments from the journey so far.</p>
         </header>
@@ -280,11 +308,11 @@
     <div class="lightbox__frame" id="lightboxFrame"></div>
   </dialog>
 
-  <noscript><p class="noscript">This page lists papers, highlights, media coverage and talks with JavaScript. Please enable it, or write to rabetti@nus.edu.sg.</p></noscript>
+  <noscript><p class="noscript">This page lists papers, placements, highlights, media coverage and talks with JavaScript. Please enable it, or write to rabetti@nus.edu.sg.</p></noscript>
 
-  <script src="../js/data.js?v=18"></script>
-  <script src="../js/globe.js?v=18"></script>
-  <script src="../js/sgmap.js?v=18"></script>
-  <script src="../js/main.js?v=18"></script>
+  <script src="../js/data.js?v=19"></script>
+  <script src="../js/globe.js?v=19"></script>
+  <script src="../js/sgmap.js?v=19"></script>
+  <script src="../js/main.js?v=19"></script>
 </body>
 </html>
