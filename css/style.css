@@ -725,6 +725,9 @@ input { font: inherit; color: inherit; }
   background: linear-gradient(155deg, rgba(var(--rgb-text), .05), rgba(var(--rgb-text), .012) 62%);
 }
 html:not(.js) .sgnow { display: none; }
+/* on the home page the panel sits under the Covered by strip and above the footer */
+.sgnow-wrap { padding-bottom: clamp(56px, 9vw, 130px); }
+.sgnow-wrap .sgnow { margin-top: clamp(44px, 6vw, 84px); }
 .sgnow__copy { grid-area: copy; align-self: end; }
 .sgnow__eyebrow { display: flex; align-items: center; flex-wrap: wrap; gap: .7em; }
 .sgnow__eyebrow .sep { color: var(--faint); }

@@ -11,7 +11,7 @@ css/style.css   design; colours and fonts are the tokens at the top
 js/data.js      ALL lists: papers, working papers, placements, highlights, press, social, events, videos, journey
 js/main.js      rendering and effects
 js/globe.js     the globe of host cities
-js/sgmap.js     the live map of Singapore at the end of the Singapore section
+js/sgmap.js     the live map of Singapore on the home page, under the Covered by strip
 blog/           the blog: its list page, one page per article, and posts.js (the list of articles)
 library/        the DeFi Library: its page, papers.js (the list of papers) and tools/ (the scripts that build it)
 ```
@@ -112,7 +112,7 @@ gives the counts as a table. It starts in 2013 (`CHART_FROM` in `library.js`). I
 
 ## Live map of Singapore
 
-The "Singapore, right now" panel after the Singapore stories is drawn by `js/sgmap.js`. While the panel is on
+The "Singapore, right now" panel on the home page (under the "Covered by" strip) is drawn by `js/sgmap.js`. While the panel is on
 screen, the visitor's browser reads Singapore's open data from data.gov.sg (no key needed): available taxis,
 the two-hour forecast by area, rainfall and temperature. Taxis refresh every minute, the rest every 5 to 10
 minutes.
