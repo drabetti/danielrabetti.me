@@ -192,6 +192,12 @@
     /* ---------------------------------------------------------------- media */
     press: [
       { outlet: "Financial Times", title: "Bitcoin is great (for systemic theft of aid money)", url: "https://www.ft.com/content/38d95298-8b9b-486a-96d3-0c6616972abb" },
+      // added December 2026; each one checked against its own page
+      { outlet: "Jackson Hole Economic Policy Symposium", kind: "Cited", title: "Darrell Duffie, “Tokenized Finance and The Perimeter of Central Banking”, cites Digital Safe Havens: The Economics of Tokenized Treasuries", url: "https://www.kansascityfed.org/documents/18556/duffie.pdf" },
+      { outlet: "24/7 Wall St.", title: "Polymarket Bettors Called Earnings Right 78.5% of the Time. Wall Street Analysts Managed 43.7%", url: "https://247wallst.com/personal-finance/2026/09/21/polymarket-bettors-called-earnings-right-78-5-of-the-time-wall-street-analysts-managed-43-7/" },
+      { outlet: "Financial Advisor Magazine", title: "Can Prediction Markets Beat Wall Street Analysts? The Evidence Says Yes", url: "https://www.fa-mag.com/news/can-prediction-markets-beat-wall-street-analysts--the-evidence-says-yes-and-by-a-lot-87889.html" },
+      { outlet: "U.S. House Financial Services Committee", kind: "Testimony", title: "Tokenization and the Future of Securities: Blockchain Association testimony cites Tokenized Stocks", url: "https://docs.house.gov/meetings/BA/BA00/20260325/119103/HHRG-119-BA00-Wstate-MersingerS-20260325.pdf" },
+      { outlet: "The Chosun Ilbo", kind: "Korean", title: "Gold coins grow fast as gold prices rise: “More convenient than ETFs, and traded 24 hours a day” (on Tokenized Gold)", url: "https://www.chosun.com/economy/economy_general/2026/01/07/CG57U6MYXRCRBEPXTBV46TMTI4/" },
       { outlet: "The Straits Times", kind: "Opinion", title: "The Visa story is not about layoffs but about two revolutions", url: "https://www.straitstimes.com/opinion/the-visa-story-is-not-about-layoffs-but-about-two-revolutions" },
       { outlet: "Financial Times", title: "An anatomy of crypto-enabled cyber crime", url: "https://www.ft.com/content/52ba7c98-e7c2-4420-960b-6cb540138079" },
       { outlet: "Harvard Working Knowledge", title: "Crypto Is Growing Up. Are Companies Ready?", url: "https://www.library.hbs.edu/working-knowledge/crypto-is-growing-up-are-companies-ready" },
@@ -232,6 +238,17 @@
 
     // [name, url]  (url may be null)
     coverage: [
+      // added December 2026
+      ["Bob Pisani", "https://bobpisani.substack.com/p/wisdom-of-the-crowds-prediction-markets"],
+      ["Larry Swedroe", "https://larryswedroe.substack.com/p/my-new-financial-advisor-article"],
+      ["Yahoo Finance", "https://finance.yahoo.com/markets/stocks/articles/companies-beat-earnings-75-9-221857773.html"],
+      ["Morgan Lewis (PLI treatise)", "https://www.morganlewis.com/-/media/files/publication/outside-publication/chapter/2026/chapter46_mutual_fund_regulation_xml.pdf"],
+      ["CXO Advisory", "https://www.cxoadvisory.com/fundamental-valuation/prediction-markets-are-better-than-humans-as-earnings-analysts/"],
+      ["QuantSeeker", "https://www.quantseeker.com/p/weekly-research-recap-a23"],
+      ["Crypto Economy", "https://crypto-economy.com/prediction-markets-outperform-wall-street/"],
+      ["investire.biz", "https://investire.biz/analisi-previsioni-ricerche/azioni/azioni-okta-i-conti-dell1-dicembre-sono-gia-vinti"],
+      ["TokenPost", "https://tokenpost.com/news/insights/21633"],
+      ["Bull Run Flash", "https://bullrunflash.com/2026/11/26/what-a-tokenized-stock-price-meant-while-us-exchanges-were-closed-for-thanksgiving/"],
       ["The Straits Times", "https://www.straitstimes.com/opinion/could-apples-tap-to-pay-be-a-game-changer-for-hawkers"],
       ["Harvard Working Knowledge", "https://www.library.hbs.edu/working-knowledge/crypto-is-growing-up-are-companies-ready"],
       ["ZeroHedge", "https://www.zerohedge.com/news/2026-03-09/while-comex-slept-tokenized-gold-revealed-signal"],
@@ -545,6 +562,7 @@
       { year: 2026, name: "C. Zhang", from: "PhD in Finance, PBC School of Finance, Tsinghua University", to: "Monash University", role: "Assistant Professor of Accounting" },
       { year: 2026, name: "Y. Yan", from: "PhD in Finance, NUS", to: "Macau University", role: "Assistant Professor of Finance" },
       { year: 2026, name: "P. Jin", from: "PhD in Economics, NUS", to: "Princeton University", role: "Postdoctoral fellow in Economics" },
+      { year: 2026, name: "A. Yang", from: "NUS", to: "Singapore Management University", role: "Lecturer" },
       { year: 2026, name: "J. Wu", from: "Postdoctoral fellow in Accounting, NUS", to: "University of North Carolina (UNC)", role: "Research visit" },
       { year: 2026, name: "Xinyi Zhang", from: "MSc, NUS", to: "CUHK, Shenzhen", role: "PhD in Management" },
       { year: 2026, name: "Z. Li", from: "MSc, NUS", to: "IESE Business School, Spain", role: "PhD in Accounting" },
