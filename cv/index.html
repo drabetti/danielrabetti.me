@@ -53,6 +53,7 @@
       <ul class="nav__links" id="navLinks">
         <li><a href="#about">About</a></li>
         <li><a href="#highlights">Highlights</a></li>
+        <li><a href="#research">Research</a></li>
         <li><a href="#media">Media</a></li>
         <li><a href="#talks">Talks</a></li>
         <li><a href="#singapore">Singapore</a></li>
@@ -75,10 +76,11 @@
     <ul>
       <li><a href="#about"><i>01</i>About</a></li>
       <li><a href="#highlights"><i>02</i>Highlights</a></li>
-      <li><a href="#media"><i>03</i>Media</a></li>
-      <li><a href="#talks"><i>04</i>Talks</a></li>
-      <li><a href="#singapore"><i>05</i>Singapore</a></li>
-      <li><a href="../"><i>06</i>Main page</a></li>
+      <li><a href="#research"><i>03</i>Research</a></li>
+      <li><a href="#media"><i>04</i>Media</a></li>
+      <li><a href="#talks"><i>05</i>Talks</a></li>
+      <li><a href="#singapore"><i>06</i>Singapore</a></li>
+      <li><a href="../"><i>07</i>Main page</a></li>
     </ul>
   </div>
 
@@ -100,7 +102,7 @@
           <dl class="facts" data-reveal>
             <div><dt>Position</dt><dd>Presidential Young Assistant Professor of Accounting and Finance, NUS Business School</dd></div>
             <div><dt>Fellow</dt><dd>Asian Bureau of Finance and Economic Research</dd></div>
-            <div><dt>Published in</dt><dd>Management Science, Journal of Accounting Research, Journal of Accounting &amp; Economics</dd></div>
+            <div><dt>Published in</dt><dd>Management Science, Journal of Accounting Research, Journal of Accounting &amp; Economics, Journal of International Business Studies</dd></div>
             <div><dt>Covered by</dt><dd>Bloomberg, The Washington Post, Financial Times</dd></div>
             <div><dt>Based in</dt><dd>Singapore</dd></div>
           </dl>
@@ -119,11 +121,27 @@
       </div>
     </section>
 
-    <!-- ========================================================= MEDIA -->
-    <section class="section" id="media">
+    <!-- ====================================================== RESEARCH -->
+    <section class="section" id="research">
       <div class="wrap">
         <header class="section__head" data-reveal>
-          <span class="folio">03 <b>Media</b></span>
+          <span class="folio">03 <b>Research</b></span>
+          <h2 class="h2">Published papers.</h2>
+        </header>
+
+        <div class="journals" id="journals" role="group" aria-label="Highlight papers by journal" data-reveal></div>
+        <ol class="papers" id="papers"></ol>
+        <a class="btn btn--line magnetic papers__more" href="https://scholar.google.com/citations?user=NlXkQPMAAAAJ&hl=en&oi=ao" target="_blank" rel="noopener" data-reveal>Google Scholar
+          <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- ========================================================= MEDIA -->
+    <section class="section section--flush" id="media">
+      <div class="wrap">
+        <header class="section__head" data-reveal>
+          <span class="folio">04 <b>Media</b></span>
           <h2 class="h2">In the press.</h2>
         </header>
 
@@ -151,7 +169,7 @@
     <section class="section section--tint" id="talks">
       <div class="wrap">
         <header class="section__head" data-reveal>
-          <span class="folio">04 <b>Talks &amp; events</b></span>
+          <span class="folio">05 <b>Talks &amp; events</b></span>
           <h2 class="h2">On the road.</h2>
         </header>
 
@@ -201,7 +219,7 @@
     <section class="section" id="singapore">
       <div class="wrap">
         <header class="section__head" data-reveal>
-          <span class="folio">05 <b>Singapore</b></span>
+          <span class="folio">06 <b>Singapore</b></span>
           <h2 class="sr">Singapore</h2>
         </header>
 
@@ -211,27 +229,12 @@
 
   </main>
 
-  <!-- ARCHIVED SECTIONS (December 2026): Research, Working papers and Placements.
-       They are kept here, out of the page, and their lists stay in js/data.js (papers, workingPapers,
+  <!-- ARCHIVED SECTIONS (December 2026): Working papers and Placements. (Research, the published
+       papers, went back onto the page after Highlights.)
+       They are kept here, out of the page, and their lists stay in js/data.js (workingPapers,
        placements, theses). To bring one back, move its <section> into <main> above, add its link to
        the two menus and renumber the section labels. -->
   <template id="archivedSections">
-    <!-- ====================================================== RESEARCH -->
-    <section class="section" id="research">
-      <div class="wrap">
-        <header class="section__head" data-reveal>
-          <span class="folio">03 <b>Research</b></span>
-          <h2 class="h2">Published papers.</h2>
-        </header>
-
-        <div class="journals" id="journals" role="group" aria-label="Highlight papers by journal" data-reveal></div>
-        <ol class="papers" id="papers"></ol>
-        <a class="btn btn--line magnetic papers__more" href="https://scholar.google.com/citations?user=NlXkQPMAAAAJ&hl=en&oi=ao" target="_blank" rel="noopener" data-reveal>Google Scholar
-          <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-      </div>
-    </section>
-
     <!-- ================================================ WORKING PAPERS -->
     <section class="section section--tint" id="working">
       <div class="wrap">

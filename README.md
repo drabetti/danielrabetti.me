@@ -5,8 +5,8 @@ A static site: plain HTML, CSS and JavaScript, with no build step and no depende
 ```
 index.html      the home page: the opening screen and its buttons (the "Covered by" strip and the live
                 Singapore panel are archived in a <template> at the end of index.html)
-cv/             the CV page: About, Highlights, Media, Talks and Singapore (Research, Working papers and
-                Placements are archived in a <template> at the end of cv/index.html)
+cv/             the "Me" page: About, Highlights, Research (published papers), Media, Talks and Singapore
+                (Working papers and Placements are archived in a <template> at the end of cv/index.html)
 assets/         photos and the map outlines
 css/style.css   design; colours and fonts are the tokens at the top
 js/data.js      ALL lists: papers, working papers, placements, highlights, press, social, events, videos, journey

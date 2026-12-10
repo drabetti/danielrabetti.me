@@ -64,6 +64,8 @@
 .fchip:hover { color: var(--text); border-color: var(--text); }
 .fchip.is-on { background: var(--teal); border-color: var(--teal); color: var(--bg); }
 .fchip.is-on b { color: inherit; opacity: .75; }
+.fchip--none { border-style: dashed; color: var(--faint); cursor: default; }
+.fchip--none:hover { color: var(--faint); border-color: var(--line-2); }
 
 /* papers per year. The column colour is a step of the site's teal that passes the
    chart checks (lightness, chroma, 3:1 against the surface) in each theme. */

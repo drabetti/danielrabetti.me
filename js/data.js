@@ -43,7 +43,8 @@
     ],
 
     /* --------------------------------------------------------------- papers */
-    // Published papers, newest first. notes are optional short labels.
+    // Published papers, newest first, shown in the Research section of the CV page (after Highlights).
+    // notes are optional short labels.
     papers: [
       {
         year: 2026, journal: "Journal of Accounting & Economics",

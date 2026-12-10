@@ -30,6 +30,8 @@
         (p.k || []).map(function (k) { return set.T[k] ? set.T[k].name : ""; }).join(" ") + (p.l && p.l.NBER ? " " + p.l.NBER.split("/").pop() : ""));
       return p;
     });
+    set.has = {};          // the journals (or sources) that have at least one paper
+    set.papers.forEach(function (p) { p.js.forEach(function (c) { set.has[c] = 1; }); });
     set.thisYear = +(/^(\d{4})/.exec(L.updated || "") || [0, new Date().getFullYear()])[1];
     return set;
   }
@@ -95,12 +97,14 @@
     var html = '<button type="button" class="fchip' + (state[key] ? "" : " is-on") + '" data-v="">' + esc(allLabel) + "</button>";
     items.forEach(function (it) {
       var n = counts[it.id] || 0;
+      // a journal that is searched but has no paper in the library at all stays in view, greyed, with a zero
+      if (it.empty) { html += '<span class="fchip fchip--none" title="' + esc(it.title || it.name) + ': searched, no paper yet">' + esc(it.label || it.name) + "<b>0</b></span>"; return; }
       if (!n && state[key] !== it.id) return;
       html += '<button type="button" class="fchip' + (state[key] === it.id ? " is-on" : "") + '" data-v="' + esc(it.id) + '" title="' + esc(it.title || it.name) + '">' +
         esc(it.label || it.name) + "<b>" + n + "</b></button>";
     });
     box.innerHTML = html;
-    Array.prototype.forEach.call(box.querySelectorAll(".fchip"), function (b) {
+    Array.prototype.forEach.call(box.querySelectorAll("button.fchip"), function (b) {
       b.addEventListener("click", function () { state[key] = b.getAttribute("data-v"); if (key === "field") state.journal = ""; draw(); });
     });
   }
@@ -116,7 +120,7 @@
         countBy("field", function (p) { return J[p.j] ? [J[p.j].field] : []; }), "All fields");
     }
     var jr = S.journals.filter(function (j) { return !state.field || j.field === state.field; })
-      .map(function (j) { return { id: j.code, name: j.name, label: j.code, title: j.name }; });
+      .map(function (j) { return { id: j.code, name: j.name, label: j.code, title: j.name, empty: !S.has[j.code] }; });
     fchips($("#fJournals"), "journal", jr, countBy("journal", function (p) { return p.js; }), TXT.all);
     fchips($("#fTopics"), "topic", S.topics, countBy("topic", function (p) { return p.k || []; }), "All topics");
 
