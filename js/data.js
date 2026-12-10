@@ -514,7 +514,7 @@
     ],
 
     /* ------------------------------------------------------- working papers */
-    // ARCHIVED with its section on the CV page (December 2026); kept for when the section returns.
+    // Shown in the Working papers section of the Me page (cv/index.html).
     // Selected working papers, in the order they should appear. `url` is optional: a paper
     // without one is listed without a link. `awards` and `notes` are optional lists.
     workingPapers: [

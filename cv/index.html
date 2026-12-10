@@ -38,7 +38,7 @@
   <div class="progress" id="progress" aria-hidden="true"></div>
 
   <!-- ============================================================ NAV -->
-  <nav class="nav" id="nav" aria-label="Primary">
+  <nav class="nav nav--long" id="nav" aria-label="Primary">
     <div class="wrap nav__inner">
       <a class="brand" href="../" aria-label="Daniel Rabetti, main page">
         <svg class="brand__mark" viewBox="0 0 28 28" aria-hidden="true">
@@ -54,6 +54,7 @@
         <li><a href="#about">About</a></li>
         <li><a href="#highlights">Highlights</a></li>
         <li><a href="#research">Research</a></li>
+        <li><a href="#working">Working papers</a></li>
         <li><a href="#placements">Placements</a></li>
         <li><a href="#media">Media</a></li>
         <li><a href="#talks">Talks</a></li>
@@ -78,11 +79,12 @@
       <li><a href="#about"><i>01</i>About</a></li>
       <li><a href="#highlights"><i>02</i>Highlights</a></li>
       <li><a href="#research"><i>03</i>Research</a></li>
-      <li><a href="#placements"><i>04</i>Placements</a></li>
-      <li><a href="#media"><i>05</i>Media</a></li>
-      <li><a href="#talks"><i>06</i>Talks</a></li>
-      <li><a href="#singapore"><i>07</i>Singapore</a></li>
-      <li><a href="../"><i>08</i>Main page</a></li>
+      <li><a href="#working"><i>04</i>Working papers</a></li>
+      <li><a href="#placements"><i>05</i>Placements</a></li>
+      <li><a href="#media"><i>06</i>Media</a></li>
+      <li><a href="#talks"><i>07</i>Talks</a></li>
+      <li><a href="#singapore"><i>08</i>Singapore</a></li>
+      <li><a href="../"><i>09</i>Main page</a></li>
     </ul>
   </div>
 
@@ -139,11 +141,22 @@
       </div>
     </section>
 
-    <!-- ==================================================== PLACEMENTS -->
-    <section class="section section--tint" id="placements">
+    <!-- ================================================ WORKING PAPERS -->
+    <section class="section section--tint" id="working">
       <div class="wrap">
         <header class="section__head" data-reveal>
-          <span class="folio">04 <b>Placements</b></span>
+          <span class="folio">04 <b>Working papers</b></span>
+          <h2 class="h2">Selected working papers.</h2>
+        </header>
+        <ol class="papers papers--plain" id="workingList"></ol>
+      </div>
+    </section>
+
+    <!-- ==================================================== PLACEMENTS -->
+    <section class="section" id="placements">
+      <div class="wrap">
+        <header class="section__head" data-reveal>
+          <span class="folio">05 <b>Placements</b></span>
           <h2 class="h2">Mentoring and placements.</h2>
         </header>
         <ol class="places" id="placeList"></ol>
@@ -153,10 +166,10 @@
     </section>
 
     <!-- ========================================================= MEDIA -->
-    <section class="section" id="media">
+    <section class="section section--flush" id="media">
       <div class="wrap">
         <header class="section__head" data-reveal>
-          <span class="folio">05 <b>Media</b></span>
+          <span class="folio">06 <b>Media</b></span>
           <h2 class="h2">In the press.</h2>
         </header>
 
@@ -184,7 +197,7 @@
     <section class="section section--tint" id="talks">
       <div class="wrap">
         <header class="section__head" data-reveal>
-          <span class="folio">06 <b>Talks &amp; events</b></span>
+          <span class="folio">07 <b>Talks &amp; events</b></span>
           <h2 class="h2">On the road.</h2>
         </header>
 
@@ -234,7 +247,7 @@
     <section class="section" id="singapore">
       <div class="wrap">
         <header class="section__head" data-reveal>
-          <span class="folio">07 <b>Singapore</b></span>
+          <span class="folio">08 <b>Singapore</b></span>
           <h2 class="sr">Singapore</h2>
         </header>
 
@@ -243,23 +256,6 @@
     </section>
 
   </main>
-
-  <!-- ARCHIVED SECTION (December 2026): Working papers. (Research and Placements went back onto the page.)
-       It is kept here, out of the page, and its list stays in js/data.js (workingPapers). To bring it
-       back, move its <section> into <main> above, add its link to the two menus and renumber the
-       section labels. -->
-  <template id="archivedSections">
-    <!-- ================================================ WORKING PAPERS -->
-    <section class="section section--tint" id="working">
-      <div class="wrap">
-        <header class="section__head" data-reveal>
-          <span class="folio">04 <b>Working papers</b></span>
-          <h2 class="h2">Selected working papers.</h2>
-        </header>
-        <ol class="papers papers--plain" id="workingList"></ol>
-      </div>
-    </section>
-  </template>
 
   <footer class="footer">
     <div class="wrap footer__inner">
