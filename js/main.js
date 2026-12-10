@@ -118,7 +118,8 @@
   })();
 
   // highlights
-  $or("#bento").innerHTML = S.highlights.map(function (h, i) {
+  // a card marked `archived: true` in data.js stays off the page
+  $or("#bento").innerHTML = S.highlights.filter(function (h) { return !h.archived; }).map(function (h, i) {
     return '<article class="card' + (h.feature ? " card--feature" : "") + '" style="--span:' + (h.feature ? 12 : h.span || 4) + ";--d:" + (i % 3) + '" data-reveal>' +
       '<div class="card__top"><span class="card__kind"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[h.kind] || "") + "</svg>" + esc(h.kind) + " <span>" + esc(h.org) + '</span></span><span class="card__flags">' + (h.tag ? '<span class="badge badge--award">' + esc(h.tag) + "</span>" : "") + '<span class="card__n">' + pad(i + 1) + "</span></span></div>" +
       '<div><h3 class="card__title">' + esc(h.title) + '</h3><p class="card__note">' + esc(h.note) + "</p></div>" +

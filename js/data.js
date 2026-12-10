@@ -100,6 +100,8 @@
     // feature: true = a full-width card at the top;  tag = a small label such as "New"
     highlights: [
       {
+        // ARCHIVED (December 2026, for now): `archived: true` keeps this card off the page. Delete that line to bring it back.
+        archived: true,
         kind: "Policy", org: "U.S. SEC", feature: true, tag: "New",
         title: "Comment Letter on 24-Hour Trading and Tokenized Stocks",
         note: "Submitted to the U.S. Securities and Exchange Commission in December 2026 with Wayne Landsman, Edward Maydew, and Che Zhang. The letter presents evidence from tokenized U.S. stocks on who gains and who pays when investors can trade around the clock.",
