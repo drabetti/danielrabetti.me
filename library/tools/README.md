@@ -31,7 +31,8 @@ After a rebuild, raise the `?v=` number of `papers.js` in `library/index.html`.
 
 ## Working papers: `working.js`
 
-The working papers (NBER, and SSRN papers cited at least 25 times) are a second list with its own file and its
+The working papers (NBER, SSRN papers cited at least 25 times, and SSRN papers dated 2025 or later cited at least
+5 times) are a second list with its own file and its
 own hand review. From this folder:
 
 ```
@@ -41,7 +42,10 @@ python 7_build_working.py  WORK ../papers.js ../working.js --print
 ```
 
 5. Asks OpenAlex for NBER working papers (DOI prefix 10.3386) and for SSRN papers above the citation bar
-   (`SSRN_MIN_CITES` in steps 5 and 7) whose title or abstract names a DeFi term.
+   (`SSRN_MIN_CITES` in steps 5 and 7) whose title or abstract names a DeFi term. Recent papers have had little
+   time to be cited, so SSRN papers dated `SSRN_RECENT_FROM` (2025) or later are asked for a second time with a
+   lower bar, `SSRN_RECENT_MIN_CITES` (5), into `SSRN_recent.json`. OpenAlex dates most SSRN papers 1 January of
+   their year; the SSRN numbers of that pull (5,000,000 and up) confirm they were posted from late 2024 on.
 6. Merges a paper that is on both NBER and SSRN and prints every candidate: read the list. SSRN can hold a title
    more than once. Records that share an author are one paper posted again, and one record is kept whole (an SSRN
    DOI first, then the most cited). Records that share no author are different papers, or a copy someone else
@@ -53,10 +57,13 @@ python 7_build_working.py  WORK ../papers.js ../working.js --print
 `curation_wp.json` lists every candidate under `include` or `exclude` by DOI; step 7 prints the candidates that are
 in neither list and leaves them out, so a rerun shows what is new. Its note states the rules. Topics come from
 keyword rules on the title (`terms.py`); `topics` in the file overrides them for a paper, and `authors` corrects
-names. After a rebuild, raise the `?v=` number of `working.js` in `library/index.html`.
+names. `manual` adds a paper that is on SSRN or NBER but missing from OpenAlex (Code-Washing, SSRN 5068292, is one):
+give its DOI, title, authors and date from its Crossref record (https://api.crossref.org/works/<DOI>). After a rebuild, raise the `?v=` number of `working.js` in `library/index.html`.
 
 SSRN has no public list of its papers, so OpenAlex is the only source here, and most SSRN records carry no
-abstract: a paper is found by its title. Lowering the citation bar to 10 brings about 1,450 SSRN candidates.
+abstract: a paper is found by its title. Counts on 10 December 2026: 15,921 SSRN papers match the terms; 593 are
+cited 25 times or more, 1,453 10 times or more, 2,484 5 times or more, and 286 of those dated 2025 or later are cited
+5 times or more.
 
 ## Limits worth knowing
 

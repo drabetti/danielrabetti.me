@@ -253,7 +253,8 @@
     if (press) lines.push(Y1 + " includes " + press + (press === 1 ? " paper" : " papers") + " in press (online ahead of print).");
     if (early) lines.push(early + (early === 1 ? " paper" : " papers") + " from before " + Y0 + (early === 1 ? " is" : " are") + " in the list below and not in the chart.");
     // the citation bar holds recent SSRN papers back: say so, or the last columns read as a decline
-    if (S.kind === "wp") lines.push("SSRN papers enter the list once they have been cited " + (S.L.minCites || 25) + " times, so the recent years are still filling in.");
+    if (S.kind === "wp") lines.push("SSRN papers enter the list once they have been cited " + (S.L.minCites || 25) + " times" +
+      (S.L.recentMinCites ? ", or " + S.L.recentMinCites + " times for papers posted since " + S.L.recentFrom.slice(0, 4) : "") + ", so the recent years are still filling in.");
     note.hidden = !lines.length;
     note.textContent = lines.join(" ");
 

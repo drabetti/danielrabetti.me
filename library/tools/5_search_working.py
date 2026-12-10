@@ -3,7 +3,9 @@
 The same search terms as for the journals (step 1), asked of the title and abstract.
 NBER papers are found by their DOI prefix (10.3386). SSRN holds more than a million papers
 and about 16,000 match the terms, so only the ones cited at least SSRN_MIN_CITES times are
-collected; lower the number to widen the net.
+collected; lower the number to widen the net. A recent paper has had little time to be cited,
+so papers dated SSRN_RECENT_FROM or later are collected from SSRN_RECENT_MIN_CITES citations
+(a second file, SSRN_recent.json; step 6 reads both and checks the posting date).
 
 Raw answers are kept in <out_dir>: a source whose file already exists is skipped.
 usage: python 5_search_working.py <out_dir>
@@ -19,6 +21,8 @@ OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
 KEY = os.environ.get("OPENALEX_API_KEY", "")
 SSRN_MIN_CITES = 25
+SSRN_RECENT_FROM = "2025-01-01"      # keep these three in step with 6_match_working.py and 7_build_working.py
+SSRN_RECENT_MIN_CITES = 5
 
 TERMS = [
     "bitcoin", "blockchain", "cryptocurrency", "cryptocurrencies", "crypto", "cryptoasset", "cryptoassets",
@@ -36,6 +40,8 @@ SELECT = "id,doi,title,publication_year,publication_date,type,authorships,cited_
 SOURCES = [
     ("NBER", "NBER Working Paper Series", "doi_starts_with:10.3386"),
     ("SSRN", "SSRN", "primary_location.source.issn:1556-5068,cited_by_count:>%d" % (SSRN_MIN_CITES - 1)),
+    ("SSRN_recent", "SSRN", "primary_location.source.issn:1556-5068,from_publication_date:%s,cited_by_count:>%d" % (
+        SSRN_RECENT_FROM, SSRN_RECENT_MIN_CITES - 1)),
 ]
 
 
@@ -53,7 +59,7 @@ for code, name, flt in SOURCES:
     path = os.path.join(OUT, code + ".json")
     if os.path.exists(path):
         with open(path, encoding="utf-8") as fh:
-            print("%-5s kept from an earlier run: %d" % (code, len(json.load(fh)["results"])))
+            print("%-11s kept from an earlier run: %d" % (code, len(json.load(fh)["results"])))
         continue
     results, page, left, count = [], 1, None, 0
     while True:
@@ -66,5 +72,5 @@ for code, name, flt in SOURCES:
         time.sleep(1.2)
     with open(path, "w", encoding="utf-8") as fh:
         json.dump({"code": code, "source": name, "filter": flt, "count": count, "results": results}, fh)
-    print("%-5s found %5d (pages %d) | credits left today: %s" % (code, len(results), page, left))
+    print("%-11s found %5d (pages %d) | credits left today: %s" % (code, len(results), page, left))
     time.sleep(1.2)

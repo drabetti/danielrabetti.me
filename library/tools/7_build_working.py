@@ -17,7 +17,9 @@ from terms import RULES, TOPICS
 WORK, PUBLISHED, OUT = sys.argv[1:4]
 SHOW = "--print" in sys.argv
 SOURCES = [("NBER", "NBER Working Paper Series"), ("SSRN", "SSRN")]
-SSRN_MIN_CITES = 25      # keep in step with 5_search_working.py
+SSRN_MIN_CITES = 25      # keep these three in step with 5_search_working.py
+SSRN_RECENT_FROM = "2025-01-01"
+SSRN_RECENT_MIN_CITES = 5
 
 
 def key_of(title):
@@ -90,10 +92,27 @@ for c in cands:
             p["k"] = pub["k"]          # the published version's topics were set by hand
     papers.append(p)
 
+# papers added by hand: on SSRN or NBER but missing from OpenAlex (curation_wp.json, "manual")
+have = {doi for p in papers for doi in p["l"].values()}
+for m in cur.get("manual", []):
+    if m["doi"] in have:
+        continue
+    code = "NBER" if m["doi"].startswith("10.3386/") else "SSRN"
+    title = tidy_title(m["title"])
+    topics = cur.get("topics", {}).get(m["doi"]) or sorted({k for k, rx in RULES if rx.search(title.lower())}, key=[k for k, _ in TOPICS].index)[:4] or ["chain"]
+    p = {"t": title, "a": [ALIAS.get(n, n) for n in m["authors"]], "y": int(m["date"][:4]), "d": m["date"], "s": [code], "l": {code: m["doi"]}, "c": 0, "k": topics}
+    pub = published.get(key_of(title))
+    if pub and surnames(pub["a"]) & surnames(p["a"]):
+        p["pub"] = {"j": pub["j"], "y": pub["y"], "doi": pub["doi"]}
+    papers.append(p)
+    print("added by hand:", m["doi"], title[:60], topics)
+
 papers.sort(key=lambda p: (p["d"], p["t"]), reverse=True)
 doc = {
     "updated": datetime.date.today().isoformat(),
     "minCites": SSRN_MIN_CITES,
+    "recentFrom": SSRN_RECENT_FROM,
+    "recentMinCites": SSRN_RECENT_MIN_CITES,
     "sources": [{"code": c, "name": n} for c, n in SOURCES],
     "topics": [{"id": k, "name": n} for k, n in TOPICS if any(k in p["k"] for p in papers)],
     "papers": papers,
@@ -108,6 +127,8 @@ with open(OUT, "w", encoding="utf-8", newline="\n") as fh:
     fh.write(head + "window.LIBRARY_WP = {\n")
     fh.write('  "updated": %s,\n' % json.dumps(doc["updated"]))
     fh.write('  "minCites": %d,\n' % doc["minCites"])
+    fh.write('  "recentFrom": %s,\n' % json.dumps(doc["recentFrom"]))
+    fh.write('  "recentMinCites": %d,\n' % doc["recentMinCites"])
     fh.write('  "sources": %s,\n' % json.dumps(doc["sources"], ensure_ascii=False))
     fh.write('  "topics": %s,\n' % json.dumps(doc["topics"], ensure_ascii=False))
     fh.write('  "papers": [\n')

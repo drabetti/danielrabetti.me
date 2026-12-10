@@ -57,13 +57,24 @@ def terms(c, title, ab):
 
 cands = []            # every candidate
 by_key = {}           # title key -> the candidates with that title
+# SSRN comes in two files: papers cited often, and recent papers under a lower citation bar (step 5)
+FILES = {"NBER": ["NBER.json"], "SSRN": ["SSRN.json", "SSRN_recent.json"]}
 for code in ("NBER", "SSRN"):
-    path = os.path.join(WP_DIR, code + ".json")
-    if not os.path.exists(path):
+    works, seen = [], set()
+    for name in FILES[code]:
+        path = os.path.join(WP_DIR, name)
+        if not os.path.exists(path):
+            continue
+        with open(path, encoding="utf-8") as fh:
+            for w in json.load(fh)["results"]:
+                if w.get("doi") not in seen:
+                    seen.add(w.get("doi"))
+                    works.append(w)
+    if not works:
         continue
     groups = {}
-    with open(path, encoding="utf-8") as fh:
-        for w in json.load(fh)["results"]:
+    if True:
+        for w in works:
             doi = (w.get("doi") or "").replace("https://doi.org/", "").lower()
             title = clean(w.get("title"))
             if not doi or not title:
