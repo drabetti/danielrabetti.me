@@ -209,8 +209,7 @@
       { outlet: "The Washington Post", title: "Few crypto gains appear on tax returns. That’s changing — but not this year.", url: "https://www.washingtonpost.com/business/2022/12/29/cryptocurrency-taxes/" },
       { outlet: "The Straits Times", kind: "Opinion", title: "What PayNow’s alias removal really signals", url: "https://www.straitstimes.com/opinion/what-paynows-alias-removal-really-signals" },
       { outlet: "CNA", kind: "Commentary", title: "How financial influencers can make or break investment platforms like Chocolate Finance", url: "https://www.channelnewsasia.com/commentary/chocolate-finance-investment-digital-bank-run-influencer-5049141" },
-      // NOTE: on the Wix site this headline pointed to the "Crypto Is Growing Up" article. Replace the URL if there is a separate page.
-      { outlet: "Harvard Working Knowledge", title: "Blockchain’s Promise to Democratize Investor Power Faces Its First Real Tests", url: "https://www.library.hbs.edu/working-knowledge/crypto-is-growing-up-are-companies-ready" },
+      { outlet: "Harvard Working Knowledge", title: "Blockchain’s Promise to Democratize Investor Power Faces Its First Real Tests", url: "https://www.library.hbs.edu/working-knowledge/blockchains-promise-to-democratize-investor-power-faces-first-real-tests" },
       { outlet: "The Straits Times", kind: "Opinion", title: "Could Apple’s Tap to Pay be a game changer for hawkers?", url: "https://www.straitstimes.com/opinion/could-apples-tap-to-pay-be-a-game-changer-for-hawkers" },
       { outlet: "The Straits Times", kind: "Life", title: "The crypto bros are back: ‘The hubris never really left’", url: "https://www.straitstimes.com/life/the-crypto-bros-are-back-the-hubris-never-really-left" },
       { outlet: "CGTN", title: "Expert: Dialogue is the best solution for EU-China markets", url: "https://news.cgtn.com/news/2024-10-06/Expert-Dialogue-is-the-best-solution-for-EU-China-markets-1xtJiMbxtN6/p.html" },
