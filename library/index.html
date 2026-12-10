@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <!-- The ?v= number makes browsers fetch the new file: raise it whenever that file changes. -->
-  <link rel="stylesheet" href="../css/style.css?v=28">
+  <link rel="stylesheet" href="../css/style.css?v=29">
   <link rel="stylesheet" href="library.css?v=5">
 </head>
 
@@ -66,6 +66,7 @@
       <p class="eyebrow">Daniel Rabetti</p>
       <h1><em>DeFi</em> Library</h1>
       <p class="lib__lede">Published research on blockchain, cryptocurrencies, stablecoins, tokenized assets, decentralized finance and crypto-related cybercrime, from the leading accounting, finance and management journals. NBER and SSRN working papers are listed apart.</p>
+      <p class="alerts-line"><button type="button" class="btn btn--sm btn--line" data-alerts-open="library">Email me new papers</button></p>
       <div class="seg lib__view" role="group" aria-label="Choose a list">
         <button type="button" data-view="pub" aria-pressed="true">Published papers <b></b></button>
         <button type="button" data-view="wp" aria-pressed="false">Working papers <b></b></button>
@@ -162,5 +163,6 @@
   <script src="papers.js?v=4"></script>
   <script src="working.js?v=3"></script>
   <script src="library.js?v=7"></script>
+  <script src="../js/alerts.js?v=1" data-list="library" data-popup></script>
 </body>
 </html>

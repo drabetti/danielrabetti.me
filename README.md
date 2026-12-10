@@ -13,6 +13,8 @@ js/data.js      ALL lists: papers, working papers, placements, highlights, press
 js/main.js      rendering and effects
 js/globe.js     the globe of host cities
 js/sgmap.js     the live map of Singapore (archived with its panel, so not loaded at the moment)
+js/alerts.js    the email-alert sign-up form (see "Email alerts")
+alerts/         the page where people confirm and unsubscribe, the privacy note, and the alerts script
 blog/           the blog: its list page, one page per article, and posts.js (the list of articles)
 library/        the DeFi Library: its page, papers.js (the list of papers) and tools/ (the scripts that build it)
 ```
@@ -132,6 +134,24 @@ sits under the year chart (published papers only), is drawn the same way and nee
 filters as the buttons at the top of the page; a row picks that author in the list. An author is counted under one
 exact spelling of the name, so when a publisher's record spells someone differently, add the variant to `authors`
 in `library/tools/curation.json` (or `curation_wp.json`) and rebuild.
+
+## Email alerts
+
+Visitors can ask for an email when a new Ledger Lines article appears or new papers enter the DeFi Library. The form
+asks for name, email, institution and the alerts wanted. It opens by itself on a first visit to the blog or the library
+("Not now" is remembered for 60 days, a sign-up for good), and the "Email me" buttons on the blog page, under every
+article and on the library page open it again.
+
+- `js/alerts.js` draws the form and the page `alerts/`, where people confirm and unsubscribe from the links in the
+  emails. `ALERTS_URL` at its top is the address of the script below; while it is empty, nothing about alerts shows on
+  the site. On this computer, `?alerts-test` at the end of a blog or library address shows the form without sending
+  anything (`?alerts-test=popup` also opens the pop-up).
+- `alerts/script/Code.gs` is a Google Apps Script that lives in a Google Sheet in the author's account. It stores the
+  sign-ups, sends a confirmation email, checks the website every six hours, and sends the alerts from his Gmail
+  (about 100 recipients a day; the rest wait for the next run). `alerts/script/SETUP.md` gives the setup steps.
+- The script reads `blog/posts.js`, `library/papers.js` and `library/working.js` as JSON, so `posts.js` must stay
+  strict JSON (keys in double quotes, no comma after the last item).
+- The privacy note is the second half of `alerts/index.html`.
 
 ## Resume (the CV as a PDF)
 

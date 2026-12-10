@@ -877,3 +877,38 @@ html:not(.js) .sgnow { display: none; }
   .facts > div { grid-template-columns: 1fr; gap: 4px; }
   .hero__cta .btn { padding: 13px 18px; }
 }
+
+/* ------------------------------------------------------------ email alerts */
+/* The sign-up form (js/alerts.js). Its buttons stay hidden until the alerts script is switched on. */
+html:not(.alerts-on) [data-alerts-open] { display: none !important; }
+.alerts-line { margin-top: 18px; }
+.alerts {
+  width: min(470px, calc(100% - 28px)); max-height: calc(100% - 28px); margin: auto; padding: 0;
+  border: 1px solid var(--line-2); border-radius: 22px; background: var(--bg-2); color: var(--text); overflow: auto;
+}
+.alerts::backdrop { background: rgba(0, 0, 0, .62); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.alerts__form, .alerts__done { position: relative; display: grid; gap: 14px; padding: 26px 24px 24px; }
+.alerts__form[hidden], .alerts__done[hidden] { display: none; }
+.alerts__close { position: absolute; top: 14px; right: 14px; }
+.alerts__title { margin-top: -6px; font-family: var(--serif); font-weight: 340; font-size: 1.65rem; line-height: 1.12; letter-spacing: -.015em; }
+.alerts__lede, .alerts__note, .alerts__done p { font-size: .9rem; line-height: 1.5; color: var(--muted); }
+.alerts__field { display: grid; gap: 6px; font-family: var(--mono); font-size: .64rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.alerts__field input {
+  padding: 11px 14px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--bg); color: var(--text);
+  font-family: var(--sans); font-size: .95rem; letter-spacing: 0; text-transform: none; transition: border-color .3s;
+}
+.alerts__field input:focus { outline: none; border-color: var(--accent); }
+.alerts__lists { display: grid; gap: 8px; margin: 2px 0 0; padding: 0; border: 0; }
+.alerts__lists legend { margin-bottom: 8px; padding: 0; font-family: var(--mono); font-size: .64rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.alerts__lists label { display: flex; align-items: center; gap: 10px; font-size: .92rem; cursor: pointer; }
+.alerts__lists input { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); }
+.alerts__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.alerts__note a { color: var(--text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.alerts__msg { font-size: .86rem; color: var(--accent); }
+.alerts__msg:empty { display: none; }
+.alerts__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.alerts__actions .btn[disabled] { opacity: .6; cursor: progress; }
+.alerts-status { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 26px; padding: 18px 20px; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--bg-2); font-size: 1rem; }
+.alerts-status[hidden] { display: none; }
+.alerts-status.is-good { border-color: var(--teal); }
+.alerts-status.is-bad { border-color: var(--accent); }

@@ -157,7 +157,9 @@
       '<div class="cite__tools"><button class="pill" type="button" data-copy="cite">Copy citation</button>' +
       '<button class="pill" type="button" data-bib-toggle aria-expanded="false">BibTeX</button></div>' +
       '<div class="cite__bib" data-bib hidden><pre>' + esc(bib) + '</pre><button class="pill" type="button" data-copy="bib">Copy BibTeX</button></div>' +
-      "</section>";
+      "</section>" +
+      // shown only while the email alerts are switched on (js/alerts.js)
+      '<p class="alerts-line"><button type="button" class="btn btn--sm btn--line" data-alerts-open="ledger">Email me new articles</button></p>';
     end._cite = cite; end._bib = bib;
   }
 

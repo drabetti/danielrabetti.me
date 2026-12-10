@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Email alerts | Daniel Rabetti</title>
+  <meta name="description" content="Email alerts for new Ledger Lines articles and new papers in the DeFi Library, and how the sign-up details are used.">
+  <link rel="canonical" href="https://drabetti.github.io/danielrabetti.me/alerts/">
+  <meta name="theme-color" content="#0a0c10">
+  <!-- the links in the alert emails carry a personal code: keep this page out of search results -->
+  <meta name="robots" content="noindex">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0c10'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='29' text-anchor='middle' fill='%23f0b354'%3EDR%3C/text%3E%3C/svg%3E">
+
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add("js");
+      try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") d.dataset.theme = t; } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <!-- The ?v= number makes browsers fetch the new file: raise it whenever that file changes. -->
+  <link rel="stylesheet" href="../css/style.css?v=29">
+  <link rel="stylesheet" href="../blog/blog.css?v=5">
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="bnav">
+    <div class="wrap bnav__inner">
+      <a class="brand" href="../" aria-label="Daniel Rabetti, main site">
+        <svg class="brand__mark" viewBox="0 0 28 28" aria-hidden="true">
+          <rect x="2" y="2" width="9" height="9" rx="2" fill="currentColor"/>
+          <rect x="17" y="2" width="9" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".45"/>
+          <rect x="17" y="17" width="9" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M11 11l6 6" stroke="currentColor" stroke-width="1.6"/>
+        </svg>
+        <span>Daniel Rabetti</span>
+      </a>
+      <div class="bnav__tools">
+        <a class="bnav__link" href="../blog/">Ledger Lines</a>
+        <a class="bnav__link" href="../library/">DeFi Library</a>
+        <a class="bnav__link" href="../cv/">Me</a>
+        <button class="iconbtn" id="themeBtn" type="button" aria-label="Switch between dark and light theme">
+          <svg class="ico-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <svg class="ico-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </button>
+        <a class="btn btn--sm btn--line" href="../">Main site</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="post">
+      <header class="post__head">
+        <p class="eyebrow">Daniel Rabetti</p>
+        <h1 class="post__title">Email alerts</h1>
+        <p class="post__lead">A short email when a new article appears on Ledger Lines, my blog, or when new papers enter the DeFi Library. You choose one or both, and every email has a link to unsubscribe.</p>
+        <!-- confirming and unsubscribing from the links in the emails (js/alerts.js) -->
+        <div class="alerts-status" id="alertsStatus" role="status" aria-live="polite"></div>
+        <p class="alerts-line"><button type="button" class="btn btn--solid" data-alerts-open>Sign up for alerts</button></p>
+      </header>
+
+      <div class="post__body">
+        <h2 id="privacy">Privacy note</h2>
+        <p>When you sign up, I collect your name, your email address, your institution, the alerts you choose and the date of the request. I use them only to send you those alerts and to see which institutions follow this work. I do not share them with anyone else, and I do not sell them.</p>
+        <p>The details are kept in a Google Sheet in my Google account, and the alerts are sent from my Gmail address by a small program that runs in the same account (Google Apps Script). Google stores and processes them for me as the provider of those services.</p>
+        <p>Nothing is sent until you confirm your address through the link in the first email. Every alert has a link to unsubscribe. After you unsubscribe, your details stay in the sheet marked as unsubscribed, so that no further email reaches you.</p>
+        <p>To see, correct or delete your details, write to <a href="mailto:rabetti@nus.edu.sg?subject=Email%20alerts">rabetti@nus.edu.sg</a>.</p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <p>© 2022–2026 Daniel Rabetti. All rights reserved.</p>
+      <a href="../blog/">Ledger Lines</a>
+      <a href="../">Main site ↗</a>
+    </div>
+  </footer>
+
+  <script src="../blog/blog.js?v=5"></script>
+  <script src="../js/alerts.js?v=1" data-page="alerts"></script>
+</body>
+</html>
