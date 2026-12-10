@@ -1,8 +1,8 @@
 /* ==========================================================================
    Blog pages. Colours, fonts and buttons come from ../css/style.css.
    ========================================================================== */
-:root { --fig-blue: #6ea8ff; --fig-grey: #8e9097; }
-:root[data-theme="light"] { --fig-blue: #2a63c8; --fig-grey: #8f8b82; }
+:root { --fig-blue: #6ea8ff; --fig-grey: #8e9097; --fig-amber: #e9a23b; }
+:root[data-theme="light"] { --fig-blue: #2a63c8; --fig-grey: #8f8b82; --fig-amber: #a4500c; }
 
 /* ------------------------------------------------------------------ top bar */
 .bnav {
@@ -172,6 +172,7 @@ a.posts__row:hover, a.posts__row:focus-visible { padding-left: 14px; color: var(
 .s-grey { stroke: var(--fig-grey); }
 .f-blue { fill: var(--fig-blue); }
 .s-blue { stroke: var(--fig-blue); }
+.f-amber { fill: var(--fig-amber); }
 
 .tbl { overflow-x: auto; }
 .tbl table { width: 100%; min-width: 700px; border-collapse: collapse; font-size: .85rem; line-height: 1.4; }

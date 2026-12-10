@@ -13,6 +13,13 @@
    ========================================================================== */
 window.POSTS = [
   {
+    title: "Should stock markets ever close?",
+    date: "2026-12-10",
+    url: "should-stock-markets-ever-close.html",
+    summary: "US exchanges began trading stocks 23 hours a day on 6 December 2026, and exchanges in London and Hong Kong are preparing longer sessions of their own. This column argues that a daily close does economic work, because it pools liquidity and gives slower investors time to process the news that firms release after hours.",
+    keywords: ["24-hour trading", "Market design", "Tokenised stocks", "Earnings announcements", "Retail investors", "Liquidity"],
+  },
+  {
     title: "Is it really the end of Bitcoin?",
     date: "2026-12-06",
     url: "is-it-really-the-end-of-bitcoin.html",
