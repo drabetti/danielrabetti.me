@@ -15,34 +15,6 @@
    ========================================================================== */
 window.POSTS = [
   {
-    "title": "Who gains when a bank's AI learns from its clients?",
-    "date": "2026-12-10",
-    "url": "who-gains-when-a-banks-ai-learns-from-its-clients.html",
-    "summary": "JPMorgan is training foundation models on market data to forecast prices for its trading desks, and it places its advantage in the trading data of its own clients, which no trading firm can buy. This column argues that the returns to such models rise with the size of a dealer's client franchise, so artificial intelligence may strengthen the largest intermediaries.",
-    "keywords": [
-      "Artificial intelligence",
-      "Market making",
-      "Order flow",
-      "Dealer banks",
-      "Tokenised stocks",
-      "Financial stability"
-    ]
-  },
-  {
-    "title": "Should stock markets ever close?",
-    "date": "2026-12-08",
-    "url": "should-stock-markets-ever-close.html",
-    "summary": "US exchanges began trading stocks 23 hours a day on 6 December 2026, and exchanges in London and Hong Kong are preparing longer sessions of their own. This column argues that a daily close does economic work, because it pools liquidity and gives slower investors time to process the news that firms release after hours.",
-    "keywords": [
-      "24-hour trading",
-      "Market design",
-      "Tokenised stocks",
-      "Earnings announcements",
-      "Retail investors",
-      "Liquidity"
-    ]
-  },
-  {
     "title": "Is it really the end of Bitcoin?",
     "date": "2026-12-06",
     "url": "is-it-really-the-end-of-bitcoin.html",

@@ -77,6 +77,12 @@ git push
 The amber "Ledger Lines" button on the opening screen leads to `blog/`. That page and the "All articles" list under
 every article are drawn from one list, `blog/posts.js`, newest first.
 
+**Withdrawn for now (10 December 2026, at the author's request):** "Should stock markets ever close?" and "Who
+gains when a bank's AI learns from its clients?". Their pages, share pictures and list entries are off the site; the
+build scripts stay in `blog/tools/`. To bring one back, restore its files from commit 5d0f8b0, for example
+`git checkout 5d0f8b0 -- blog/should-stock-markets-ever-close.html blog/share/should-stock-markets-ever-close.png`, and put
+its block back at the top of `blog/posts.js` (the blocks are in `blog/posts.js` at that commit).
+
 The blog is called **Ledger Lines**. The buttons and menu links that lead to it carry the name (home page,
 blog page, library page). The name is also written in four places: the heading and title of
 `blog/index.html`, `BLOG` near the top of `blog/blog.js` (the source named in every article's citation), and on
