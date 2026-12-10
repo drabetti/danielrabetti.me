@@ -17,7 +17,7 @@
    Setup: see SETUP.md next to this file. Run setup() once after pasting.
    ========================================================================== */
 
-const SITE = 'https://drabetti.github.io/danielrabetti.me/';
+const SITE = 'https://www.danielrabetti.me/';
 const SENDER_NAME = 'Daniel Rabetti';
 const CHECK_EVERY_HOURS = 6;
 const MAX_SIGNUPS_PER_HOUR = 20;     // a flood of fake sign-ups cannot use up the day's emails
