@@ -10,7 +10,7 @@ from decimal import Decimal, ROUND_HALF_UP
 BLOCKS, SITE = sys.argv[1], sys.argv[2].rstrip("/") + "/"
 SLUG = "should-stock-markets-ever-close"
 OLD_SLUG = "is-it-really-the-end-of-bitcoin"
-DATE, DATE_TEXT = "2026-12-10", "10 December 2026"
+DATE, DATE_TEXT = "2026-12-08", "8 December 2026"      # moved from 10 December at the author's request
 KEYWORDS = ["24-hour trading", "Market design", "Tokenised stocks", "Earnings announcements", "Retail investors", "Liquidity"]
 
 blocks = json.load(io.open(BLOCKS, encoding="utf-8"))
