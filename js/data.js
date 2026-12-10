@@ -546,8 +546,10 @@
         url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6649938",
       },
       {
-        title: "The Economics of Tokenized Treasuries",
+        title: "Digital Safe Havens: The Economics of Tokenized Treasuries",
         coauthors: "Chen Lin, Eswar Prasad, and Che Zhang",
+        notes: ["NBER Working Paper 35412"],
+        url: "https://www.nber.org/papers/w35412",
       },
       {
         title: "AI-Powered Trading with Emotional Dividends",
