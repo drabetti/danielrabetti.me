@@ -191,6 +191,7 @@
 
     /* ---------------------------------------------------------------- media */
     press: [
+      { outlet: "Yahoo Finance", title: "Companies Beat Earnings 75.9% of the Time. Analysts Predicted 43.9%. Betting Against Them Would Have Won", url: "https://finance.yahoo.com/markets/stocks/articles/companies-beat-earnings-75-9-221857773.html" },
       { outlet: "Financial Times", title: "Bitcoin is great (for systemic theft of aid money)", url: "https://www.ft.com/content/38d95298-8b9b-486a-96d3-0c6616972abb" },
       // added December 2026; each one checked against its own page
       { outlet: "Jackson Hole Economic Policy Symposium", kind: "Cited", title: "Darrell Duffie, “Tokenized Finance and The Perimeter of Central Banking”, cites Digital Safe Havens: The Economics of Tokenized Treasuries", url: "https://www.kansascityfed.org/documents/18556/duffie.pdf" },
@@ -241,7 +242,6 @@
       // added December 2026
       ["Bob Pisani", "https://bobpisani.substack.com/p/wisdom-of-the-crowds-prediction-markets"],
       ["Larry Swedroe", "https://larryswedroe.substack.com/p/my-new-financial-advisor-article"],
-      ["Yahoo Finance", "https://finance.yahoo.com/markets/stocks/articles/companies-beat-earnings-75-9-221857773.html"],
       ["Morgan Lewis (PLI treatise)", "https://www.morganlewis.com/-/media/files/publication/outside-publication/chapter/2026/chapter46_mutual_fund_regulation_xml.pdf"],
       ["CXO Advisory", "https://www.cxoadvisory.com/fundamental-valuation/prediction-markets-are-better-than-humans-as-earnings-analysts/"],
       ["QuantSeeker", "https://www.quantseeker.com/p/weekly-research-recap-a23"],
@@ -556,7 +556,7 @@
     ],
 
     /* ------------------------------------------------------------ placements */
-    // ARCHIVED with its section on the CV page (December 2026); kept for when the section returns.
+    // Shown in the Placements section of the Me page (cv/index.html).
     // One row per person: year, name, where they were (`from`), where they went (`to`) and as what (`role`).
     placements: [
       { year: 2026, name: "C. Zhang", from: "PhD in Finance, PBC School of Finance, Tsinghua University", to: "Monash University", role: "Assistant Professor of Accounting" },
