@@ -542,6 +542,7 @@
         coauthors: "Campbell R. Harvey, Chen Lin, and Che Zhang",
         featured: [
           ["Reuters", "https://www.reuters.com/business/finance/precious-metal-price-fluctuations-could-test-fast-growing-gold-token-market-2026-02-03/"],
+          ["The Edge Singapore", "https://www.theedgesingapore.com/news/gold/funds-exchanges-and-retail-icon-mustafa-enter-digital-golden-age"],
           ["The Chosun Ilbo", "https://www.chosun.com/economy/economy_general/2026/01/07/CG57U6MYXRCRBEPXTBV46TMTI4/"],
           ["ZeroHedge", "https://www.zerohedge.com/news/2026-03-09/while-comex-slept-tokenized-gold-revealed-signal"],
         ],
