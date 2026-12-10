@@ -100,7 +100,12 @@ a "How to cite this article" box. `blog/blog.js` draws them into two empty eleme
   drawn by `blog/share/make_share_image.py` (Python with Pillow; the command is at the top of that file).
 
 A link to a private Claude document does not work for visitors, so such an article has to be turned into a page
-here. The first article was converted that way, with its figures redrawn from the document's own data.
+here. Both articles were converted that way, with their figures redrawn from the document's own chart data. The
+scripts used for the second one are in `blog/tools/`: `doc_to_blocks.py` turns the document's Word export into a
+list of paragraphs with their formatting and links, and `build_should-stock-markets-ever-close.py` writes the
+page from that list (it holds that article's three figures, and takes everything outside the article from an
+existing article page). For a new article: copy the build script, change the name, date, keywords and figures,
+add the block to `posts.js`, draw the share picture, and raise the `?v=` numbers of the files that changed.
 
 ## DeFi Library
 
