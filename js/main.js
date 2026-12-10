@@ -191,8 +191,15 @@
         (p.coauthors ? '<span class="paper__meta"><span>with ' + esc(p.coauthors) + "</span></span>" : "") +
         (tags.length ? '<span class="paper__notes">' + tags.join("") + "</span>" : "") + "</span>" +
         (p.url ? '<svg class="paper__go" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>' : "<span></span>");
-      return '<li class="paper" data-reveal style="--d:' + (i % 3) + '">' +
-        (p.url ? '<a href="' + esc(p.url) + '" ' + EXT + ">" + inner + "</a>" : "<div>" + inner + "</div>") + "</li>";
+      // media articles on the paper sit under the row, outside its link
+      var feat = (p.featured || []).map(function (f) {
+        return '<a href="' + esc(f[1]) + '" ' + EXT + ">" + esc(f[0]) + "</a>" +
+          (f[2] ? ' (<a href="' + esc(f[2][1]) + '" ' + EXT + ">" + esc(f[2][0]) + "</a>)" : "");
+      });
+      return '<li class="paper' + (feat.length ? " paper--featured" : "") + '" data-reveal style="--d:' + (i % 3) + '">' +
+        (p.url ? '<a href="' + esc(p.url) + '" ' + EXT + ">" + inner + "</a>" : "<div>" + inner + "</div>") +
+        (feat.length ? '<p class="paper__featured"><span class="paper__featured-label">Featured:</span> ' + feat.join(", ") + "</p>" : "") +
+        "</li>";
     }).join("");
   })();
 

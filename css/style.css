@@ -503,6 +503,12 @@ input { font: inherit; color: inherit; }
 /* working papers: the paper rows without the year column */
 .papers--plain .paper > a, .papers--plain .paper > div { grid-template-columns: minmax(0, 1fr) auto; }
 .papers--plain .paper__title { max-width: 30em; }
+/* media articles on a working paper, under its row */
+.paper--featured > a, .paper--featured > div { padding-bottom: 14px; }
+.paper__featured { margin: 0; padding: 0 6px 28px; max-width: 52em; color: var(--muted); font-size: .92rem; line-height: 1.65; }
+.paper__featured-label { color: var(--text); font-weight: 600; }
+.paper__featured a { color: var(--text); text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: rgba(var(--rgb-text), .35); text-underline-offset: 3px; transition: color .25s, text-decoration-color .25s; }
+.paper__featured a:hover, .paper__featured a:focus-visible { color: var(--accent); text-decoration-color: currentColor; }
 
 /* ------------------------------------------------------------ placements */
 .places { border-top: 1px solid var(--line-2); }
@@ -855,6 +861,8 @@ html:not(.js) .sgnow { display: none; }
   .paper__year { font-size: 1.15rem; padding-top: .2em; }
   .paper__go { display: none; }
   .papers--plain .paper > a, .papers--plain .paper > div { grid-template-columns: minmax(0, 1fr); }
+  .paper--featured > a, .paper--featured > div { padding-bottom: 12px; }
+  .paper__featured { padding: 0 2px 22px; }
   .place { grid-template-columns: 3.4rem minmax(0, 1fr); padding: 20px 2px; }
   .paper__notes .badge { white-space: normal; border-radius: 12px; line-height: 1.5; }   /* a long award name wraps */
   .place__to { grid-column: 2; }

@@ -519,11 +519,16 @@
     // Shown in the Working papers section of the Me page (cv/index.html).
     // Selected working papers, in the order they should appear. `url` is optional: a paper
     // without one is listed without a link. `awards` and `notes` are optional lists.
+    // `featured` lists media articles on the paper (same list as the CV), each [outlet, url];
+    // an optional third item [label, url] adds a second link in brackets after the outlet.
     workingPapers: [
       {
         title: "Centralized Governance in Decentralized Organizations",
         coauthors: "Lin William Cong, Charles Wang, and Yu Yan",
         awards: ["Best Corporate Governance Paper, FMA Annual Meeting"],
+        featured: [
+          ["Harvard Working Knowledge", "https://www.library.hbs.edu/working-knowledge/blockchains-promise-to-democratize-investor-power-faces-first-real-tests"],
+        ],
         url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5168660",
       },
       {
@@ -535,16 +540,33 @@
       {
         title: "Tokenized Gold",
         coauthors: "Campbell R. Harvey, Chen Lin, and Che Zhang",
+        featured: [
+          ["Reuters", "https://www.reuters.com/business/finance/precious-metal-price-fluctuations-could-test-fast-growing-gold-token-market-2026-02-03/"],
+          ["The Chosun Ilbo", "https://www.chosun.com/economy/economy_general/2026/01/07/CG57U6MYXRCRBEPXTBV46TMTI4/"],
+          ["ZeroHedge", "https://www.zerohedge.com/news/2026-03-09/while-comex-slept-tokenized-gold-revealed-signal"],
+        ],
         url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5995434",
       },
       {
         title: "Crypto Capture of Foreign Aid",
         coauthors: "Sumit Agarwal, Peiyi Jin, and Eswar Prasad",
+        featured: [
+          ["Financial Times", "https://www.ft.com/content/38d95298-8b9b-486a-96d3-0c6616972abb"],
+        ],
         url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5869682",
       },
       {
         title: "Beating the Earnings Game: Why Do Prediction Markets Outperform Professional Analysts?",
         coauthors: "Jiaqi Shao and Che Zhang",
+        featured: [
+          ["Yahoo Finance", "https://finance.yahoo.com/markets/stocks/articles/companies-beat-earnings-75-9-221857773.html"],
+          ["24/7 Wall St.", "https://247wallst.com/personal-finance/2026/09/21/polymarket-bettors-called-earnings-right-78-5-of-the-time-wall-street-analysts-managed-43-7/"],
+          ["Financial Advisor Magazine", "https://www.fa-mag.com/news/can-prediction-markets-beat-wall-street-analysts--the-evidence-says-yes-and-by-a-lot-87889.html", ["and again in September", "https://www.fa-mag.com/news/can-prediction-markets-beat-wall-street-analysts--the-evidence-says-yes-88330.html"]],
+          ["Bob Pisani", "https://bobpisani.substack.com/p/wisdom-of-the-crowds-prediction-markets"],
+          ["CXO Advisory", "https://www.cxoadvisory.com/fundamental-valuation/prediction-markets-are-better-than-humans-as-earnings-analysts/"],
+          ["Crypto Economy", "https://crypto-economy.com/prediction-markets-outperform-wall-street/"],
+          ["investire.biz", "https://investire.biz/analisi-previsioni-ricerche/azioni/azioni-okta-i-conti-dell1-dicembre-sono-gia-vinti"],
+        ],
         url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6649938",
       },
       {
