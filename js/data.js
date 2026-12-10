@@ -240,6 +240,7 @@
     // [name, url]  (url may be null)
     coverage: [
       // added December 2026
+      ["Financial Advisor Magazine", "https://www.fa-mag.com/news/can-prediction-markets-beat-wall-street-analysts--the-evidence-says-yes-88330.html"],
       ["Bob Pisani", "https://bobpisani.substack.com/p/wisdom-of-the-crowds-prediction-markets"],
       ["Larry Swedroe", "https://larryswedroe.substack.com/p/my-new-financial-advisor-article"],
       ["Morgan Lewis (PLI treatise)", "https://www.morganlewis.com/-/media/files/publication/outside-publication/chapter/2026/chapter46_mutual_fund_regulation_xml.pdf"],
