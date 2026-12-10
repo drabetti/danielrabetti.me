@@ -562,7 +562,7 @@
       { year: 2026, name: "C. Zhang", from: "PhD in Finance, PBC School of Finance, Tsinghua University", to: "Monash University", role: "Assistant Professor of Accounting" },
       { year: 2026, name: "Y. Yan", from: "PhD in Finance, NUS", to: "Macau University", role: "Assistant Professor of Finance" },
       { year: 2026, name: "P. Jin", from: "PhD in Economics, NUS", to: "Princeton University", role: "Postdoctoral fellow in Economics" },
-      { year: 2026, name: "A. Yang", from: "NUS", to: "Singapore Management University", role: "Lecturer" },
+      { year: 2026, name: "A. Yang", from: "Hong Kong Baptist University", to: "Singapore Management University", role: "Lecturer" },   // recommended to SMU; not a student of his
       { year: 2026, name: "J. Wu", from: "Postdoctoral fellow in Accounting, NUS", to: "University of North Carolina (UNC)", role: "Research visit" },
       { year: 2026, name: "Xinyi Zhang", from: "MSc, NUS", to: "CUHK, Shenzhen", role: "PhD in Management" },
       { year: 2026, name: "Z. Li", from: "MSc, NUS", to: "IESE Business School, Spain", role: "PhD in Accounting" },
