@@ -553,6 +553,7 @@
         coauthors: "Sumit Agarwal, Peiyi Jin, and Eswar Prasad",
         featured: [
           ["Financial Times", "https://www.ft.com/content/38d95298-8b9b-486a-96d3-0c6616972abb"],
+          ["VoxEU", "https://cepr.org/voxeu/columns/crypto-capture-foreign-aid"],
         ],
         url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5869682",
       },
