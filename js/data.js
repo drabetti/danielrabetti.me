@@ -586,10 +586,11 @@
     /* ------------------------------------------------------------ placements */
     // Shown in the Placements section of the Me page (cv/index.html).
     // One row per person: year, name, where they were (`from`), where they went (`to`) and as what (`role`).
+    // An optional `url` links the name to the person's own page.
     placements: [
       { year: 2026, name: "C. Zhang", from: "PhD in Finance, PBC School of Finance, Tsinghua University", to: "Monash University", role: "Assistant Professor of Accounting" },
-      { year: 2026, name: "Y. Yan", from: "PhD in Finance, NUS", to: "Macau University", role: "Assistant Professor of Finance" },
-      { year: 2026, name: "P. Jin", from: "PhD in Economics, NUS", to: "Princeton University", role: "Postdoctoral fellow in Economics" },
+      { year: 2026, name: "Y. Yan", from: "PhD in Finance, NUS", to: "Macau University", role: "Assistant Professor of Finance", url: "https://fic.um.edu.mo/people/yuyan/" },
+      { year: 2026, name: "P. Jin", from: "PhD in Economics, NUS", to: "Princeton University", role: "Postdoctoral fellow in Economics", url: "https://peiyi-jin.github.io/" },
       { year: 2026, name: "A. Yang", from: "Hong Kong Baptist University", to: "Singapore Management University", role: "Lecturer" },   // recommended to SMU; not a student of his
       { year: 2026, name: "J. Wu", from: "Postdoctoral fellow in Accounting, NUS", to: "University of North Carolina (UNC)", role: "Research visit" },
       { year: 2026, name: "Xinyi Zhang", from: "MSc, NUS", to: "CUHK, Shenzhen", role: "PhD in Management" },

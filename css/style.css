@@ -520,6 +520,8 @@ input { font: inherit; color: inherit; }
 .place__who, .place__to > span:last-child { display: grid; gap: 4px; }
 .place b { font-family: var(--serif); font-weight: 340; font-size: clamp(1.15rem, 1.7vw, 1.4rem); line-height: 1.2; letter-spacing: -.012em; }
 .place__who > span, .place__to > span:last-child > span { color: var(--muted); font-size: .94rem; line-height: 1.4; }
+.place__who a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: rgba(var(--rgb-text), .3); text-underline-offset: 4px; transition: color .25s, text-decoration-color .25s; }
+.place__who a:hover, .place__who a:focus-visible { color: var(--accent); text-decoration-color: currentColor; }
 .place__to { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 14px; align-items: start; }
 .place__to svg { width: 18px; height: 18px; margin-top: .36em; color: var(--accent); }
 .places + .h3 { margin-top: clamp(44px, 6vw, 72px); }

@@ -209,7 +209,9 @@
       return list.map(function (x, i) {
         return '<li class="place" data-reveal style="--d:' + (i % 3) + '">' +
         '<span class="place__year">' + esc(x.year) + "</span>" +
-        '<span class="place__who"><b>' + esc(x.name) + "</b><span>" + esc(x.from) + "</span></span>" +
+        '<span class="place__who"><b>' +
+        (x.url ? '<a href="' + esc(x.url) + '" ' + EXT + ">" + esc(x.name) + "</a>" : esc(x.name)) +   // optional link to their page
+        "</b><span>" + esc(x.from) + "</span></span>" +
         '<span class="place__to"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
         '<span class="sr">' + verb + ' </span><span><b>' + esc(x.to) + "</b><span>" + esc(x.role) + "</span></span></span></li>";
       }).join("");
