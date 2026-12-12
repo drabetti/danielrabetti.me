@@ -77,7 +77,7 @@
         year: 2023, journal: "Journal of Accounting & Economics",
         title: "Tax-Loss Harvesting with Cryptocurrencies",
         coauthors: "Lin William Cong, Wayne Landsman, and Edward Maydew",
-        notes: ["Presented at the 2022 JAE Conference"],
+        notes: ["Presented at the 2022 JAE Conference", "Featured in The Tax Adviser (AICPA)"],
         url: "https://www.sciencedirect.com/science/article/pii/S0165410123000319",
       },
       {
@@ -203,6 +203,8 @@
       { outlet: "Financial Advisor Magazine", title: "Can Prediction Markets Beat Wall Street Analysts? The Evidence Says Yes", url: "https://www.fa-mag.com/news/can-prediction-markets-beat-wall-street-analysts--the-evidence-says-yes-and-by-a-lot-87889.html" },
       { outlet: "U.S. House Financial Services Committee", kind: "Testimony", title: "Tokenization and the Future of Securities: Blockchain Association testimony cites Tokenized Stocks", url: "https://docs.house.gov/meetings/BA/BA00/20260325/119103/HHRG-119-BA00-Wstate-MersingerS-20260325.pdf" },
       { outlet: "The Chosun Ilbo", kind: "Korean", title: "Gold coins grow fast as gold prices rise: “More convenient than ETFs, and traded 24 hours a day” (on Tokenized Gold)", url: "https://www.chosun.com/economy/economy_general/2026/01/07/CG57U6MYXRCRBEPXTBV46TMTI4/" },
+      { outlet: "Accounting and Business (ACCA)", title: "Cryptocurrency challenges for accountants", url: "https://abmagazine.accaglobal.com/global/articles/2025/oct/business/cryptocurrency-challenges-for-accountants.html" },
+      { outlet: "The Tax Adviser (AICPA)", title: "Academic research sheds light on important tax matters (on Tax-Loss Harvesting with Cryptocurrencies)", url: "https://www.thetaxadviser.com/issues/2024/aug/academic-research-sheds-light-on-important-tax-matters/" },
       { outlet: "The Straits Times", kind: "Opinion", title: "The Visa story is not about layoffs but about two revolutions", url: "https://www.straitstimes.com/opinion/the-visa-story-is-not-about-layoffs-but-about-two-revolutions" },
       { outlet: "Financial Times", title: "An anatomy of crypto-enabled cyber crime", url: "https://www.ft.com/content/52ba7c98-e7c2-4420-960b-6cb540138079" },
       { outlet: "Harvard Working Knowledge", title: "Crypto Is Growing Up. Are Companies Ready?", url: "https://www.library.hbs.edu/working-knowledge/crypto-is-growing-up-are-companies-ready" },
@@ -236,6 +238,7 @@
     ],
 
     chinese: [
+      { title: "2025金融研究协会亚太会议成功举办", url: "https://news.qq.com/rain/a/20251215A02FZZ00" },
       { title: "MS最新论文 | 从诈骗到跑路：剖析层出不穷的加密货币网络犯罪", url: "https://mp.weixin.qq.com/s/GU2X_whXflpD4kjmq8XC1A" },
       { title: "块链取证：揭示加密货币的黑暗面", url: "https://mp.weixin.qq.com/s/4w2KzhZ6EJEZLS7RsTRJcQ" },
     ],
@@ -243,6 +246,8 @@
     // [name, url]  (url may be null)
     coverage: [
       // added December 2026
+      ["TaxProf Blog", "https://taxprofblog.aals.org/2022/04/28/tax-loss-harvesting-with-cryptocurrencies/"],
+      ["Wealth Strategies Journal", "https://wealthstrategiesjournal.com/2022/05/03/lin-william-cong-wayne-r-landsman-edward-l-mayday-daniel-rabetti-tax-loss-harvesting-with-cryptocurrencies-february-17-2022/"],
       ["Financial Advisor Magazine", "https://www.fa-mag.com/news/can-prediction-markets-beat-wall-street-analysts--the-evidence-says-yes-88330.html"],
       ["Bob Pisani", "https://bobpisani.substack.com/p/wisdom-of-the-crowds-prediction-markets"],
       ["Larry Swedroe", "https://larryswedroe.substack.com/p/my-new-financial-advisor-article"],
@@ -537,6 +542,10 @@
         title: "Code-Washing: Evidence from Open-Source Blockchain Startups",
         coauthors: "Ofir Gefen, Yannan Sun, and Che Zhang",
         awards: ["Best Corporate Finance Paper, SFS Cavalcade", "Best Conference Paper, China Tech-Fin Research Conference"],
+        featured: [
+          // the school's own Tencent News post (15 Dec 2025); pbcsf.tsinghua.edu.cn/info/1154/10121.htm does not load outside China
+          ["Tsinghua PBC School of Finance (in Chinese)", "https://news.qq.com/rain/a/20251215A02FZZ00"],
+        ],
         url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5068292",
       },
       {
