@@ -195,6 +195,8 @@
     press: [
       { outlet: "Yahoo Finance", title: "Companies Beat Earnings 75.9% of the Time. Analysts Predicted 43.9%. Betting Against Them Would Have Won", url: "https://finance.yahoo.com/markets/stocks/articles/companies-beat-earnings-75-9-221857773.html" },
       { outlet: "Financial Times", title: "Bitcoin is great (for systemic theft of aid money)", url: "https://www.ft.com/content/38d95298-8b9b-486a-96d3-0c6616972abb" },
+      // The Straits Times, 17 Oct 2026, Opinion pB2-B3 (byline Daniel Rabetti); linked to the NUS News copy of the print page
+      { outlet: "The Straits Times", kind: "Opinion", title: "You can transfer money in seconds, so why do some house purchases still require paper?", url: "https://news.nus.edu.sg/you-can-transfer-money-in-seconds-so-why-do-some-house-purchases-still-require-paper/" },
       // added December 2026; each one checked against its own page
       { outlet: "Jackson Hole Economic Policy Symposium", kind: "Cited", title: "Darrell Duffie, “Tokenized Finance and The Perimeter of Central Banking”, cites Digital Safe Havens: The Economics of Tokenized Treasuries", url: "https://www.kansascityfed.org/documents/18556/duffie.pdf" },
       { outlet: "24/7 Wall St.", title: "Polymarket Bettors Called Earnings Right 78.5% of the Time. Wall Street Analysts Managed 43.7%", url: "https://247wallst.com/personal-finance/2026/09/21/polymarket-bettors-called-earnings-right-78-5-of-the-time-wall-street-analysts-managed-43-7/" },

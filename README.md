@@ -74,6 +74,11 @@ git push
 
 ## Blog
 
+**Archived for now (12 December 2026, at the author's request):** no page links to the blog any more. The links are
+HTML comments marked "ARCHIVED" in `index.html` (top menu, phone menu, opening-screen button), `library/index.html`
+and `alerts/index.html` (top bar and footer); the blog pages themselves stay in `blog/` and still open from a direct
+link. To bring the blog back, turn those comments back into links (and renumber the phone menu: Ledger Lines is 01).
+
 The amber "Ledger Lines" button on the opening screen leads to `blog/`. That page and the "All articles" list under
 every article are drawn from one list, `blog/posts.js`, newest first.
 
