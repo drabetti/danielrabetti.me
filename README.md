@@ -138,6 +138,15 @@ no upkeep: it follows the search and the filters, a column picks that year in th
 gives the counts as a table. It starts in 2013 (`CHART_FROM` in `library.js`). Its column colour is set at the top of the `.libchart` rules in `library/library.css`
 (one teal per theme, each checked for contrast against its background).
 
+The "DeFi Network" beside the title (December 2026) is the co-author network of the published papers, drawn by
+`library/network.js` from the same `papers.js`, so it needs no upkeep. Each author is a node; two authors are linked
+when they wrote a paper together. Colour is the field of most of an author's papers; size is the number of
+co-authors, papers, or "bridging" (betweenness centrality, scaled so the top author scores 100). The layout is a
+small force simulation in that file (no library). Selecting an author lists their papers (the two scripts talk
+through the `library:drawn` and `library:author` events), and authors outside the current filters are dimmed. The
+corner button opens it full screen, with zoom, a ranking, the picked author's papers and a table. Names are taken
+as the journals spell them, so one person under two spellings shows as two nodes.
+
 The "Top 20 authors" chart is RETIRED FOR NOW (December 2026): its block sits in `<template id="archivedCharts">`
 at the end of `library/index.html`, and the comment there says how to bring it back. When it is on the page it
 sits under the year chart (published papers only), is drawn the same way and needs no upkeep. Its

@@ -194,3 +194,106 @@
   .libchart__pick { flex: 1 1 100%; display: grid; grid-template-columns: 4.8rem minmax(0, 1fr); }
   .libchart__pick select { width: 100%; max-width: none; }
 }
+
+/* ---- the head: the title on the left, the DeFi Network on the right ---------- */
+.lib__head > .lib__stats { margin-top: clamp(26px, 4vw, 40px); }
+@media (min-width: 1020px) {
+  .lib__head { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); column-gap: clamp(28px, 3.6vw, 52px); align-items: stretch; }
+  .lib__head > .lib__stats { grid-column: 1 / -1; }
+}
+
+/* ---- the DeFi Network (network.js) -------------------------------------------
+   Node colours are the field: the first three slots of the chart palette, the only
+   three that pass the colour checks for every pair (CVD and normal vision) in both
+   themes. In the light theme orange and aqua sit below 3:1 on the panel, so the names
+   are written beside the nodes and the full-screen view has a table. */
+.libnet {
+  --net-acc: #338ced; --net-fin: #e76624; --net-mgt: #00a888; --net-surface: #0f1218;
+  display: flex; flex-direction: column; height: clamp(360px, 92vw, 460px); margin-top: 30px;
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-2); overflow: hidden;
+}
+:root[data-theme="light"] .libnet { --net-acc: #257de0; --net-fin: #f47230; --net-mgt: #00b894; --net-surface: #faf6ee; }
+@media (min-width: 1020px) { .libnet { height: auto; min-height: 390px; margin-top: 0; } }
+.libnet__bar { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 14px 14px 0 18px; }
+.libnet__title { font-family: var(--serif); font-weight: 340; font-size: 1.4rem; line-height: 1.1; letter-spacing: -.01em; }
+.libnet__title em { font-style: italic; color: var(--teal); }
+.libnet__sub { margin-top: 5px; font-family: var(--mono); font-size: .6rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.libnet__open { flex: none; width: 34px; height: 34px; }
+.libnet__open svg { width: 15px; height: 15px; }
+.libnet__open .ico-close, .libnet.is-full .libnet__open .ico-open { display: none; }
+.libnet.is-full .libnet__open .ico-close { display: block; }
+.libnet__body { flex: 1; display: flex; min-height: 0; }
+.libnet__stage { position: relative; flex: 1; min-width: 0; min-height: 220px; }
+.libnet__stage canvas { position: absolute; inset: 0; display: block; touch-action: pan-y; }
+.libnet__tip {
+  position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none; transform: translate(-50%, -100%);
+  padding: 6px 10px; border-radius: 9px; background: var(--text); color: var(--bg);
+  font-size: .78rem; line-height: 1.35; text-align: center; white-space: nowrap;
+}
+.libnet__tip[hidden] { display: none; }
+.libnet__tip b { display: block; font-weight: 600; }
+.libnet__tip span { display: block; opacity: .75; font-variant-numeric: tabular-nums; }
+.libnet__zoom, .libnet__side { display: none; }
+.libnet__foot { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; padding: 2px 18px 13px; font-size: .78rem; line-height: 1.45; color: var(--muted); }
+.libnet__key { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.libnet__key li { display: inline-flex; align-items: center; gap: 6px; }
+.libnet__key i { width: 9px; height: 9px; border-radius: 50%; }
+.k-acc { background: var(--net-acc); }
+.k-fin { background: var(--net-fin); }
+.k-mgt { background: var(--net-mgt); }
+.libnet__pick b { font-weight: 600; color: var(--text); }
+.libnet__go { color: var(--teal); white-space: nowrap; }
+.libnet__go:hover { text-decoration: underline; text-underline-offset: 3px; }
+.libnet__clear { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.libnet__clear:hover { color: var(--text); }
+
+/* full screen: zoom, the measure, the ranking and the picked author */
+html.net-open { overflow: hidden; }
+.libnet.is-full {
+  --net-surface: #0a0c10;
+  position: fixed; inset: 0; z-index: 200; height: auto; min-height: 0; margin: 0;
+  border: 0; border-radius: 0; background: var(--bg);
+}
+:root[data-theme="light"] .libnet.is-full { --net-surface: #f3eee4; }
+.libnet.is-full .libnet__bar { padding: 16px clamp(16px, 3vw, 32px) 10px; border-bottom: 1px solid var(--line); }
+.libnet.is-full .libnet__title { font-size: 1.8rem; }
+.libnet.is-full .libnet__open { width: 40px; height: 40px; }
+.libnet.is-full .libnet__stage canvas { touch-action: none; }
+.libnet.is-full .libnet__zoom { display: flex; position: absolute; left: 14px; bottom: 14px; gap: 6px; }
+.libnet__zoom button { min-width: 36px; height: 36px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--bg-2); font-size: .92rem; transition: background-color .3s, color .3s; }
+.libnet__zoom button:hover { background: var(--text); color: var(--bg); }
+.libnet.is-full .libnet__side { display: block; flex: 0 0 min(390px, 36vw); overflow: auto; padding: 14px clamp(16px, 2.4vw, 28px) 28px; border-left: 1px solid var(--line); }
+.libnet.is-full .libnet__foot { padding: 10px clamp(16px, 3vw, 32px) 14px; border-top: 1px solid var(--line); }
+.libnet__group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.libnet__label { font-family: var(--mono); font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+.libnet__side section { margin-top: 20px; }
+.libnet__h { font-family: var(--mono); font-weight: 500; font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--teal); }
+.libnet__rank { display: grid; gap: 1px; margin-top: 8px; }
+.libnet__rank button { display: grid; grid-template-columns: 1.4rem 9px minmax(0, 1fr) auto; align-items: center; gap: 10px; width: 100%; padding: 5px 8px; border-radius: 8px; text-align: left; font-size: .9rem; line-height: 1.35; transition: background-color .2s; }
+.libnet__rank button:hover, .libnet__rank button:focus-visible, .libnet__rank button[aria-pressed="true"] { background: rgba(var(--rgb-text), .07); }
+.libnet__rank button[aria-pressed="true"] .libnet__nm { font-weight: 600; }
+.libnet__rank i { width: 9px; height: 9px; border-radius: 50%; }
+.libnet__pos { font-family: var(--mono); font-size: .64rem; text-align: right; color: var(--faint); font-variant-numeric: tabular-nums; }
+.libnet__nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.libnet__v { font-weight: 600; font-variant-numeric: tabular-nums; }
+.libnet__card { padding: 16px; border: 1px solid var(--line-2); border-radius: 14px; background: var(--bg-2); }
+.libnet__card h3 { font-family: var(--serif); font-weight: 360; font-size: 1.3rem; line-height: 1.15; letter-spacing: -.01em; }
+.libnet__nums { margin-top: 4px; font-size: .82rem; color: var(--muted); }
+.libnet__papers { display: grid; gap: 9px; margin-top: 12px; font-size: .86rem; line-height: 1.35; }
+.libnet__papers a { transition: color .3s; }
+.libnet__papers a:hover, .libnet__papers a:focus-visible { color: var(--teal); }
+.libnet__papers span { display: block; margin-top: 2px; font-family: var(--mono); font-size: .62rem; letter-spacing: .08em; color: var(--faint); }
+.libnet__card > .libnet__label { margin-top: 14px; }
+.libnet__chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.libnet__chips button { padding: 3px 10px; border: 1px solid var(--line-2); border-radius: 999px; font-size: .78rem; color: var(--muted); transition: color .3s, border-color .3s; }
+.libnet__chips button:hover, .libnet__chips button:focus-visible { color: var(--text); border-color: var(--text); }
+.libnet__acts2 { display: flex; align-items: center; gap: 14px; margin-top: 14px; }
+.libnet__side .libchart__more { margin-top: 20px; overflow-x: auto; }
+.libnet__side .libchart__more th, .libnet__side .libchart__more td { padding-right: 12px; font-size: .8rem; }
+.libnet__side .libchart__more th:nth-child(n + 3), .libnet__side .libchart__more td:nth-child(n + 3) { text-align: right; }
+.libnet__note { margin-top: 18px; font-size: .78rem; line-height: 1.55; color: var(--faint); }
+@media (max-width: 760px) {
+  .libnet.is-full .libnet__body { flex-direction: column; }
+  .libnet.is-full .libnet__side { flex: 0 0 44%; border-left: 0; border-top: 1px solid var(--line); }
+  .libnet.is-full .libnet__title { font-size: 1.4rem; }
+}

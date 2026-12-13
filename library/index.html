@@ -31,7 +31,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <!-- The ?v= number makes browsers fetch the new file: raise it whenever that file changes. -->
   <link rel="stylesheet" href="../css/style.css?v=31">
-  <link rel="stylesheet" href="library.css?v=5">
+  <link rel="stylesheet" href="library.css?v=6">
 </head>
 
 <body>
@@ -63,14 +63,50 @@
 
   <main class="wrap lib" id="main">
     <header class="lib__head">
-      <p class="eyebrow">Daniel Rabetti</p>
-      <h1><em>DeFi</em> Library</h1>
-      <p class="lib__lede">Published research on blockchain, cryptocurrencies, stablecoins, tokenized assets, decentralized finance and crypto-related cybercrime, from the leading accounting, finance and management journals. NBER and SSRN working papers are listed apart.</p>
-      <p class="alerts-line"><button type="button" class="btn btn--sm btn--line" data-alerts-open="library">Email me new papers</button></p>
-      <div class="seg lib__view" role="group" aria-label="Choose a list">
-        <button type="button" data-view="pub" aria-pressed="true">Published papers <b></b></button>
-        <button type="button" data-view="wp" aria-pressed="false">Working papers <b></b></button>
+      <div class="lib__intro">
+        <p class="eyebrow">Daniel Rabetti</p>
+        <h1><em>DeFi</em> Library</h1>
+        <p class="lib__lede">Published research on blockchain, cryptocurrencies, stablecoins, tokenized assets, decentralized finance and crypto-related cybercrime, from the leading accounting, finance and management journals. NBER and SSRN working papers are listed apart.</p>
+        <p class="alerts-line"><button type="button" class="btn btn--sm btn--line" data-alerts-open="library">Email me new papers</button></p>
+        <div class="seg lib__view" role="group" aria-label="Choose a list">
+          <button type="button" data-view="pub" aria-pressed="true">Published papers <b></b></button>
+          <button type="button" data-view="wp" aria-pressed="false">Working papers <b></b></button>
+        </div>
       </div>
+
+      <!-- The DeFi Network: who writes with whom in the published papers (drawn by network.js).
+           The button opens it full screen, with zoom, a ranking and a table. -->
+      <figure class="libnet" id="libNet" aria-labelledby="netTitle">
+        <div class="libnet__bar">
+          <div>
+            <h2 class="libnet__title" id="netTitle"><em>DeFi</em> Network</h2>
+            <p class="libnet__sub" id="netSub">Co-authors in the published papers</p>
+          </div>
+          <button type="button" class="iconbtn libnet__open" id="netOpen" aria-expanded="false" aria-label="Open the network full screen">
+            <svg class="ico-open" viewBox="0 0 20 20" aria-hidden="true"><path d="M12 3h5v5M8 17H3v-5M17 3l-5.5 5.5M3 17l5.5-5.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg class="ico-close" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <div class="libnet__body">
+          <div class="libnet__stage" id="netStage">
+            <canvas id="netCanvas" role="img" aria-label="Co-author network of the published papers"></canvas>
+            <div class="libnet__tip" id="netTip" hidden></div>
+            <div class="libnet__zoom" role="group" aria-label="Zoom">
+              <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+              <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
+              <button type="button" data-zoom="fit">Fit</button>
+            </div>
+          </div>
+          <div class="libnet__side" id="netSide"></div>
+        </div>
+        <figcaption class="libnet__foot">
+          <ul class="libnet__key" aria-label="Colour shows the field">
+            <li><i class="k-acc"></i>Accounting</li><li><i class="k-fin"></i>Finance</li><li><i class="k-mgt"></i>Management</li>
+          </ul>
+          <p class="libnet__pick" id="netPick" aria-live="polite"></p>
+        </figcaption>
+      </figure>
+
       <ul class="lib__stats">
         <li><b id="sPapers">–</b><span id="sPapersL">Published papers</span></li>
         <li><b id="sJournals">–</b><span id="sJournalsL">Journals</span></li>
@@ -162,7 +198,8 @@
 
   <script src="papers.js?v=5"></script>
   <script src="working.js?v=3"></script>
-  <script src="library.js?v=7"></script>
+  <script src="library.js?v=8"></script>
+  <script src="network.js?v=1"></script>
   <script src="../js/alerts.js?v=1" data-list="library" data-popup></script>
 </body>
 </html>

@@ -146,6 +146,21 @@
         '<p class="lp__tags">' + tags + "</p></div>" +
         '<span class="lp__cites">' + (p.c ? "<b>" + nice(p.c) + "</b> " + (p.c === 1 ? "citation" : "citations") : "") + "</span></li>";
     }).join("") || '<li class="lp lp--none">No paper matches. Try fewer words or clear the filters.</li>';
+    publish();
+  }
+
+  /* Tell the DeFi Network (network.js) what the list shows: the published papers that match the
+     search and the filters other than the author, and the author picked. */
+  function publish() {
+    var info = { kind: S.kind, author: state.author, match: null };
+    if (S.kind === "pub") {
+      var saved = state.author;
+      state.author = "";
+      info.match = papers.filter(matches).map(function (p) { return p.n; });
+      state.author = saved;
+    }
+    window.LIB_NOW = info;
+    try { doc.dispatchEvent(new CustomEvent("library:drawn", { detail: info })); } catch (e) { /* an old browser: the network stays as it is */ }
   }
 
   // the numbers under the title belong to the list on screen
@@ -190,6 +205,16 @@
   search.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(function () { state.q = search.value.trim(); draw(); }, 120); });
   $("#libSort").addEventListener("change", function (ev) { state.sort = ev.target.value; draw(); });
   $("#libReset").addEventListener("click", function () { state.q = state.field = state.journal = state.topic = state.author = ""; state.year = 0; search.value = ""; draw(); });
+
+  // an author picked on the DeFi Network: list their published papers. When the search and
+  // filters would hide all of them, they are cleared.
+  doc.addEventListener("library:author", function (ev) {
+    var name = (ev.detail && ev.detail.name) || "";
+    if (name && S.kind !== "pub") show("pub");
+    state.author = name;
+    if (name && !papers.some(matches)) { state.q = state.field = state.journal = state.topic = ""; state.year = 0; search.value = ""; }
+    draw();
+  });
 
   /* ---- papers per year ----------------------------------------------------
      One column per year for the papers that match the search and the filters.
