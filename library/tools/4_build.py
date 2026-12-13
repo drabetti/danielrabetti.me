@@ -29,6 +29,7 @@ JOURNALS = [
     ("RAST", "Review of Accounting Studies", "Accounting"),
     ("TAR", "The Accounting Review", "Accounting"),
     ("CAR", "Contemporary Accounting Research", "Accounting"),
+    ("AOS", "Accounting, Organizations and Society", "Accounting"),
     ("JF", "The Journal of Finance", "Finance"),
     ("JFE", "Journal of Financial Economics", "Finance"),
     ("RFS", "The Review of Financial Studies", "Finance"),
@@ -183,7 +184,7 @@ for d in keep:
     topics = cur.get("topics", {}).get(d)
     if topics is None:
         topics = [k for k, rx in RULES if rx.search(text)]
-        if c["j"] in ("JAE", "JAR", "RAST", "TAR", "CAR") and "acct" not in topics:
+        if c["j"] in ("JAE", "JAR", "RAST", "TAR", "CAR", "AOS") and "acct" not in topics:
             topics.append("acct")
         order = [k for k, _ in TOPICS]
         topics = sorted(set(topics), key=order.index)

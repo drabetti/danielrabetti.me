@@ -22,6 +22,7 @@ JOURNALS = [
     ("RAST", "Review of Accounting Studies", "1380-6653", "Accounting"),
     ("TAR", "The Accounting Review", "0001-4826", "Accounting"),
     ("CAR", "Contemporary Accounting Research", "0823-9150", "Accounting"),
+    ("AOS", "Accounting, Organizations and Society", "0361-3682", "Accounting"),
     ("JF", "The Journal of Finance", "0022-1082", "Finance"),
     ("JFE", "Journal of Financial Economics", "0304-405X", "Finance"),
     ("RFS", "The Review of Financial Studies", "0893-9454", "Finance"),

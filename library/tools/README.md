@@ -69,10 +69,17 @@ cited 25 times or more, 1,453 10 times or more, 2,484 5 times or more, and 286 o
 
 - OpenAlex gives only a few dozen free requests a day without a key. A free key (set it in the environment
   variable `OPENALEX_API_KEY`) lifts that.
-- Elsevier journals (JFE, JAE) do not publish abstracts to Crossref, and OpenAlex holds only some of them, so a
+- Elsevier journals (JFE, JAE, AOS) do not publish abstracts to Crossref, and OpenAlex holds only some of them, so a
   paper in those journals that does not name its subject in the title can be missed. Add it with `include`.
 - To add a journal, add its code, name, ISSN and field to the `JOURNALS` lists in steps 1, 2 and 4 (and its code
   to the print order at the end of step 3), then name it in the "About this library" note of `library/index.html`.
-- The journals: JAE, JAR, RAST, TAR, CAR; JF, JFE, RFS, JFQA, RF; MS and JIBS (added December 2026). Few JIBS
-  records carry an abstract in Crossref or OpenAlex, so its candidates were also checked with an OpenAlex
-  full-text search (`fulltext.search`) and read by title.
+- The rule for journals (set by the author, 14 December 2026): the accounting and finance journals of the
+  Financial Times FT50 list (https://www.ft.com/ft50-journals, revised April 2026), plus Management Science and the
+  Journal of International Business Studies. That gives JAE, JAR, RAST, TAR, CAR, AOS; JF, JFE, RFS, JFQA, RF; MS
+  and JIBS (JIBS added December 2026). Few JIBS records carry an abstract in Crossref or OpenAlex, so its
+  candidates were also checked with an OpenAlex full-text search (`fulltext.search`) and read by title.
+- AOS (Accounting, Organizations and Society, added 14 December 2026): Crossref holds no AOS abstract (0 of 1,285
+  articles since 2000), so no title matched a term. Its candidates were found with ScienceDirect's own search of
+  title, abstract and keywords (the `tak` field, all the step-1 terms, run in a browser), which returned one paper,
+  Matringe and Power (2024), added with `include`. Step 1 had not yet asked OpenAlex about AOS (the keyless daily
+  credits had run out), so `AOS.json` comes on the next full run; read its candidates then.

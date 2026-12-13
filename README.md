@@ -122,8 +122,8 @@ add the block to `posts.js`, draw the share picture, and raise the `?v=` numbers
 ## DeFi Library
 
 The teal "DeFi Library" button on the opening screen leads to `library/`: a searchable list of published papers on
-blockchain, crypto assets, digital money and DeFi in twelve accounting, finance and
-management journals, with filters by field, journal and topic.
+blockchain, crypto assets, digital money and DeFi in thirteen journals (the accounting and finance journals of the
+FT50 list, plus Management Science and JIBS), with filters by field, journal and topic.
 
 The list is `library/papers.js`. It is not edited by hand: it is built from Crossref and OpenAlex records by the
 scripts in `library/tools/`, and the hand review (which candidates to drop, which to add, each paper's topics)

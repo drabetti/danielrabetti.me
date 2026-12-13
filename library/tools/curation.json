@@ -1,7 +1,8 @@
 {
   "note": "The library's hand review. 'exclude' lists candidates that matched a search term but are not about DeFi, blockchain, crypto assets or digital money. Prediction-market papers belong only when they concern crypto or blockchain (a venue such as Polymarket or Augur, or a blockchain design); the other prediction-market and information-market papers are excluded, and so are sports and horse-race betting papers. 'include' adds papers the search terms miss. 'topics' sets each paper's topics by hand; a paper not listed there gets its topics from keyword rules. 'authors' corrects names as the publisher's record gives them.",
   "include": [
-    "10.1016/j.jfineco.2025.104050"
+    "10.1016/j.jfineco.2025.104050",
+    "10.1016/j.aos.2023.101514"
   ],
   "authors": {
     "Will Cong": "Lin William Cong",
@@ -79,6 +80,7 @@
     "10.1057/jibs.2011.2"
   ],
   "topics": {
+    "10.1016/j.aos.2023.101514": ["acct", "chain"],
     "10.1016/j.jacceco.2026.101911": ["acct", "defi"],
     "10.1016/j.jacceco.2026.101925": ["acct", "defi"],
     "10.1016/j.jacceco.2023.101612": ["acct", "markets"],
