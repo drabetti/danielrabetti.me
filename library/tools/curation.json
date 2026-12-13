@@ -1,5 +1,5 @@
 {
-  "note": "The library's hand review. 'exclude' lists candidates that matched a search term but are not about DeFi, blockchain, crypto assets or digital money. Prediction-market papers belong only when they concern crypto or blockchain (a venue such as Polymarket or Augur, or a blockchain design); the other prediction-market and information-market papers are excluded, and so are sports and horse-race betting papers. 'include' adds papers the search terms miss. 'topics' sets each paper's topics by hand; a paper not listed there gets its topics from keyword rules. 'authors' corrects names as the publisher's record gives them.",
+  "note": "The library's hand review. 'exclude' lists candidates that matched a search term but are not about DeFi, blockchain, crypto assets or digital money. Prediction-market papers belong only when they concern crypto or blockchain (a venue such as Polymarket or Augur, or a blockchain design); the other prediction-market and information-market papers are excluded, and so are sports and horse-race betting papers. 'include' adds papers the search terms miss. 'topics' sets each paper's topics by hand; a paper not listed there gets its topics from keyword rules. 'fields' sets the field of an author who has stated it (Daniel Rabetti: Accounting, his word, 14 Dec 2026); it overrides the DeFi Network's rule that an author's field is that of most of the author's papers. 'authors' corrects names as the publisher's record gives them.",
   "include": [
     "10.1016/j.jfineco.2025.104050",
     "10.1016/j.aos.2023.101514"
@@ -10,6 +10,9 @@
     "Brett H. Falk": "Brett Hemenway Falk",
     "Maureen O’Hara": "Maureen O'Hara",
     "Christine Parlour": "Christine A. Parlour"
+  },
+  "fields": {
+    "Daniel Rabetti": "Accounting"
   },
   "exclude": [
     "10.1111/1475-679x.12604",

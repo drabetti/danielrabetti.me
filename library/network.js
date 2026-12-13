@@ -4,7 +4,8 @@
 
    Each author is a node; two authors are linked when they wrote a paper together,
    and the line is thicker for each further paper. A node's colour is the field of
-   most of the author's papers (a tie goes to the field with more citations). Its
+   most of the author's papers (a tie goes to the field with more citations), unless
+   the author has stated a field (LIBRARY.fields, set in curation.json). Its
    size shows the measure picked: co-authors (the number of distinct co-authors),
    papers, or bridging (betweenness centrality: how often the author lies on the
    shortest path between two other authors, scaled so the top author scores 100).
@@ -60,7 +61,8 @@
   nodes.forEach(function (n) {
     var f = 0;
     for (var k = 1; k < 3; k++) if (n.fn[k] > n.fn[f] || (n.fn[k] === n.fn[f] && n.fc[k] > n.fc[f])) f = k;
-    n.field = f;
+    var own = (L.fields || {})[n.name];
+    n.field = own && FIELDS.indexOf(own) >= 0 ? FIELDS.indexOf(own) : f;
     n.deg = n.nb.length;
     n.np = n.papers.length;
   });
@@ -554,7 +556,7 @@
         return "<tr><td>" + esc(n.name) + "</td><td>" + esc(FIELDS[n.field]) + "</td><td>" + n.np + "</td><td>" + n.deg + "</td><td>" + Math.round(n.btw) + "</td></tr>";
       }).join("") + "</tbody></table></details>";
     html += '<p class="libnet__note">Two authors are linked when they wrote a paper together in the library’s ' + nice(L.papers.length) + " published papers; a thicker line means more papers together. " +
-      "Colour shows the field of most of an author’s papers. Bridging is betweenness centrality: how often an author lies on the shortest path between two other authors, scaled so that the top author scores 100. " +
+      "Colour shows the field of most of an author’s papers, or the field an author has stated. Bridging is betweenness centrality: how often an author lies on the shortest path between two other authors, scaled so that the top author scores 100. " +
       "Names are matched as they appear in the journals’ records, so the same person under two spellings counts twice.</p>";
     side.innerHTML = html;
   }

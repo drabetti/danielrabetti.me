@@ -201,6 +201,8 @@ doc = {
     "journals": [{"code": c, "name": n, "field": f} for c, n, f in JOURNALS],
     # a topic with no paper is left out, so the page shows no empty filter
     "topics": [{"id": k, "name": n} for k, n in TOPICS if any(k in p["k"] for p in papers)],
+    # fields that authors have stated; network.js uses them in place of the majority rule
+    "fields": {a: f for a, f in cur.get("fields", {}).items() if any(a in p["a"] for p in papers)},
     "papers": papers,
 }
 head = ("/* ==========================================================================\n"
@@ -214,6 +216,7 @@ with open(OUT, "w", encoding="utf-8", newline="\n") as fh:
     fh.write('  "updated": %s,\n' % json.dumps(doc["updated"]))
     fh.write('  "journals": %s,\n' % json.dumps(doc["journals"], ensure_ascii=False))
     fh.write('  "topics": %s,\n' % json.dumps(doc["topics"], ensure_ascii=False))
+    fh.write('  "fields": %s,\n' % json.dumps(doc["fields"], ensure_ascii=False))
     fh.write('  "papers": [\n')
     fh.write(",\n".join("    " + json.dumps(p, ensure_ascii=False) for p in papers))
     fh.write("\n  ]\n};\n")

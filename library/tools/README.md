@@ -26,6 +26,9 @@ python 4_build.py           WORK/crossref WORK/openalex WORK ../papers.js --prin
 - `topics`: the topics of each paper, set by hand. A paper without an entry gets topics from keyword rules, and
   step 4 prints its DOI so that it can be set.
 - `authors`: corrections to names as the publisher's record gives them.
+- `fields`: the field of an author who has stated it (Daniel Rabetti: Accounting, 14 Dec 2026). The DeFi
+  Network otherwise colours an author by the field of most of the author's papers; step 4 copies this map
+  into `papers.js` as `fields`.
 
 After a rebuild, raise the `?v=` number of `papers.js` in `library/index.html`.
 
