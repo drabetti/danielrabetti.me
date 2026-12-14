@@ -1,5 +1,6 @@
 /* ==========================================================================
-   DeFi Library: search, filters, charts and list, drawn from papers.js and working.js.
+   DeFi Library: search, filters, charts and list, drawn from papers.js and working.js
+   (online only as encrypted copies, which lock.js opens with the password before it starts this file).
    ========================================================================== */
 (function () {
   "use strict";

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" class="is-locked">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -31,7 +31,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <!-- The ?v= number makes browsers fetch the new file: raise it whenever that file changes. -->
   <link rel="stylesheet" href="../css/style.css?v=31">
-  <link rel="stylesheet" href="library.css?v=6">
+  <link rel="stylesheet" href="library.css?v=7">
 </head>
 
 <body>
@@ -62,6 +62,23 @@
   </header>
 
   <main class="wrap lib" id="main">
+    <!-- The password screen (lock.js). Everything else on the page stays hidden until the lists open. -->
+    <section class="liblock" id="libLock" aria-labelledby="lockTitle">
+      <p class="eyebrow">Daniel Rabetti</p>
+      <h1 id="lockTitle"><em>DeFi</em> Library</h1>
+      <p class="lib__lede">Please enter the password to open the library.</p>
+      <form class="liblock__form" id="lockForm">
+        <label class="lib__search">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="6.6" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.2 7V5.2a2.8 2.8 0 0 1 5.6 0V7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          <span class="sr">Password</span>
+          <input id="lockPass" type="password" placeholder="Password" autocomplete="current-password" autocapitalize="off" spellcheck="false">
+        </label>
+        <button type="submit" class="btn btn--teal" id="lockGo">Open</button>
+      </form>
+      <p class="liblock__msg" id="lockMsg" role="status"></p>
+      <noscript><p>The library needs JavaScript to open.</p></noscript>
+    </section>
+
     <header class="lib__head">
       <div class="lib__intro">
         <p class="eyebrow">Daniel Rabetti</p>
@@ -196,10 +213,8 @@
     </div>
   </footer>
 
-  <script src="papers.js?v=7"></script>
-  <script src="working.js?v=3"></script>
-  <script src="library.js?v=8"></script>
-  <script src="network.js?v=2"></script>
-  <script src="../js/alerts.js?v=1" data-list="library" data-popup></script>
+  <!-- lock.js opens the encrypted lists with the password, then starts library.js, network.js and
+       alerts.js; their ?v= numbers are in SCRIPTS at the top of that file. -->
+  <script src="lock.js?v=1"></script>
 </body>
 </html>

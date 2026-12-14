@@ -1,0 +1,7 @@
+# The DeFi Library is behind a password: its plain data stays on this computer, and only the
+# encrypted copies (*.enc.json, written by library/tools/8_lock.py) are published.
+/library/papers.js
+/library/working.js
+/library/tools/curation.json
+/library/tools/curation_wp.json
+__pycache__/

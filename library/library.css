@@ -34,6 +34,20 @@
 .lib__stats b { display: block; font-family: var(--serif); font-weight: 340; font-size: clamp(1.7rem, 3.2vw, 2.5rem); line-height: 1.05; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 .lib__stats span { font-family: var(--mono); font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 
+/* the password screen (lock.js): while the page is locked, nothing else of it shows */
+.is-locked .lib > :not(.liblock) { display: none; }
+.liblock { min-height: min(62vh, 560px); }
+.liblock h1 {
+  margin: 14px 0 18px;
+  font-family: var(--serif); font-weight: 300;
+  font-size: clamp(3rem, 8.4vw, 6.2rem); line-height: .95; letter-spacing: -.035em;
+}
+.liblock h1 em { font-style: italic; color: var(--teal); }
+.liblock__form { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; max-width: 30rem; margin-top: clamp(22px, 3vw, 34px); }
+.liblock__form .lib__search { flex: 1 1 220px; }
+.liblock__form .btn:disabled { opacity: .55; cursor: default; }
+.liblock__msg { min-height: 1.6em; margin-top: 14px; font-size: .94rem; color: var(--muted); }
+
 /* search and filters */
 .lib__tools { margin-top: clamp(30px, 5vw, 54px); display: grid; gap: 16px; }
 .lib__row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }

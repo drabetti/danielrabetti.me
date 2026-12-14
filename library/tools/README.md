@@ -2,6 +2,12 @@
 
 `library/papers.js` is written by these scripts. Nothing here runs on the website.
 
+The library is behind a password. `papers.js`, `working.js`, `curation.json` and `curation_wp.json` stay on the
+author's computer, and only their encrypted copies (`*.enc.json`) are published. **After every rebuild run
+`python 8_lock.py lock`** (it asks for the password and needs the package `cryptography`) and raise `DATA_VERSION`
+in `library/lock.js`. `python 8_lock.py check` shows whether the copies are up to date, and `unlock` writes the
+plain files back on a new computer.
+
 The four steps, from this folder (Python 3, no packages to install). `WORK` is any empty folder outside the site:
 
 ```
@@ -30,7 +36,7 @@ python 4_build.py           WORK/crossref WORK/openalex WORK ../papers.js --prin
   Network otherwise colours an author by the field of most of the author's papers; step 4 copies this map
   into `papers.js` as `fields`.
 
-After a rebuild, raise the `?v=` number of `papers.js` in `library/index.html`.
+After a rebuild, run `8_lock.py lock` and raise `DATA_VERSION` in `library/lock.js`.
 
 ## Working papers: `working.js`
 
@@ -61,7 +67,7 @@ python 7_build_working.py  WORK ../papers.js ../working.js --print
 in neither list and leaves them out, so a rerun shows what is new. Its note states the rules. Topics come from
 keyword rules on the title (`terms.py`); `topics` in the file overrides them for a paper, and `authors` corrects
 names. `manual` adds a paper that is on SSRN or NBER but missing from OpenAlex (Code-Washing, SSRN 5068292, is one):
-give its DOI, title, authors and date from its Crossref record (https://api.crossref.org/works/<DOI>). After a rebuild, raise the `?v=` number of `working.js` in `library/index.html`.
+give its DOI, title, authors and date from its Crossref record (https://api.crossref.org/works/<DOI>). After a rebuild, run `8_lock.py lock` and raise `DATA_VERSION` in `library/lock.js`.
 
 SSRN has no public list of its papers, so OpenAlex is the only source here, and most SSRN records carry no
 abstract: a paper is found by its title. Counts on 10 December 2026: 15,921 SSRN papers match the terms; 593 are

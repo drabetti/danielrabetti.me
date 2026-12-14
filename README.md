@@ -16,7 +16,7 @@ js/sgmap.js     the live map of Singapore (archived with its panel, so not loade
 js/alerts.js    the email-alert sign-up form (see "Email alerts")
 alerts/         the page where people confirm and unsubscribe, the privacy note, and the alerts script
 blog/           the blog: its list page, one page per article, and posts.js (the list of articles)
-library/        the DeFi Library: its page, papers.js (the list of papers) and tools/ (the scripts that build it)
+library/        the DeFi Library (behind a password): its page, the encrypted lists and tools/ (the scripts that build them)
 ```
 
 ## Updating content
@@ -125,6 +125,21 @@ The teal "DeFi Library" button on the opening screen leads to `library/`: a sear
 blockchain, crypto assets, digital money and DeFi in thirteen journals (the accounting and finance journals of the
 FT50 list, plus Management Science and JIBS), with filters by field, journal and topic.
 
+**The library opens only with a password (14 December 2026, at the author's request).** GitHub Pages has no
+logins and this repository is public, so the lists themselves are encrypted: the site carries only
+`library/papers.enc.json` and `library/working.enc.json`, and `library/lock.js` opens them in the reader's browser
+with the password. The plain lists and the two hand-review files (`papers.js`, `working.js`, `tools/curation.json`,
+`tools/curation_wp.json`) stay on the author's computer; `.gitignore` keeps them out of GitHub, and their encrypted
+copies here are the backup. The password is in no file: ask the author.
+
+- After any change to one of the four files, or to change the password: `python library/tools/8_lock.py lock`, then
+  raise `DATA_VERSION` in `library/lock.js` and the `?v=` of `lock.js` in `library/index.html`.
+- On a new computer: `python library/tools/8_lock.py unlock` writes the plain files back.
+- The versions of this repository before 14 December 2026 still hold the plain lists.
+- To open the library to everyone again: remove the four files from `.gitignore`, delete the `liblock` section and
+  the `is-locked` class in `library/index.html`, and load `papers.js`, `working.js`, `library.js`, `network.js` and
+  `alerts.js` there in place of `lock.js` (see the page at commit 32af9e6).
+
 The list is `library/papers.js`. It is not edited by hand: it is built from Crossref and OpenAlex records by the
 scripts in `library/tools/`, and the hand review (which candidates to drop, which to add, each paper's topics)
 lives in `library/tools/curation.json`. See `library/tools/README.md` for the steps.
@@ -170,7 +185,8 @@ article and on the library page open it again.
   sign-ups, sends a confirmation email, checks the website every six hours, and sends the alerts from his Gmail
   (about 100 recipients a day; the rest wait for the next run). `alerts/script/SETUP.md` gives the setup steps.
 - The script reads `blog/posts.js`, `library/papers.js` and `library/working.js` as JSON, so `posts.js` must stay
-  strict JSON (keys in double quotes, no comma after the last item).
+  strict JSON (keys in double quotes, no comma after the last item). Since the library went behind a password, its two
+  lists are no longer online in plain form, so the library part of the script must be reworked before alerts start.
 - The privacy note is the second half of `alerts/index.html`.
 
 ## Resume (the CV as a PDF)
