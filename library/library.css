@@ -22,6 +22,9 @@
 }
 .lib__head h1 em { font-style: italic; color: var(--teal); }
 .lib__lede { max-width: 46em; color: var(--muted); }
+/* how to cite the library: the review paper it accompanies */
+.lib__cite { max-width: 46em; margin-top: 18px; padding-left: 16px; border-left: 2px solid var(--teal); font-size: .92rem; line-height: 1.55; color: var(--muted); }
+.lib__ref { margin-top: 4px; color: var(--text); }
 /* the switch between the two lists */
 .lib__view { margin-top: clamp(22px, 3vw, 34px); }
 .lib__view button { display: inline-flex; align-items: baseline; gap: .55em; }
