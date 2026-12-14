@@ -197,11 +197,15 @@
       { outlet: "Financial Times", title: "Bitcoin is great (for systemic theft of aid money)", url: "https://www.ft.com/content/38d95298-8b9b-486a-96d3-0c6616972abb" },
       // The Straits Times, 17 Oct 2026, Opinion pB2-B3 (byline Daniel Rabetti); linked to the NUS News copy of the print page
       { outlet: "The Straits Times", kind: "Opinion", title: "You can transfer money in seconds, so why do some house purchases still require paper?", url: "https://news.nus.edu.sg/you-can-transfer-money-in-seconds-so-why-do-some-house-purchases-still-require-paper/" },
+      // 17 Feb 2026, quotes Daniel; the part of the page that is free to read stops before the quote
+      { outlet: "South China Morning Post", title: "What is tokenised gold and why are financial institutions and investors looking at it?", url: "https://www.scmp.com/business/cryptocurrency/article/3343695/what-tokenised-gold-and-why-are-financial-institutions-and-investors-looking-it" },
       // added December 2026; each one checked against its own page
       { outlet: "Jackson Hole Economic Policy Symposium", kind: "Cited", title: "Darrell Duffie, “Tokenized Finance and The Perimeter of Central Banking”, cites Digital Safe Havens: The Economics of Tokenized Treasuries", url: "https://www.kansascityfed.org/documents/18556/duffie.pdf" },
+      { outlet: "European Central Bank, Financial Stability Review", kind: "Cited", title: "“Towards a framework for assessing systemic cyber risk” cites An Anatomy of Crypto-Enabled Cybercrimes", url: "https://www.ecb.europa.eu/press/financial-stability-publications/fsr/special/html/ecb.fsrart202211_03~9a8452e67a.en.html" },
       { outlet: "24/7 Wall St.", title: "Polymarket Bettors Called Earnings Right 78.5% of the Time. Wall Street Analysts Managed 43.7%", url: "https://247wallst.com/personal-finance/2026/09/21/polymarket-bettors-called-earnings-right-78-5-of-the-time-wall-street-analysts-managed-43-7/" },
       { outlet: "Financial Advisor Magazine", title: "Can Prediction Markets Beat Wall Street Analysts? The Evidence Says Yes", url: "https://www.fa-mag.com/news/can-prediction-markets-beat-wall-street-analysts--the-evidence-says-yes-and-by-a-lot-87889.html" },
       { outlet: "U.S. House Financial Services Committee", kind: "Testimony", title: "Tokenization and the Future of Securities: Blockchain Association testimony cites Tokenized Stocks", url: "https://docs.house.gov/meetings/BA/BA00/20260325/119103/HHRG-119-BA00-Wstate-MersingerS-20260325.pdf" },
+      { outlet: "Ondo Finance, letter to the U.S. SEC", kind: "Cited", title: "Comment letter on Regulation NMS (File No. S7-2026-20) cites Tokenized Stocks and Tokenizing Real-World Assets", url: "https://www.sec.gov/comments/S7-2026-20/s7202620-999039-3151768.pdf" },
       { outlet: "The Chosun Ilbo", kind: "Korean", title: "Gold coins grow fast as gold prices rise: “More convenient than ETFs, and traded 24 hours a day” (on Tokenized Gold)", url: "https://www.chosun.com/economy/economy_general/2026/01/07/CG57U6MYXRCRBEPXTBV46TMTI4/" },
       { outlet: "Accounting and Business (ACCA)", title: "Cryptocurrency challenges for accountants", url: "https://abmagazine.accaglobal.com/global/articles/2025/oct/business/cryptocurrency-challenges-for-accountants.html" },
       { outlet: "The Tax Adviser (AICPA)", title: "Academic research sheds light on important tax matters (on Tax-Loss Harvesting with Cryptocurrencies)", url: "https://www.thetaxadviser.com/issues/2024/aug/academic-research-sheds-light-on-important-tax-matters/" },
@@ -246,7 +250,12 @@
     // [name, url]  (url may be null)
     coverage: [
       // added December 2026
-      ["TaxProf Blog", "https://taxprofblog.aals.org/2022/04/28/tax-loss-harvesting-with-cryptocurrencies/"],
+      ["TaxProf Blog (2023)", "https://taxprofblog.aals.org/2023/09/29/2023_10_3731_common-sense-recommendations-for-the-application-of-tax-law-to-digital-assets/"],
+      ["The FinReg Blog (Duke)", "https://sites.duke.edu/thefinregblog/2024/04/24/recommendations-for-the-application-of-tax-law-to-digital-assets/"],
+      ["Bank Policy Institute", "https://bpi.com/research-exchange-august-2026/"],
+      ["Qatar Tribune", "https://www.qatar-tribune.com/article/220266/business/tokenised-gold-emerges-as-global-hedge-amid-market-volatility"],
+      ["MONARK (letter to the U.S. SEC)", "https://www.sec.gov/comments/4-927/4927-1073299-3717506.pdf"],
+      ["TaxProf Blog (2022)", "https://taxprofblog.aals.org/2022/04/28/tax-loss-harvesting-with-cryptocurrencies/"],
       ["Wealth Strategies Journal", "https://wealthstrategiesjournal.com/2022/05/03/lin-william-cong-wayne-r-landsman-edward-l-mayday-daniel-rabetti-tax-loss-harvesting-with-cryptocurrencies-february-17-2022/"],
       ["Financial Advisor Magazine", "https://www.fa-mag.com/news/can-prediction-markets-beat-wall-street-analysts--the-evidence-says-yes-88330.html"],
       ["Bob Pisani", "https://bobpisani.substack.com/p/wisdom-of-the-crowds-prediction-markets"],
@@ -554,6 +563,7 @@
         featured: [
           ["Reuters", "https://www.reuters.com/business/finance/precious-metal-price-fluctuations-could-test-fast-growing-gold-token-market-2026-02-03/"],
           ["The Edge Singapore", "https://www.theedgesingapore.com/news/gold/funds-exchanges-and-retail-icon-mustafa-enter-digital-golden-age"],
+          ["South China Morning Post", "https://www.scmp.com/business/cryptocurrency/article/3343695/what-tokenised-gold-and-why-are-financial-institutions-and-investors-looking-it"],
           ["The Chosun Ilbo", "https://www.chosun.com/economy/economy_general/2026/01/07/CG57U6MYXRCRBEPXTBV46TMTI4/"],
           ["ZeroHedge", "https://www.zerohedge.com/news/2026-03-09/while-comex-slept-tokenized-gold-revealed-signal"],
         ],
