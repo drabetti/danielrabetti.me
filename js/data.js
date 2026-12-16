@@ -250,6 +250,11 @@
     // [name, url]  (url may be null)
     coverage: [
       // added December 2026
+      // 16 Dec: TechFlow (English) and PANews (Chinese) reprint the Straits Times "crypto bros" article of 9 Aug 2025;
+      // Global Business & Finance Magazine reprints the VoxEU column on Crypto Capture of Foreign Aid
+      ["Global Business & Finance Magazine", "https://gbfinancemag.com/crypto-capture-of-foreign-aid/"],
+      ["TechFlow", "https://techflowpost.com/en-US/article/27532"],
+      ["PANews", "https://www.panewslab.com/zh/articles/e7f5e651-3bdc-48fc-96fe-699f9e992e9f"],
       ["TaxProf Blog (2023)", "https://taxprofblog.aals.org/2023/09/29/2023_10_3731_common-sense-recommendations-for-the-application-of-tax-law-to-digital-assets/"],
       ["The FinReg Blog (Duke)", "https://sites.duke.edu/thefinregblog/2024/04/24/recommendations-for-the-application-of-tax-law-to-digital-assets/"],
       ["Bank Policy Institute", "https://bpi.com/research-exchange-august-2026/"],
