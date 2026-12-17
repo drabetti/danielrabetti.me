@@ -100,6 +100,16 @@
     // feature: true = a full-width card at the top;  tag = a small label such as "New"
     highlights: [
       {
+        // added 17 Dec 2026 as the first card; Yahoo Finance, 23 Sep 2026 (byline Jake FitzGerald, 24/7 Wall St.), names all three authors
+        kind: "Press", org: "Yahoo Finance", feature: true,
+        title: "Companies Beat Earnings 75.9% of the Time. Analysts Predicted 43.9%. Betting Against Them Would Have Won",
+        note: "Yahoo Finance article on Beating the Earnings Game, with Jiaqi Shao and Che Zhang. Companies cleared Wall Street's earnings bar 76% of the time, against the 44% implied by the analyst consensus.",
+        links: [
+          ["Read the article", "https://finance.yahoo.com/markets/stocks/articles/companies-beat-earnings-75-9-221857773.html"],
+          ["Paper", "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6649938"],
+        ],
+      },
+      {
         // ARCHIVED (December 2026, for now): `archived: true` keeps this card off the page. Delete that line to bring it back.
         archived: true,
         kind: "Policy", org: "U.S. SEC", feature: true, tag: "New",
@@ -252,6 +262,10 @@
       // added December 2026
       // 16 Dec: TechFlow (English) and PANews (Chinese) reprint the Straits Times "crypto bros" article of 9 Aug 2025;
       // Global Business & Finance Magazine reprints the VoxEU column on Crypto Capture of Foreign Aid
+      // 17 Dec: Yes No Odds (6 Oct 2026) examines Beating the Earnings Game against its beat-rate baseline (names all
+      // three authors; critical in tone, so History only); AOL reprints the 24/7 Wall St. article of 21 Sep 2026
+      ["Yes No Odds", "https://www.yesnoodds.com/insights/polymarket-earnings-accuracy-versus-analysts"],
+      ["AOL", "https://www.aol.com/articles/polymarket-bettors-called-earnings-78-221401000.html"],
       ["Global Business & Finance Magazine", "https://gbfinancemag.com/crypto-capture-of-foreign-aid/"],
       ["TechFlow", "https://techflowpost.com/en-US/article/27532"],
       ["PANews", "https://www.panewslab.com/zh/articles/e7f5e651-3bdc-48fc-96fe-699f9e992e9f"],
