@@ -11,7 +11,7 @@
   "use strict";
 
   // Raise this number after every run of tools/lock.py, so browsers fetch the new file.
-  var DATA_VERSION = 2;
+  var DATA_VERSION = 3;
   var KEEP = "sow-audit-key";
 
   var doc = document;
