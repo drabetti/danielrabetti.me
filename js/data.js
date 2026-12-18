@@ -264,6 +264,13 @@
       // Global Business & Finance Magazine reprints the VoxEU column on Crypto Capture of Foreign Aid
       // 17 Dec: Yes No Odds (6 Oct 2026) examines Beating the Earnings Game against its beat-rate baseline (names all
       // three authors; critical in tone, so History only); AOL reprints the 24/7 Wall St. article of 21 Sep 2026
+      // 18 Dec: industry pieces that discuss the papers (company blogs and a report, so History only): Ondo Finance blog
+      // (9 Apr 2026) and Treasures Finance (SK Kim, 27 May and 6 Jun 2026) on Tokenized Stocks, naming all five authors;
+      // GlobalStake and Kautz-Uible Cryptoeconomics Lab, Ethereum Report October 2025 (14 Nov 2025), on Trading Volume Manipulation
+      ["Ondo Finance", "https://ondo.finance/blog/extending-us-markets-reach"],
+      ["Treasures Finance", "https://treasures.io/blog/tokenized-stocks-weekend-trading"],
+      ["Treasures Finance (Ondo case study)", "https://treasures.io/blog/ondo-tokenized-stocks"],
+      ["GlobalStake and Kautz-Uible Cryptoeconomics Lab", "https://globalstake.io/mini-reports/ethereum-report-october-2025/"],
       ["Yes No Odds", "https://www.yesnoodds.com/insights/polymarket-earnings-accuracy-versus-analysts"],
       ["AOL", "https://www.aol.com/articles/polymarket-bettors-called-earnings-78-221401000.html"],
       ["Global Business & Finance Magazine", "https://gbfinancemag.com/crypto-capture-of-foreign-aid/"],
