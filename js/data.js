@@ -267,6 +267,9 @@
       // 18 Dec: industry pieces that discuss the papers (company blogs and a report, so History only): Ondo Finance blog
       // (9 Apr 2026) and Treasures Finance (SK Kim, 27 May and 6 Jun 2026) on Tokenized Stocks, naming all five authors;
       // GlobalStake and Kautz-Uible Cryptoeconomics Lab, Ethereum Report October 2025 (14 Nov 2025), on Trading Volume Manipulation
+      // 19 Dec: BlockWeeks (12 Aug 2025) is a third reprint of the Straits Times "crypto bros" article, in the
+      // TechFlow Chinese translation (quotes him by name); listed with TechFlow and PANews
+      ["BlockWeeks", "https://blockweeks.com/article/155122"],
       ["Ondo Finance", "https://ondo.finance/blog/extending-us-markets-reach"],
       ["Treasures Finance", "https://treasures.io/blog/tokenized-stocks-weekend-trading"],
       ["Treasures Finance (Ondo case study)", "https://treasures.io/blog/ondo-tokenized-stocks"],
