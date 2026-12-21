@@ -252,6 +252,8 @@
     ],
 
     chinese: [
+      // 21 Dec: Weibo post (17 Jul 2026, on Sina) by the finance blogger 包特_ExpEcon on Tokenized Stocks, with the full citation
+      { title: "股票链上token的信息效应", url: "https://www.sina.cn/news/detail/5321461227062041.html" },
       { title: "2025金融研究协会亚太会议成功举办", url: "https://news.qq.com/rain/a/20251215A02FZZ00" },
       { title: "MS最新论文 | 从诈骗到跑路：剖析层出不穷的加密货币网络犯罪", url: "https://mp.weixin.qq.com/s/GU2X_whXflpD4kjmq8XC1A" },
       { title: "块链取证：揭示加密货币的黑暗面", url: "https://mp.weixin.qq.com/s/4w2KzhZ6EJEZLS7RsTRJcQ" },
