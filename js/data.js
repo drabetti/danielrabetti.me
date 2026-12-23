@@ -128,6 +128,8 @@
           ["Event", "https://mitsloan.mit.edu/events/2026-10-29-financial-regulation-era-innovation-and-disruption#featured-speakers"],
           ["YouTube", "https://www.youtube.com/watch?v=_A67UmJ8vZY"],
           ["LinkedIn", "https://www.linkedin.com/posts/daniel-rabetti-a7034b1b_mit-finance-tokenization-ugcPost-7530156523420061696-olHO/"],
+          // 23 Dec: the MIT GCFP brief (17 Dec 2026) on this talk's paper, by Lin, Prasad, Rabetti and Zhang
+          ["MIT brief", "https://mitsloan.mit.edu/centers-initiatives/mit-gcfp/does-monetary-policy-reach-chain-dollars-its-complicated"],
           ["NBER", "https://www.nber.org/papers/w35412"],
         ],
       },
@@ -627,6 +629,10 @@
         title: "Digital Safe Havens: The Economics of Tokenized Treasuries",
         coauthors: "Chen Lin, Eswar Prasad, and Che Zhang",
         notes: ["NBER Working Paper 35412"],
+        // 23 Dec: the authors' brief for the MIT Golub Center for Finance and Policy (17 Dec 2026), as VoxEU on Crypto Capture
+        featured: [
+          ["MIT Sloan", "https://mitsloan.mit.edu/centers-initiatives/mit-gcfp/does-monetary-policy-reach-chain-dollars-its-complicated"],
+        ],
         url: "https://www.nber.org/papers/w35412",
       },
       {
