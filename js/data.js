@@ -207,6 +207,8 @@
     press: [
       { outlet: "Yahoo Finance", title: "Companies Beat Earnings 75.9% of the Time. Analysts Predicted 43.9%. Betting Against Them Would Have Won", url: "https://finance.yahoo.com/markets/stocks/articles/companies-beat-earnings-75-9-221857773.html" },
       { outlet: "Financial Times", title: "Bitcoin is great (for systemic theft of aid money)", url: "https://www.ft.com/content/38d95298-8b9b-486a-96d3-0c6616972abb" },
+      // The Straits Times, 22 Dec 2026, Opinion (byline Daniel Rabetti); the paper's own Chinese edition is in coverage
+      { outlet: "The Straits Times", kind: "Opinion", title: "Wall Street never sleeps. Neither will AI trading agents", url: "https://www.straitstimes.com/opinion/wall-street-never-sleeps-neither-will-ai-trading-agents" },
       // The Straits Times, 17 Oct 2026, Opinion pB2-B3 (byline Daniel Rabetti); linked to the NUS News copy of the print page
       { outlet: "The Straits Times", kind: "Opinion", title: "You can transfer money in seconds, so why do some house purchases still require paper?", url: "https://news.nus.edu.sg/you-can-transfer-money-in-seconds-so-why-do-some-house-purchases-still-require-paper/" },
       // 17 Feb 2026, quotes Daniel; the part of the page that is free to read stops before the quote
@@ -273,6 +275,11 @@
       // GlobalStake and Kautz-Uible Cryptoeconomics Lab, Ethereum Report October 2025 (14 Nov 2025), on Trading Volume Manipulation
       // 19 Dec: BlockWeeks (12 Aug 2025) is a third reprint of the Straits Times "crypto bros" article, in the
       // TechFlow Chinese translation (quotes him by name); listed with TechFlow and PANews
+      // 25 Dec: the Straits Times' own Chinese edition (22 Dec 2026, machine translated with AI Singapore's SEA-LION) of his
+      // column "Wall Street never sleeps"; Cryptela (21 Dec 2026) discusses the Wharton paper Tokenizing Real-World Assets
+      // and links it (authors named only in the linked file)
+      ["The Straits Times (Chinese edition)", "https://www.straitstimes.com/zh-hans/opinion/wall-street-never-sleeps-neither-will-ai-trading-agents"],
+      ["Cryptela", "https://www.cryptela.com/blog/real-world-asset-tokenization"],
       ["BlockWeeks", "https://blockweeks.com/article/155122"],
       ["Ondo Finance", "https://ondo.finance/blog/extending-us-markets-reach"],
       ["Treasures Finance", "https://treasures.io/blog/tokenized-stocks-weekend-trading"],
