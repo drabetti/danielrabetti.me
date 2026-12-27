@@ -215,6 +215,8 @@
       { outlet: "South China Morning Post", title: "What is tokenised gold and why are financial institutions and investors looking at it?", url: "https://www.scmp.com/business/cryptocurrency/article/3343695/what-tokenised-gold-and-why-are-financial-institutions-and-investors-looking-it" },
       // added December 2026; each one checked against its own page
       { outlet: "Jackson Hole Economic Policy Symposium", kind: "Cited", title: "Darrell Duffie, “Tokenized Finance and The Perimeter of Central Banking”, cites Digital Safe Havens: The Economics of Tokenized Treasuries", url: "https://www.kansascityfed.org/documents/18556/duffie.pdf" },
+      // 27 Dec: IMF Working Paper 25/185 (19 Sep 2025); its revised version cites four of the papers (references read on the IMF eLibrary)
+      { outlet: "International Monetary Fund", kind: "Cited", title: "Itai Agur and Alexander Copestake, “Optimal Policy for Financial Market Tokenization” (Working Paper 25/185), cites Tokenized Stocks, Tokenized Gold, Digital Safe Havens and Centralized Governance in Decentralized Organizations", url: "https://www.imf.org/en/publications/wp/issues/2025/09/19/optimal-policy-for-financial-market-tokenization-570540" },
       { outlet: "European Central Bank, Financial Stability Review", kind: "Cited", title: "“Towards a framework for assessing systemic cyber risk” cites An Anatomy of Crypto-Enabled Cybercrimes", url: "https://www.ecb.europa.eu/press/financial-stability-publications/fsr/special/html/ecb.fsrart202211_03~9a8452e67a.en.html" },
       { outlet: "24/7 Wall St.", title: "Polymarket Bettors Called Earnings Right 78.5% of the Time. Wall Street Analysts Managed 43.7%", url: "https://247wallst.com/personal-finance/2026/09/21/polymarket-bettors-called-earnings-right-78-5-of-the-time-wall-street-analysts-managed-43-7/" },
       { outlet: "Financial Advisor Magazine", title: "Can Prediction Markets Beat Wall Street Analysts? The Evidence Says Yes", url: "https://www.fa-mag.com/news/can-prediction-markets-beat-wall-street-analysts--the-evidence-says-yes-and-by-a-lot-87889.html" },
@@ -256,6 +258,8 @@
     ],
 
     chinese: [
+      // 27 Dec: EventPriced (Taiwan, 14 Oct 2026) on Polymarket and TSMC earnings; cites Beating the Earnings Game (469 firm-quarters) and links SSRN 6649938
+      { title: "Polymarket 能幫你判斷台股嗎？從台積電法說看事件機率與股價反應", url: "https://eventpriced.com/prediction-markets/taiwan-stocks/" },
       // 21 Dec: Weibo post (17 Jul 2026, on Sina) by the finance blogger 包特_ExpEcon on Tokenized Stocks, with the full citation
       { title: "股票链上token的信息效应", url: "https://www.sina.cn/news/detail/5321461227062041.html" },
       { title: "2025金融研究协会亚太会议成功举办", url: "https://news.qq.com/rain/a/20251215A02FZZ00" },
@@ -275,6 +279,9 @@
       // GlobalStake and Kautz-Uible Cryptoeconomics Lab, Ethereum Report October 2025 (14 Nov 2025), on Trading Volume Manipulation
       // 19 Dec: BlockWeeks (12 Aug 2025) is a third reprint of the Straits Times "crypto bros" article, in the
       // TechFlow Chinese translation (quotes him by name); listed with TechFlow and PANews
+      // 27 Dec: finexpert newsletter of 1 May 2026 lists Tokenized Gold (four authors, abstract, SSRN link); the older
+      // "FinExpert" entry below is its Dec 2022 newsletter on Crypto-Enabled Cybercrimes
+      ["FinExpert (2026)", "https://www.finexpert.info/newsletter/newsletter-may126"],
       // 25 Dec: the Straits Times' own Chinese edition (22 Dec 2026, machine translated with AI Singapore's SEA-LION) of his
       // column "Wall Street never sleeps"; Cryptela (21 Dec 2026) discusses the Wharton paper Tokenizing Real-World Assets
       // and links it (authors named only in the linked file)
