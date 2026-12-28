@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Source of Wisdom Audit: the password screen.
+   Auditing Prediction Markets: the password screen.
 
    The app goes online only in encrypted form (app.enc.json, written by
    tools/lock.py). This script asks for the password, opens the file in the
@@ -11,7 +11,7 @@
   "use strict";
 
   // Raise this number after every run of tools/lock.py, so browsers fetch the new file.
-  var DATA_VERSION = 3;
+  var DATA_VERSION = 4;
   var KEEP = "sow-audit-key";
 
   var doc = document;

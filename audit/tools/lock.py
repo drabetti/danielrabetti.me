@@ -1,4 +1,4 @@
-"""Lock the Source of Wisdom Audit with a password, so that only an encrypted copy goes online.
+"""Lock the app "Auditing Prediction Markets" with a password, so that only an encrypted copy goes online.
 
 The app lives as three plain files in a folder outside the site (index.html, market_makers.js and
 skilled_wallets.js). This script joins them into one page (the two lists
