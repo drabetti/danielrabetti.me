@@ -110,6 +110,18 @@
         ],
       },
       {
+        // 29 Dec 2026 (he called it important): written question E-004015/2026 (6 Oct 2026, four ECR MEPs) cites the NBER
+        // paper in its footnote; the Commission answered on 11 Dec 2026 (Commissioner Sikela). Both read on europarl.europa.eu.
+        kind: "Policy", org: "European Parliament", feature: true, tag: "New",
+        title: "Use of Cryptocurrency to Divert EU Development Aid",
+        note: "Four Members of the European Parliament cited Crypto Capture of Foreign Aid, with Sumit Agarwal, Peiyi Jin, and Eswar Prasad, in a written question to the European Commission in October 2026. The Commission answered in December 2026 that blockchain analysis and other financial-forensic tools help trace EU funds and suspend or recover payments where there is evidence of diversion.",
+        links: [
+          ["Parliamentary question", "https://www.europarl.europa.eu/doceo/document/E-10-2026-004015_EN.html"],
+          ["Commission answer", "https://www.europarl.europa.eu/doceo/document/E-10-2026-004015-ASW_EN.pdf"],
+          ["Paper", "https://www.nber.org/papers/w35655"],
+        ],
+      },
+      {
         // ARCHIVED (December 2026, for now): `archived: true` keeps this card off the page. Delete that line to bring it back.
         archived: true,
         kind: "Policy", org: "U.S. SEC", feature: true, tag: "New",
@@ -207,6 +219,8 @@
     press: [
       { outlet: "Yahoo Finance", title: "Companies Beat Earnings 75.9% of the Time. Analysts Predicted 43.9%. Betting Against Them Would Have Won", url: "https://finance.yahoo.com/markets/stocks/articles/companies-beat-earnings-75-9-221857773.html" },
       { outlet: "Financial Times", title: "Bitcoin is great (for systemic theft of aid money)", url: "https://www.ft.com/content/38d95298-8b9b-486a-96d3-0c6616972abb" },
+      // 29 Dec: European Parliament written question E-004015/2026 (6 Oct 2026) cites the paper; the Commission answered on 11 Dec 2026
+      { outlet: "European Parliament", kind: "Cited", title: "Written question by four MEPs, “Use of cryptocurrency to divert EU development aid” (E-004015/2026), cites Crypto Capture of Foreign Aid; the European Commission answered in December 2026", url: "https://www.europarl.europa.eu/doceo/document/E-10-2026-004015_EN.html" },
       // The Straits Times, 22 Dec 2026, Opinion (byline Daniel Rabetti); the paper's own Chinese edition is in coverage
       { outlet: "The Straits Times", kind: "Opinion", title: "Wall Street never sleeps. Neither will AI trading agents", url: "https://www.straitstimes.com/opinion/wall-street-never-sleeps-neither-will-ai-trading-agents" },
       // The Straits Times, 17 Oct 2026, Opinion pB2-B3 (byline Daniel Rabetti); linked to the NUS News copy of the print page
