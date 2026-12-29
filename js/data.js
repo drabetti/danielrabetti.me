@@ -636,6 +636,8 @@
         featured: [
           ["Financial Times", "https://www.ft.com/content/38d95298-8b9b-486a-96d3-0c6616972abb"],
           ["VoxEU", "https://cepr.org/voxeu/columns/crypto-capture-foreign-aid"],
+          // 29 Dec 2026 (Daniel: add it under the paper's Featured): written question E-004015/2026 cites the paper; the Commission's answer
+          ["European Parliament", "https://www.europarl.europa.eu/doceo/document/E-10-2026-004015_EN.html", ["Commission answer", "https://www.europarl.europa.eu/doceo/document/E-10-2026-004015-ASW_EN.pdf"]],
         ],
         url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5869682",
       },
