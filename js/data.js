@@ -236,6 +236,9 @@
       { outlet: "Financial Advisor Magazine", title: "Can Prediction Markets Beat Wall Street Analysts? The Evidence Says Yes", url: "https://www.fa-mag.com/news/can-prediction-markets-beat-wall-street-analysts--the-evidence-says-yes-and-by-a-lot-87889.html" },
       { outlet: "U.S. House Financial Services Committee", kind: "Testimony", title: "Tokenization and the Future of Securities: Blockchain Association testimony cites Tokenized Stocks", url: "https://docs.house.gov/meetings/BA/BA00/20260325/119103/HHRG-119-BA00-Wstate-MersingerS-20260325.pdf" },
       { outlet: "Ondo Finance, letter to the U.S. SEC", kind: "Cited", title: "Comment letter on Regulation NMS (File No. S7-2026-20) cites Tokenized Stocks and Tokenizing Real-World Assets", url: "https://www.sec.gov/comments/S7-2026-20/s7202620-999039-3151768.pdf" },
+      // 2 Jan 2027: written submission to the SEC Crypto Task Force (paper dated 26 Oct 2025); cites the Management Science
+      // paper on p. 3, again in its data section and in its references
+      { outlet: "U.S. SEC Crypto Task Force", kind: "Cited", title: "Gustavo Schwenkler, Aakash Shah and Darren Yang, “Aggregate Confusion in Crypto Market Data” (written submission), cites Trading Volume Manipulation and Competition Among Centralized Crypto Exchanges", url: "https://www.sec.gov/about/crypto-task-force/written-submission/gustavo-schwenkler-santa-clara-university" },
       { outlet: "The Chosun Ilbo", kind: "Korean", title: "Gold coins grow fast as gold prices rise: “More convenient than ETFs, and traded 24 hours a day” (on Tokenized Gold)", url: "https://www.chosun.com/economy/economy_general/2026/01/07/CG57U6MYXRCRBEPXTBV46TMTI4/" },
       { outlet: "Accounting and Business (ACCA)", title: "Cryptocurrency challenges for accountants", url: "https://abmagazine.accaglobal.com/global/articles/2025/oct/business/cryptocurrency-challenges-for-accountants.html" },
       { outlet: "The Tax Adviser (AICPA)", title: "Academic research sheds light on important tax matters (on Tax-Loss Harvesting with Cryptocurrencies)", url: "https://www.thetaxadviser.com/issues/2024/aug/academic-research-sheds-light-on-important-tax-matters/" },
@@ -257,7 +260,8 @@
       { title: "Auditing Smart Contracts", note: "now published in the Journal of Accounting & Economics", links: [["LinkedIn", "https://www.linkedin.com/feed/update/urn:li:activity:7534997701310992384/"]] },
       { title: "AI for Finance Leaders", note: "the inaugural edition at NUS Business School", links: [["LinkedIn", "https://www.linkedin.com/feed/update/urn:li:activity:7534601268183359489/"]] },
       { title: "Which countries use Claude AI the most?", links: [["LinkedIn", "https://www.linkedin.com/feed/update/urn:li:activity:7439322457804656640/"]] },
-      { title: "Tokenized Stocks", links: [["LinkedIn", "https://www.linkedin.com/feed/update/urn:li:activity:7438916528798060545/"]] },
+      // 2 Jan 2027: LinkedIn 2 = Arman Khaledian's summary of the paper (3 Feb 2026, names all five authors, links SSRN)
+      { title: "Tokenized Stocks", links: [["LinkedIn 1", "https://www.linkedin.com/feed/update/urn:li:activity:7438916528798060545/"], ["LinkedIn 2", "https://www.linkedin.com/posts/armankhaledian_%3F%3F%3F%3F%3F%3F%3F%3F%3F-%3F%3F%3F%3F%3F%3F-%3F%3F%3F%3F%3F-activity-7424400905317531648-6s2Q"]] },
       {
         title: "Tokenized Gold",
         links: [
@@ -283,6 +287,11 @@
 
     // [name, url]  (url may be null)
     coverage: [
+      // 2 Jan 2027: Global Risk Institute report "Privacy-Enhanced Payment Systems" (18 Feb 2026; Capponi, Lee of the
+      // New York Fed, and Zhu) cites An Anatomy of Crypto-Enabled Cybercrimes on pp. 3 and 9; KMA Files, "Part 3: The
+      // Future of Tokenisation" (Kavita Maharaj-Alexander, 5 Dec 2026), cites Tokenizing Real-World Assets throughout
+      ["Global Risk Institute", "https://globalriskinstitute.org/publication/privacy-enhanced-payment-systems/"],
+      ["KMA Files", "https://kmafiles.com/94"],
       // added December 2026
       // 16 Dec: TechFlow (English) and PANews (Chinese) reprint the Straits Times "crypto bros" article of 9 Aug 2025;
       // Global Business & Finance Magazine reprints the VoxEU column on Crypto Capture of Foreign Aid
